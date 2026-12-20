@@ -7,7 +7,7 @@ import { EDITORIAL_ASSETS } from '../data/assets';
 interface ProfileFrameProps {
   className?: string;
   showCaption?: boolean;
-  /** Auto-advance interval in milliseconds (defaults to 3000ms) */
+  /** Auto-advance interval in milliseconds (defaults to 2000ms) */
   intervalMs?: number;
 }
 
@@ -19,7 +19,7 @@ interface ProfileFrameProps {
 export function ProfileFrame({
   className = '',
   showCaption = true,
-  intervalMs = 3000,
+  intervalMs = 2000,
 }: ProfileFrameProps) {
   const prefersReducedMotion = useReducedMotion();
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
@@ -47,12 +47,12 @@ export function ProfileFrame({
   const activeSlide = slides[safeIndex];
 
   useEffect(() => {
-    if (slides.length <= 1 || isPaused || prefersReducedMotion) return;
+    if (slides.length <= 1 || isPaused) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
     }, intervalMs);
     return () => window.clearInterval(timer);
-  }, [slides.length, isPaused, prefersReducedMotion, intervalMs]);
+  }, [slides.length, isPaused, intervalMs]);
 
   const goPrev = () => {
     if (slides.length <= 1) return;
@@ -70,8 +70,6 @@ export function ProfileFrame({
         className={`group relative overflow-hidden rounded-[28px] border border-emerald-500/35 bg-[#030705] shadow-[0_0_72px_-16px_rgba(16,185,129,0.48)] ${className}`}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={() => setIsPaused(false)}
       >
         {/* Venom emerald atmospheric rim glow behind portrait */}
         <div
@@ -92,10 +90,10 @@ export function ProfileFrame({
                 [activeSlide.url]: true,
               }))
             }
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.05 }}
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-            transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 z-10 h-full w-full object-cover object-top"
           />
         </AnimatePresence>
