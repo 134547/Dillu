@@ -27,6 +27,12 @@
   body {
     overflow-x: clip;
     background-color: #030705;
+    overscroll-behavior-y: contain;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
   }
 
   h1,
@@ -190,4 +196,9 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Safe-area bottom padding for notched phones (iPhone/Android gesture bar) */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

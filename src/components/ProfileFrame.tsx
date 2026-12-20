@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, User } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
 import { EDITORIAL_ASSETS } from '../data/assets';
@@ -7,21 +7,19 @@ import { EDITORIAL_ASSETS } from '../data/assets';
 interface ProfileFrameProps {
   className?: string;
   showCaption?: boolean;
-  /** Auto-advance interval in milliseconds (defaults to 2000ms) */
+  /** Auto-advance interval in milliseconds (defaults to 3000ms) */
   intervalMs?: number;
 }
 
 /**
  * Auto-rotating portrait frame displaying Dilshad's own photographs with smooth
- * cross-fades, subtle scale settle, hover pause, manual slide switching, and
- * emerald obsidian vignette integration.
+ * cross-fades, hover pause, manual slide switching, and emerald obsidian vignette.
  */
 export function ProfileFrame({
   className = '',
   showCaption = true,
-  intervalMs = 2000,
+  intervalMs = 3000,
 }: ProfileFrameProps) {
-  const prefersReducedMotion = useReducedMotion();
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -109,7 +107,7 @@ export function ProfileFrame({
               className={`relative z-10 h-full w-full ${
                 'fitClass' in activeSlide && activeSlide.fitClass
                   ? activeSlide.fitClass
-                  : 'object-contain object-center px-2 pt-2 pb-[88px] sm:pb-[96px]'
+                  : 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]'
               }`}
             />
           </motion.div>
@@ -164,70 +162,28 @@ export function ProfileFrame({
         {/* Compact obsidian-emerald caption strip leaving full photo unobstructed above */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-28 bg-gradient-to-t from-[#030705] via-[#030705]/92 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 sm:h-24 bg-gradient-to-t from-[#030705] via-[#030705]/90 to-transparent"
         />
 
         {showCaption && (
-          <div className="absolute inset-x-0 bottom-0 z-30 px-5 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-6">
-            <div className="flex items-end justify-between gap-3">
-              <div className="min-w-0">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={activeSlide.url}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.28, ease: 'easeOut' }}
-                  >
-                    <p className="truncate font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
-                      {activeSlide.title}
-                    </p>
-                    <p className="mt-0.5 truncate text-xs font-medium text-[#6EE7B7]">
-                      {activeSlide.subtitle}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              {slides.length > 1 && (
-                <span className="shrink-0 tabular-nums text-[11px] font-medium tracking-wider text-emerald-300/85">
-                  {String(safeIndex + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
-                </span>
-              )}
-            </div>
-
-            {/* Thin progress bars to tap/switch manually */}
-            {slides.length > 1 && (
-              <div className="mt-3.5 flex items-center gap-1.5" role="tablist" aria-label="Portrait slides">
-                {slides.map((slide, idx) => {
-                  const active = idx === safeIndex;
-                  return (
-                    <button
-                      key={slide.url}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      aria-label={`Show portrait ${idx + 1}: ${slide.title}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-emerald-950/90 cursor-pointer transition-colors hover:bg-emerald-900"
-                    >
-                      {active && (
-                        <motion.span
-                          key={`${slide.url}-${isPaused ? 'paused' : 'run'}`}
-                          initial={{ scaleX: prefersReducedMotion ? 1 : 0 }}
-                          animate={{ scaleX: 1 }}
-                          transition={{
-                            duration: isPaused || prefersReducedMotion ? 0 : intervalMs / 1000,
-                            ease: 'linear',
-                          }}
-                          style={{ transformOrigin: 'left center' }}
-                          className="absolute inset-0 rounded-full bg-gradient-to-r from-[#10B981] to-[#6EE7B7]"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
+          <div className="absolute inset-x-0 bottom-0 z-30 px-5 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-5">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeSlide.url}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.28, ease: 'easeOut' }}
+                className="min-w-0"
+              >
+                <p className="truncate font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
+                  {activeSlide.title}
+                </p>
+                <p className="mt-0.5 truncate text-xs font-medium text-[#6EE7B7]">
+                  {activeSlide.subtitle}
+                </p>
+              </motion.div>
+            </AnimatePresence>
           </div>
         )}
       </div>

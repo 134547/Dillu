@@ -43,17 +43,11 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University · Palamu',
     },
     {
-      url: '/assets/aistudio/image_1779798056155_b1e3b49a.jpg',
-      alt: 'Dilshad Ansari front portrait in white turban with Darul Huda reflected in glass',
-      title: 'Student & Developer',
-      subtitle: 'Darul Huda Islamic University',
-    },
-    {
       url: '/assets/aistudio/image_01349657.png',
       alt: 'Dilshad Ansari standing in full view outside the Darul Huda Islamic University office building',
       title: 'Campus Office · DHIU',
       subtitle: 'Darul Huda Islamic University',
-      fitClass: 'object-contain object-center px-3 pt-2.5 pb-[92px] sm:px-4 sm:pt-3 sm:pb-[98px]',
+      fitClass: 'object-contain object-center px-3 pt-2.5 pb-[68px] sm:px-4 sm:pt-3 sm:pb-[74px]',
     },
     {
       url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
@@ -85,7 +79,7 @@ export const personalInfo = {
       alt: 'NOESIS Khayal 2K26 team leadership poster featuring Dilshad Ansari as Manager',
       title: 'NOESIS · Manager',
       subtitle: 'Khayal 2K26 · Darul Huda',
-      fitClass: 'object-contain object-center px-2 pt-2 pb-[92px] sm:pb-[100px]',
+      fitClass: 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]',
     },
     {
       url: '/assets/aistudio/image_da35314e.png',

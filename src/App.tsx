@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { PageTransition } from './components/PageTransition';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Home } from './pages/Home';
@@ -130,13 +131,14 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <ScrollProgressBar />
-        <div className="flex min-h-screen flex-col bg-[#030705] text-[#F8FAFC]">
+        <div className="flex min-h-screen flex-col bg-[#030705] pb-[72px] text-[#F8FAFC] lg:pb-0">
           <Navbar />
           <main className="flex-1">
             <AnimatedRoutes />
           </main>
           <Footer />
           <BackToTop />
+          <MobileBottomNav />
         </div>
       </BrowserRouter>
     </MotionConfig>
