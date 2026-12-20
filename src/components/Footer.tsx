@@ -30,18 +30,18 @@ export function Footer() {
 
   return (
     <footer className="border-t border-emerald-900/45 bg-[#030705]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-8 sm:py-16">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
           {/* Identity column */}
           <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-[#F8FAFC] hover:text-[#34D399] transition-colors"
+              className="inline-flex items-center gap-3 font-display text-lg sm:text-xl font-semibold tracking-tight text-[#F8FAFC] hover:text-[#34D399] transition-colors"
             >
               <img
-                src="/assets/aistudio/image_d5a744c8.png"
+                src="/pwa-192x192.png"
                 alt="Dilshad Ansari logo"
-                className="h-9 w-9 rounded-lg bg-white p-0.5 object-contain ring-1 ring-emerald-500/45 shrink-0"
+                className="h-9 w-9 rounded-xl bg-[#0A0B0A] object-cover ring-1 ring-emerald-500/50 shrink-0"
               />
               <span>{personalInfo.name.toUpperCase()}</span>
             </Link>

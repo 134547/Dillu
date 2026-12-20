@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { MobileBottomNav } from './components/MobileBottomNav';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PageTransition } from './components/PageTransition';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Home } from './pages/Home';
@@ -138,6 +139,7 @@ export default function App() {
           </main>
           <Footer />
           <BackToTop />
+          <OfflineIndicator />
           <MobileBottomNav />
         </div>
       </BrowserRouter>

@@ -62,11 +62,11 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University',
     },
     {
-      url: '/assets/aistudio/IMG_20260915_163506_e4b7b21e.jpg',
-      alt: 'Dilshad Ansari receiving stage recognition at Darul Huda',
+      url: '/assets/aistudio/image_6f2be790.png',
+      alt: 'Dilshad Ansari receiving stage recognition trophy at Darul Huda',
       title: 'Stage Recognition',
       subtitle: 'Arts Runners Up · Darul Huda',
-      fitClass: 'object-cover object-[42%_48%] origin-[42%_50%] scale-[1.85]',
+      fitClass: 'object-cover object-[46%_28%] origin-[46%_34%] scale-[1.2]',
     },
     {
       url: '/assets/aistudio/IMG-20260906-WA0002_6bd8467f.jpg',
@@ -82,10 +82,11 @@ export const personalInfo = {
       fitClass: 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]',
     },
     {
-      url: '/assets/aistudio/image_da35314e.png',
+      url: '/assets/aistudio/image_5ea398dc.png',
       alt: 'Dilshad Ansari outdoor portrait standing among lush green palms',
       title: 'Outdoor Portrait',
       subtitle: 'Darul Huda Campus · DHIU',
+      fitClass: 'object-cover object-[56%_22%] origin-[56%_26%] scale-[1.28]',
     },
   ] as Array<{
     url: string;

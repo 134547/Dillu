@@ -1,8 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import {
+  Award,
+  Briefcase,
+  ChevronDown,
+  Compass,
+  Cpu,
+  FolderKanban,
+  GraduationCap,
+  Home as HomeIcon,
+  Image,
+  Mail,
+  Menu,
+  MessageCircle,
+  Phone,
+  User,
+  X,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { personalInfo } from '../data/personalInfo';
+import { PWAInstallButton } from './PWAInstallButton';
 
 const PRIMARY_LINKS = [
   { to: '/about', label: 'About' },
@@ -18,17 +35,17 @@ const MORE_LINKS = [
   { to: '/vision', label: 'My Vision' },
 ];
 
-const ALL_MOBILE_LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Me' },
-  { to: '/education', label: 'Education' },
-  { to: '/skills', label: 'Skills' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/experience', label: 'Experience & Leadership' },
-  { to: '/achievements', label: 'Achievements & Awards' },
-  { to: '/gallery', label: 'Gallery' },
-  { to: '/vision', label: 'My Vision' },
-  { to: '/contact', label: 'Contact' },
+const MOBILE_APP_SHORTCUTS = [
+  { to: '/', label: 'Home', icon: HomeIcon, end: true },
+  { to: '/about', label: 'About Me', icon: User },
+  { to: '/education', label: 'Education', icon: GraduationCap },
+  { to: '/skills', label: 'Skills', icon: Cpu },
+  { to: '/projects', label: 'Projects', icon: FolderKanban },
+  { to: '/experience', label: 'Experience', icon: Briefcase },
+  { to: '/achievements', label: 'Awards', icon: Award },
+  { to: '/gallery', label: 'Gallery', icon: Image },
+  { to: '/vision', label: 'My Vision', icon: Compass },
+  { to: '/contact', label: 'Contact', icon: Mail },
 ];
 
 export function Navbar() {
@@ -72,24 +89,27 @@ export function Navbar() {
     };
   }, []);
 
+  const showWhatsapp =
+    personalInfo.contact.whatsapp.enabled && Boolean(personalInfo.contact.whatsapp.url);
+
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-200 ${
         scrolled
-          ? 'bg-[#030705]/92 backdrop-blur-md border-b border-emerald-500/25 shadow-[0_8px_30px_rgba(16,185,129,0.08)]'
-          : 'bg-[#030705]/70 backdrop-blur-sm border-b border-transparent'
+          ? 'bg-[#030705]/94 backdrop-blur-xl border-b border-emerald-500/25 shadow-[0_8px_30px_rgba(16,185,129,0.08)]'
+          : 'bg-[#030705]/78 backdrop-blur-md border-b border-emerald-950/50 lg:border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8">
-        {/* Zone 1: Single-line brand mark */}
+      <div className="mx-auto flex h-[60px] lg:h-16 max-w-6xl items-center justify-between gap-2.5 px-4 sm:gap-8 sm:px-8">
+        {/* Zone 1: Clean DILLU app icon + brand mark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2 font-display text-base font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors sm:gap-2.5 sm:text-lg"
+          className="inline-flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors sm:text-lg"
         >
           <img
-            src="/assets/aistudio/image_d5a744c8.png"
+            src="/pwa-192x192.png"
             alt="Dilshad Ansari logo"
-            className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain ring-1 ring-emerald-500/45 shadow-[0_0_16px_rgba(16,185,129,0.22)] shrink-0"
+            className="h-8 w-8 rounded-xl bg-[#0A0B0A] object-cover ring-1 ring-emerald-500/50 shadow-[0_0_16px_rgba(16,185,129,0.22)] shrink-0"
           />
           <span>{personalInfo.brandMark}</span>
         </Link>
@@ -184,8 +204,12 @@ export function Navbar() {
           </div>
         </nav>
 
-        {/* Zone 3: Single primary action on desktop + hamburger on mobile */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Desktop CTA + Mobile Install & App Menu */}
+        <div className="flex items-center gap-2 shrink-0">
+          <div className="lg:hidden">
+            <PWAInstallButton variant="compact" />
+          </div>
+
           <Link
             to="/contact"
             className="hidden lg:inline-flex items-center justify-center rounded-lg bg-[#10B981] px-4 py-2 text-sm font-semibold text-[#021208] hover:bg-[#34D399] transition-colors whitespace-nowrap shrink-0"
@@ -198,41 +222,94 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#F8FAFC] hover:bg-[#07130C] transition-colors lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-900/55 bg-[#07130C]/80 text-[#F8FAFC] active:scale-95 transition-transform lg:hidden cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5 text-[#34D399]" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile full-width navigation drawer */}
+      {/* Mobile App Menu Sheet */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             aria-label="Mobile navigation"
-            className="lg:hidden border-t border-emerald-900/45 bg-[#030705]/98 backdrop-blur-lg"
+            className="lg:hidden border-t border-emerald-900/50 bg-[#040A07]/98 backdrop-blur-2xl shadow-2xl"
           >
-            <div className="mx-auto max-w-6xl px-5 py-4 space-y-1 max-h-[calc(100vh-4rem)] overflow-y-auto">
-              {ALL_MOBILE_LINKS.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `flex min-h-[44px] items-center justify-between rounded-lg px-3.5 text-sm font-medium transition-colors ${
-                      isActive
-                        ? 'bg-[#07130C] text-[#34D399]'
-                        : 'text-[#94A3B8] hover:bg-[#07130C]/70 hover:text-[#F8FAFC]'
-                    }`
-                  }
+            <div className="mx-auto max-w-md px-4 py-4 space-y-4 max-h-[calc(100dvh-120px)] overflow-y-auto">
+              {/* Profile Mini Card */}
+              <div className="flex items-center gap-3.5 rounded-2xl border border-emerald-900/55 bg-[#07130C]/85 p-3">
+                <img
+                  src={personalInfo.profilePhotoUrl || '/pwa-192x192.png'}
+                  alt={personalInfo.name}
+                  className="h-12 w-12 rounded-xl object-cover object-top ring-1 ring-emerald-500/45 shrink-0"
+                />
+                <div className="min-w-0">
+                  <p className="truncate font-display text-sm font-semibold text-[#F8FAFC]">
+                    {personalInfo.name}
+                  </p>
+                  <p className="truncate text-xs text-[#6EE7B7]">
+                    Class 12 · Darul Huda (DHIU)
+                  </p>
+                </div>
+              </div>
+
+              {/* In-App Install Banner (auto-hides when installed) */}
+              <PWAInstallButton variant="drawer" />
+
+              {/* 2-column App Shortcuts Grid */}
+              <div className="grid grid-cols-2 gap-2.5">
+                {MOBILE_APP_SHORTCUTS.map(({ to, label, icon: Icon, end }) => (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={end}
+                    className={({ isActive }) =>
+                      `flex min-h-[48px] items-center gap-2.5 rounded-xl border px-3.5 text-sm font-medium active:scale-[0.97] transition-all ${
+                        isActive
+                          ? 'border-emerald-500/50 bg-[#10B981]/15 text-[#34D399]'
+                          : 'border-emerald-900/45 bg-[#07130C]/60 text-[#CBD5E1] hover:border-emerald-700/60 hover:text-[#F8FAFC]'
+                      }`
+                    }
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="truncate">{label}</span>
+                  </NavLink>
+                ))}
+              </div>
+
+              {/* Direct Quick Contact Row */}
+              <div className="grid grid-cols-3 gap-2 border-t border-emerald-900/45 pt-3.5">
+                <a
+                  href={personalInfo.contact.phoneHref}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-900/50 bg-[#07130C]/75 text-xs font-medium text-[#F8FAFC] active:scale-95 transition-transform"
                 >
-                  <span>{link.label}</span>
-                </NavLink>
-              ))}
+                  <Phone className="h-3.5 w-3.5 text-[#34D399]" />
+                  <span>Call</span>
+                </a>
+                {showWhatsapp && (
+                  <a
+                    href={personalInfo.contact.whatsapp.url as string}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-900/50 bg-[#07130C]/75 text-xs font-medium text-[#F8FAFC] active:scale-95 transition-transform"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5 text-[#34D399]" />
+                    <span>WhatsApp</span>
+                  </a>
+                )}
+                <a
+                  href={`mailto:${personalInfo.contact.email}`}
+                  className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-900/50 bg-[#07130C]/75 text-xs font-medium text-[#F8FAFC] active:scale-95 transition-transform"
+                >
+                  <Mail className="h-3.5 w-3.5 text-[#34D399]" />
+                  <span>Email</span>
+                </a>
+              </div>
             </div>
           </motion.nav>
         )}

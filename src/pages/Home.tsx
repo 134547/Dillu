@@ -6,7 +6,9 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  Briefcase,
   Code2,
+  Compass,
   Cpu,
   Download,
   GraduationCap,
@@ -138,7 +140,7 @@ export function Home() {
               <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
                 <Link
                   to="/projects"
-                  className="btn-sheen inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all whitespace-nowrap"
+                  className="btn-sheen inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] active:scale-[0.98] transition-all whitespace-nowrap"
                 >
                   <span>Explore My Work</span>
                   <ArrowRight className="h-4 w-4" />
@@ -146,19 +148,39 @@ export function Home() {
                 <div className="flex items-center gap-3">
                   <Link
                     to="/contact"
-                    className="inline-flex min-h-[46px] flex-1 sm:flex-initial items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-5 sm:px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-5 sm:px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] active:scale-[0.98] transition-all whitespace-nowrap"
                   >
                     Contact Me
                   </Link>
                   <button
                     type="button"
                     onClick={handleCvClick}
-                    className="inline-flex min-h-[46px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl border border-emerald-900/45 sm:border-transparent px-3 py-3 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl border border-emerald-900/50 bg-[#07130C]/55 sm:bg-transparent sm:border-transparent px-3 py-3 text-sm font-medium text-[#CBD5E1] sm:text-[#94A3B8] hover:text-[#F8FAFC] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <Download className="h-4 w-4" />
+                    <Download className="h-4 w-4 text-[#34D399]" />
                     <span>Download CV</span>
                   </button>
                 </div>
+              </div>
+
+              {/* Mobile app quick-shortcut ribbon */}
+              <div className="mt-6 flex lg:hidden items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
+                {[
+                  { to: '/education', label: 'Education', icon: GraduationCap },
+                  { to: '/skills', label: 'Skills', icon: Cpu },
+                  { to: '/experience', label: 'Experience', icon: Briefcase },
+                  { to: '/achievements', label: 'Awards', icon: Award },
+                  { to: '/vision', label: 'Vision', icon: Compass },
+                ].map(({ to, label, icon: Icon }) => (
+                  <Link
+                    key={to}
+                    to={to}
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-emerald-900/55 bg-[#07130C]/80 px-3.5 py-2.5 text-xs font-medium text-[#E2E8F0] active:scale-95 transition-transform"
+                  >
+                    <Icon className="h-3.5 w-3.5 text-[#34D399]" />
+                    <span>{label}</span>
+                  </Link>
+                ))}
               </div>
             </motion.div>
 
@@ -169,7 +191,7 @@ export function Home() {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <ProfileFrame className="h-full aspect-[4/5] max-h-[420px] sm:max-h-[480px] w-full mx-auto lg:max-h-none lg:min-h-[460px]" />
+              <ProfileFrame className="h-full aspect-[4/5] max-h-[390px] sm:max-h-[460px] w-full mx-auto lg:max-h-none lg:min-h-[460px]" />
             </motion.div>
           </div>
 

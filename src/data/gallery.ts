@@ -90,7 +90,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Outdoor Portrait — DHIU Campus',
     category: 'Personal',
     description: 'Outdoor portrait captured among lush green palms around campus.',
-    imageUrl: '/assets/aistudio/image_da35314e.png',
+    imageUrl: '/assets/aistudio/image_5ea398dc.png',
     objectPosition: 'top',
     span: 'standard',
   },
@@ -436,7 +436,7 @@ export const galleryItems: GalleryItem[] = [
     category: 'Events & Activities',
     description:
       'On-stage recognition moment at Darul Huda with the Arts Runners Up rolling trophy displayed in the foreground.',
-    imageUrl: '/assets/aistudio/IMG_20260915_163506_e4b7b21e.jpg',
+    imageUrl: '/assets/aistudio/image_6f2be790.png',
     objectPosition: 'top',
     span: 'standard',
   },
