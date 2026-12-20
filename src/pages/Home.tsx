@@ -107,58 +107,60 @@ export function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-px emerald-divider"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-20">
-          <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-20">
+          <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-12">
             {/* Left typographic anchor */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col justify-center lg:col-span-7"
+              className="flex flex-col justify-center lg:col-span-7 min-w-0"
             >
-              <p className="inline-flex items-center gap-1.5 text-sm font-medium text-[#34D399]">
+              <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#34D399]">
                 <MapPin className="h-4 w-4 shrink-0" />
                 <span>{personalInfo.location}</span>
               </p>
 
-              <h1 className="mt-4 font-display text-5xl font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] leading-[1.03] text-electric-gradient">
+              <h1 className="mt-3 sm:mt-4 font-display text-[2.5rem] font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] leading-[1.04] text-electric-gradient">
                 {personalInfo.name}
               </h1>
 
-              <p className="mt-4 text-lg font-medium text-slate-200 sm:text-xl">
+              <p className="mt-3 sm:mt-4 text-base font-medium text-slate-200 sm:text-xl">
                 {personalInfo.headline}
               </p>
 
-              <p className="mt-4 font-editorial-serif text-xl italic text-[#34D399] sm:text-2xl">
+              <p className="mt-3 sm:mt-4 font-editorial-serif text-lg italic text-[#34D399] sm:text-2xl">
                 “{personalInfo.tagline}”
               </p>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#94A3B8]">
+              <p className="mt-4 sm:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
                 {personalInfo.shortIntro}
               </p>
 
-              <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
                 <Link
                   to="/projects"
-                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all whitespace-nowrap"
+                  className="btn-sheen inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all whitespace-nowrap"
                 >
                   <span>Explore My Work</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] transition-colors whitespace-nowrap"
-                >
-                  Contact Me
-                </Link>
-                <button
-                  type="button"
-                  onClick={handleCvClick}
-                  className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <Download className="h-4 w-4" />
-                  <span>Download CV</span>
-                </button>
+                <div className="flex items-center gap-3">
+                  <Link
+                    to="/contact"
+                    className="inline-flex min-h-[46px] flex-1 sm:flex-initial items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-5 sm:px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] transition-colors whitespace-nowrap"
+                  >
+                    Contact Me
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleCvClick}
+                    className="inline-flex min-h-[46px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl border border-emerald-900/45 sm:border-transparent px-3 py-3 text-sm font-medium text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <Download className="h-4 w-4" />
+                    <span>Download CV</span>
+                  </button>
+                </div>
               </div>
             </motion.div>
 
@@ -169,25 +171,25 @@ export function Home() {
               transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="lg:col-span-5"
             >
-              <ProfileFrame className="h-full aspect-[4/5] max-h-[480px] w-full mx-auto lg:max-h-none lg:min-h-[460px]" />
+              <ProfileFrame className="h-full aspect-[4/5] max-h-[420px] sm:max-h-[480px] w-full mx-auto lg:max-h-none lg:min-h-[460px]" />
             </motion.div>
           </div>
 
-          {/* High-speed odometer metrics bar (hover or click any tile to re-spin) */}
+          {/* High-speed odometer metrics bar (hover or tap any tile to re-spin) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 overflow-hidden rounded-2xl border border-emerald-500/30 surface-glass shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]"
+            className="mt-10 sm:mt-14 overflow-hidden rounded-2xl border border-emerald-500/30 bg-emerald-900/45 shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]"
           >
-            <div className="grid grid-cols-2 divide-y divide-emerald-900/45 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
+            <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
               <MetricTile
                 value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                 suffix="+"
                 duration={580}
                 label="Digital Projects"
                 sublabel="Websites & portals built"
-                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
               />
               <MetricTile
                 value={projects.length}
@@ -195,7 +197,7 @@ export function Home() {
                 duration={520}
                 label="Showcased Builds"
                 sublabel="Featured in portfolio"
-                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
               />
               <MetricTile
                 value={liveProjects.length}
@@ -203,7 +205,7 @@ export function Home() {
                 duration={480}
                 label="Live Web Links"
                 sublabel="Deployed & accessible"
-                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
               />
               <MetricTile
                 value={awards.length}
@@ -211,7 +213,7 @@ export function Home() {
                 duration={460}
                 label="Recognitions"
                 sublabel="Reader & leadership awards"
-                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
               />
             </div>
           </motion.div>
@@ -237,7 +239,7 @@ export function Home() {
       </div>
 
       {/* 3. Signature Asymmetric Bento Grid — Inside My World */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -252,9 +254,9 @@ export function Home() {
           />
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-12">
           {/* Wide Live Projects Index */}
-          <SpotlightCard className="lg:col-span-7 p-7 sm:p-8">
+          <SpotlightCard className="lg:col-span-7 p-5 sm:p-7 lg:p-8">
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
@@ -281,9 +283,9 @@ export function Home() {
                       href={proj.liveUrl as string}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group/row flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-[#34D399]"
+                      className="group/row flex min-w-0 items-center justify-between gap-3 py-3 text-sm transition-colors hover:text-[#34D399]"
                     >
-                      <span className="font-medium text-[#F8FAFC] truncate transition-transform duration-150 group-hover/row:translate-x-1">
+                      <span className="min-w-0 font-medium text-[#F8FAFC] truncate transition-transform duration-150 group-hover/row:translate-x-1">
                         {proj.title}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs text-[#34D399] shrink-0">
@@ -428,15 +430,15 @@ export function Home() {
 
       {/* 4. Interactive Selected Projects with Smooth Tabs */}
       <section className="border-y border-emerald-900/40 bg-[#07130C]/35">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
+          <div className="flex flex-col gap-5 sm:gap-6 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeader
               kicker="Selected Work"
               title="Featured Projects"
               description="Switch categories to preview educational platforms, management systems, and creative web apps."
             />
 
-            <div className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-900/55 bg-[#030705]/80 p-1">
+            <div className="grid grid-cols-3 sm:flex items-center gap-1 rounded-xl border border-emerald-900/55 bg-[#030705]/80 p-1">
               {HOME_TABS.map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -444,7 +446,7 @@ export function Home() {
                     key={tab.id}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`relative rounded-lg px-4 py-2 text-xs transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`relative min-h-[38px] rounded-lg px-2 sm:px-4 py-2 text-xs transition-colors whitespace-nowrap cursor-pointer text-center ${
                       isActive ? 'text-[#021208] font-semibold' : 'font-medium text-[#94A3B8] hover:text-[#F8FAFC]'
                     }`}
                   >
@@ -563,28 +565,28 @@ export function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030705] via-[#030705]/74 to-[#030705]/86"
         />
-        <div className="relative z-10 mx-auto max-w-4xl px-5 py-24 text-center sm:px-8 lg:py-28">
+        <div className="relative z-10 mx-auto max-w-4xl px-4 py-16 text-center sm:px-8 sm:py-24 lg:py-28">
           <div className="inline-flex items-center gap-1.5 text-sm font-medium text-[#34D399]">
             <GraduationCap className="h-4 w-4" />
             <span>My Vision</span>
           </div>
-          <h2 className="mt-4 font-editorial-serif text-3xl font-medium italic leading-snug text-[#F8FAFC] sm:text-5xl">
+          <h2 className="mt-4 font-editorial-serif text-2xl font-medium italic leading-snug text-[#F8FAFC] sm:text-5xl">
             “{personalInfo.tagline}”
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="mx-auto mt-5 sm:mt-6 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
             {personalInfo.vision.paragraphs[0]}
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-3 sm:gap-4">
             <Link
               to="/vision"
-              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all"
+              className="btn-sheen inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all"
             >
               <span>Explore My Vision</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center rounded-xl border border-emerald-800/60 surface-glass px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] transition-colors"
+              className="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] transition-colors"
             >
               Send Me a Message
             </Link>

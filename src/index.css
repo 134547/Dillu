@@ -20,6 +20,13 @@
     color: #f8fafc;
     font-family: var(--font-sans);
     color-scheme: dark;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #030705;
   }
 
   h1,
@@ -180,4 +187,13 @@
   .btn-sheen::after {
     display: none;
   }
+}
+
+/* Hide scrollbars on sleek mobile horizontal filter ribbons */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

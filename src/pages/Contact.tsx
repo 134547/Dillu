@@ -80,15 +80,15 @@ export function Contact() {
 
       {/* Hero */}
       <section className="border-b border-emerald-900/40 bg-gradient-to-b from-[#07130C]/70 to-[#030705]">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">Get in Touch</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Let’s Connect
           </h1>
-          <p className="mt-3 text-lg text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-base sm:text-lg text-slate-300">
             Have an Idea, Project, or Opportunity? Let’s Talk.
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
             Thank you for visiting my portfolio. I am always interested in learning, sharing ideas,
             exploring new opportunities, and collaborating on meaningful projects. Feel free to
             reach out.
@@ -97,10 +97,10 @@ export function Contact() {
       </section>
 
       {/* Contact Cards */}
-      <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
         <SectionHeader kicker="Direct Channels" title="Connect With Me" />
 
-        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {/* Phone */}
           <article className="flex flex-col justify-between rounded-2xl border border-emerald-900/45 bg-[#07130C]/70 p-6">
             <div>
@@ -310,7 +310,7 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-emerald-900/45 bg-[#030705]/60 p-6 sm:p-8">
+            <div className="lg:col-span-7 rounded-2xl border border-emerald-900/45 bg-[#030705]/60 p-5 sm:p-8">
               <ContactForm />
             </div>
           </div>

@@ -27,7 +27,7 @@ export function BackToTop() {
           exit={{ opacity: 0, y: 12 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#07130C] border border-emerald-800/55 text-[#F8FAFC] shadow-lg shadow-black/40 hover:border-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#07130C] border border-emerald-800/55 text-[#F8FAFC] shadow-lg shadow-black/40 hover:border-[#34D399] hover:text-[#34D399] transition-colors cursor-pointer"
         >
           <ArrowUp className="h-4 w-4" />
         </motion.button>

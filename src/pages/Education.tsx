@@ -42,12 +42,12 @@ export function Education() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030705]/80 via-[#030705]/85 to-[#030705]"
         />
-        <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">My Academic Background</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Education & Learning Journey
           </h1>
-          <p className="mt-4 font-editorial-serif text-2xl italic text-slate-200">
+          <p className="mt-3 sm:mt-4 font-editorial-serif text-xl sm:text-2xl italic text-slate-200">
             “Knowledge is a Journey That Never Ends.”
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
@@ -61,7 +61,7 @@ export function Education() {
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
         <SectionHeader kicker="Currently Studying" title="Current Institution" />
 
-        <div className="mt-10 rounded-2xl border border-emerald-900/45 bg-[#07130C]/70 p-8 sm:p-10">
+        <div className="mt-8 sm:mt-10 rounded-2xl border border-emerald-900/45 bg-[#07130C]/70 p-5 sm:p-8 lg:p-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4 flex flex-col justify-between">
               <div>

@@ -143,7 +143,7 @@ export function ContactForm() {
   };
 
   const inputClass = (hasError: boolean) =>
-    `w-full rounded-lg border bg-[#030705]/80 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:outline-none disabled:opacity-60 ${
+    `w-full rounded-lg border bg-[#030705]/80 px-4 py-3 text-base sm:text-sm text-[#F8FAFC] placeholder:text-slate-500 transition-colors focus:outline-none disabled:opacity-60 ${
       hasError
         ? 'border-rose-500/80 focus:border-rose-400'
         : 'border-emerald-900/45 focus:border-[#10B981]'
@@ -298,11 +298,11 @@ export function ContactForm() {
         <span className="text-[#F8FAFC]">{personalInfo.contact.email}</span>.
       </p>
 
-      <div className="flex flex-wrap items-center gap-3 pt-1">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-1">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-6 py-3 text-sm font-semibold text-[#021208] hover:bg-[#34D399] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#10B981] px-6 py-3 text-sm font-semibold text-[#021208] hover:bg-[#34D399] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
         >
           {isSubmitting ? (
             <>
@@ -320,7 +320,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={handleCopyEmail}
-          className="inline-flex items-center gap-2 rounded-lg border border-emerald-800/55 px-4 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-emerald-950/60 transition-colors cursor-pointer"
+          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-emerald-800/55 px-4 py-3 text-sm font-medium text-[#F8FAFC] hover:bg-emerald-950/60 transition-colors cursor-pointer"
         >
           {copied ? (
             <>

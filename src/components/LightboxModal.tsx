@@ -129,7 +129,7 @@ export function LightboxModal({
 
           {/* Center canvas */}
           <div
-            className="relative my-4 flex flex-1 items-center justify-center overflow-hidden"
+            className="relative my-3 flex flex-1 items-center justify-center overflow-hidden sm:my-4"
             onClick={(event) => event.stopPropagation()}
           >
             {items.length > 1 && (
@@ -137,13 +137,13 @@ export function LightboxModal({
                 type="button"
                 onClick={() => onChangeIndex((activeIndex - 1 + items.length) % items.length)}
                 aria-label="Previous item"
-                className="absolute left-1 sm:left-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-emerald-800/55 bg-[#07130C]/90 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex absolute left-4 z-10 h-11 w-11 items-center justify-center rounded-full border border-emerald-800/55 bg-[#07130C]/90 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
             )}
 
-            <div className="flex max-h-[68vh] w-full max-w-4xl items-center justify-center overflow-auto px-12">
+            <div className="flex max-h-[62dvh] sm:max-h-[68dvh] w-full max-w-4xl items-center justify-center overflow-auto px-1 sm:px-14">
               {current.imageUrl ? (
                 <img
                   src={current.imageUrl}
@@ -155,8 +155,8 @@ export function LightboxModal({
                       : undefined
                   }
                   className={`${
-                    current.rotateDeg ? 'max-h-[48vh] max-w-[48vh]' : 'max-h-[66vh]'
-                  } rounded-xl object-contain transition-transform duration-300 ${
+                    current.rotateDeg ? 'max-h-[44dvh] max-w-[44dvh] sm:max-h-[48vh] sm:max-w-[48vh]' : 'max-h-[60dvh] sm:max-h-[66vh]'
+                  } w-auto rounded-xl object-contain transition-transform duration-300 ${
                     zoomed
                       ? `${current.rotateDeg ? '' : 'scale-150 '}cursor-zoom-out`
                       : `${current.rotateDeg ? '' : 'scale-100 '}cursor-zoom-in`
@@ -164,11 +164,11 @@ export function LightboxModal({
                   onClick={() => setZoomed((prev) => !prev)}
                 />
               ) : (
-                <div className="flex aspect-[16/10] w-full max-w-2xl flex-col items-center justify-center rounded-2xl border border-emerald-900/45 bg-[#07130C] p-8 text-center">
+                <div className="flex aspect-[16/10] w-full max-w-2xl flex-col items-center justify-center rounded-2xl border border-emerald-900/45 bg-[#07130C] p-6 sm:p-8 text-center">
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-emerald-800/45 bg-[#030705]/60 text-[#34D399]">
                     <ImageIcon className="h-6 w-6" />
                   </div>
-                  <p className="font-display text-xl font-semibold text-[#F8FAFC]">
+                  <p className="font-display text-lg sm:text-xl font-semibold text-[#F8FAFC]">
                     {current.title}
                   </p>
                   <p className="mt-2 max-w-md text-sm text-[#94A3B8]">
@@ -183,12 +183,39 @@ export function LightboxModal({
                 type="button"
                 onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
                 aria-label="Next item"
-                className="absolute right-1 sm:right-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-emerald-800/55 bg-[#07130C]/90 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer"
+                className="hidden sm:inline-flex absolute right-4 z-10 h-11 w-11 items-center justify-center rounded-full border border-emerald-800/55 bg-[#07130C]/90 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             )}
           </div>
+
+          {/* Mobile Prev / Next controls */}
+          {items.length > 1 && (
+            <div
+              className="mb-3 flex items-center justify-center gap-3 sm:hidden"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => onChangeIndex((activeIndex - 1 + items.length) % items.length)}
+                aria-label="Previous item"
+                className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-800/55 bg-[#07130C] text-xs font-medium text-[#F8FAFC] active:border-[#34D399]"
+              >
+                <ChevronLeft className="h-4 w-4" />
+                <span>Previous</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeIndex((activeIndex + 1) % items.length)}
+                aria-label="Next item"
+                className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg border border-emerald-800/55 bg-[#07130C] text-xs font-medium text-[#F8FAFC] active:border-[#34D399]"
+              >
+                <span>Next</span>
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          )}
 
           {/* Bottom caption */}
           <div

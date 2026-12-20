@@ -44,22 +44,22 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             exit={{ opacity: 0, scale: 0.97, y: 8 }}
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             onClick={(event) => event.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-emerald-900/45 bg-[#07130C] shadow-2xl"
+            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-emerald-900/45 bg-[#07130C] shadow-2xl"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="absolute right-4 top-4 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#030705]/80 border border-emerald-800/55 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer"
+              className="sticky float-right right-3 top-3 mr-3 mt-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#030705]/90 border border-emerald-800/55 text-[#F8FAFC] hover:border-[#34D399] transition-colors cursor-pointer sm:absolute sm:right-4 sm:top-4 sm:mr-0 sm:mt-0"
             >
               <X className="h-4 w-4" />
             </button>
 
-            <div className="aspect-[16/9] w-full overflow-hidden border-b border-emerald-900/45">
+            <div className="-mt-[52px] sm:mt-0 aspect-[16/9] w-full overflow-hidden border-b border-emerald-900/45">
               <ProjectPreviewFrame project={project} className="h-full w-full" />
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div>
                 <p className="text-xs text-[#94A3B8]">
                   <span className="tabular-nums text-[#34D399]">
@@ -123,13 +123,13 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 </div>
               )}
 
-              <div className="flex flex-wrap items-center gap-3 border-t border-emerald-900/45 pt-6">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 border-t border-emerald-900/45 pt-5 sm:pt-6">
                 {project.liveUrl ? (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#021208] hover:bg-[#34D399] transition-colors"
+                    className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#021208] hover:bg-[#34D399] transition-colors"
                   >
                     <span>Visit Live Website</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -142,7 +142,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center rounded-lg border border-slate-700 px-5 py-2.5 text-sm font-medium text-[#F8FAFC] hover:bg-emerald-950/60 transition-colors cursor-pointer"
+                  className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center rounded-lg border border-emerald-800/55 px-5 py-2.5 text-sm font-medium text-[#F8FAFC] hover:bg-emerald-950/60 transition-colors cursor-pointer"
                 >
                   Close Preview
                 </button>

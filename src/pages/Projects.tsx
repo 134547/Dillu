@@ -105,15 +105,15 @@ export function Projects() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030705]/80 via-[#030705]/85 to-[#030705]"
         />
-        <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">My Digital Work</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Projects & Creations
           </h1>
-          <p className="mt-3 text-lg text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-base sm:text-lg text-slate-300">
             Turning Ideas Into Digital Experiences.
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
             I enjoy transforming ideas into practical digital solutions through website design, web
             development, and creative technology. Here are some of the projects I have worked on.
           </p>
@@ -156,10 +156,10 @@ export function Projects() {
       </section>
 
       {/* Filters & Project Grid */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <div className="space-y-5">
-          {/* Interactive filter bar */}
-          <div className="flex flex-wrap items-center gap-2">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
+        <div className="space-y-4 sm:space-y-5">
+          {/* Interactive filter bar — smooth single-line scroll on mobile */}
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar pb-1 gap-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {PROJECT_FILTERS.map((filter) => {
               const active = activeFilter === filter;
               return (
@@ -167,10 +167,10 @@ export function Projects() {
                   key={filter}
                   type="button"
                   onClick={() => setActiveFilter(filter)}
-                  className={`rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`min-h-[40px] rounded-lg px-4 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#10B981] text-[#021208] font-semibold'
-                      : 'border border-emerald-900/45 bg-[#07130C]/70 text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
+                      : 'border border-emerald-900/45 bg-[#07130C]/70 font-medium text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
                   }`}
                 >
                   {filter}
@@ -192,7 +192,7 @@ export function Projects() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects by name or description..."
                 aria-label="Search projects"
-                className="w-full rounded-lg border border-emerald-900/45 bg-[#07130C]/70 py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
+                className="w-full rounded-lg border border-emerald-900/45 bg-[#07130C]/70 py-2.5 pl-10 pr-4 text-base sm:text-sm text-[#F8FAFC] placeholder:text-slate-500 focus:border-[#10B981] focus:outline-none"
               />
             </div>
 

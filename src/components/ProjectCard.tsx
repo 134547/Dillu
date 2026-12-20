@@ -46,7 +46,7 @@ export function ProjectCard({ project, onSelect, variant = 'default' }: ProjectC
       </div>
 
       <div
-        className={`relative z-10 flex flex-1 flex-col p-6 ${
+        className={`relative z-10 flex flex-1 flex-col p-5 sm:p-6 ${
           variant === 'featured' ? 'lg:p-8 justify-between' : ''
         }`}
       >
@@ -78,13 +78,13 @@ export function ProjectCard({ project, onSelect, variant = 'default' }: ProjectC
           )}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 pt-4 border-t border-emerald-900/40">
+        <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 pt-4 border-t border-emerald-900/40">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#021208] hover:bg-[#34D399] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#021208] hover:bg-[#34D399] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Visit Live Website</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -93,10 +93,10 @@ export function ProjectCard({ project, onSelect, variant = 'default' }: ProjectC
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex min-h-[40px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               project.liveUrl
-                ? 'border border-emerald-800/55 text-[#F8FAFC] hover:border-emerald-500/55 hover:bg-emerald-950/60'
-                : 'bg-[#10B981] text-[#021208] font-semibold hover:bg-[#34D399]'
+                ? 'border border-emerald-800/55 font-medium text-[#F8FAFC] hover:border-emerald-500/55 hover:bg-emerald-950/60'
+                : 'bg-[#10B981] font-semibold text-[#021208] hover:bg-[#34D399]'
             }`}
           >
             <Info className="h-3.5 w-3.5" />

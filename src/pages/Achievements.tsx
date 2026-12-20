@@ -68,45 +68,45 @@ export function Achievements() {
 
       {/* Hero */}
       <section className="border-b border-emerald-900/40 bg-gradient-to-b from-[#07130C]/70 to-[#030705]">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">Milestones & Recognition</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Achievements & Awards
           </h1>
-          <p className="mt-4 font-editorial-serif text-2xl italic text-slate-200">
+          <p className="mt-4 font-editorial-serif text-xl sm:text-2xl italic text-slate-200">
             “Every Achievement Reflects Effort, Learning, and Growth.”
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
+          <p className="mt-4 sm:mt-5 max-w-2xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
             Every achievement is a reminder of the importance of dedication, responsibility, and
             continuous improvement. My journey includes academic recognition, leadership awards,
             competitions, and institutional participation.
           </p>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
-            <div className="grid grid-cols-1 divide-y divide-emerald-900/45 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+          <div className="mt-8 sm:mt-10 overflow-hidden rounded-2xl border border-emerald-500/25 bg-emerald-900/45 shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
+            <div className="grid grid-cols-3 gap-px">
               <MetricTile
                 value={awards.length}
                 padZero={2}
                 duration={480}
-                label="Awards & Honors"
+                label="Awards"
                 sublabel="Academic & leadership"
-                sizeClass="text-4xl sm:text-5xl"
+                sizeClass="text-2xl sm:text-4xl lg:text-5xl"
               />
               <MetricTile
                 value={CERTIFICATE_CATEGORIES.length - 1}
                 padZero={2}
                 duration={520}
-                label="Certificate Tracks"
-                sublabel="Organized archive"
-                sizeClass="text-4xl sm:text-5xl"
+                label="Categories"
+                sublabel="Archive tracks"
+                sizeClass="text-2xl sm:text-4xl lg:text-5xl"
               />
               <MetricTile
                 value={competitionsParticipation.length}
                 padZero={2}
                 duration={540}
-                label="Activity Areas"
-                sublabel="Debate, speech & writing"
-                sizeClass="text-4xl sm:text-5xl"
+                label="Activities"
+                sublabel="Debate & writing"
+                sizeClass="text-2xl sm:text-4xl lg:text-5xl"
               />
             </div>
           </div>
@@ -190,8 +190,8 @@ export function Achievements() {
             description="Reserved certificate slots ready for your real scanned images. No synthetic or sample certificates are fabricated."
           />
 
-          {/* Interactive category filter */}
-          <div className="mt-8 flex flex-wrap gap-2">
+          {/* Interactive category filter — single-line scroll on mobile */}
+          <div className="mt-8 flex flex-nowrap overflow-x-auto no-scrollbar pb-1 gap-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {CERTIFICATE_CATEGORIES.map((category) => {
               const active = certCategory === category;
               return (
@@ -199,10 +199,10 @@ export function Achievements() {
                   key={category}
                   type="button"
                   onClick={() => setCertCategory(category)}
-                  className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-[#10B981] text-[#021208] font-semibold'
-                      : 'border border-emerald-900/45 bg-[#030705]/70 text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
+                      : 'border border-emerald-900/45 bg-[#030705]/70 font-medium text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
                   }`}
                 >
                   {category}

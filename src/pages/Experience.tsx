@@ -93,12 +93,12 @@ export function Experience() {
 
       {/* Hero */}
       <section className="border-b border-emerald-900/40 bg-gradient-to-b from-[#07130C]/70 to-[#030705]">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">My Experience</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Experience & Leadership
           </h1>
-          <p className="mt-3 text-lg text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-base sm:text-lg text-slate-300">
             Taking Responsibility. Leading with Purpose. Growing Through Experience.
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
@@ -137,16 +137,16 @@ export function Experience() {
             />
           </div>
 
-          <div className="lg:col-span-7">
-            <ol className="relative space-y-10 border-l border-emerald-900/45 pl-8">
+          <div className="lg:col-span-7 pl-2 sm:pl-0">
+            <ol className="relative space-y-8 sm:space-y-10 border-l border-emerald-900/45 pl-6 sm:pl-8">
               {leadershipRoles.map((role, idx) => {
                 const Icon = roleIcons[idx] ?? Scale;
                 return (
                   <li key={role.id} className="relative">
-                    <span className="absolute -left-[44px] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-slate-700 bg-[#07130C] text-[#34D399]">
+                    <span className="absolute -left-[39px] sm:-left-[47px] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-emerald-700/60 bg-[#07130C] text-[#34D399]">
                       <Icon className="h-3.5 w-3.5" />
                     </span>
-                    <div className="rounded-2xl border border-emerald-900/45 bg-[#07130C]/60 p-6 sm:p-7">
+                    <div className="rounded-2xl border border-emerald-900/45 bg-[#07130C]/60 p-5 sm:p-7">
                       <p className="text-xs font-medium text-[#34D399]">{role.status}</p>
                       <h3 className="mt-1 font-display text-2xl font-semibold text-[#F8FAFC]">
                         {role.role}

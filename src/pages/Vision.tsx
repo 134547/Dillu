@@ -48,12 +48,12 @@ export function Vision() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030705]/65 via-[#030705]/75 to-[#030705]"
         />
-        <div className="relative z-10 mx-auto max-w-5xl px-5 py-24 sm:px-8 lg:py-32">
+        <div className="relative z-10 mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-24 lg:py-32">
           <p className="text-sm font-medium text-[#34D399]">{visionContent.kicker}</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl leading-[1.08]">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-6xl leading-[1.08]">
             {visionContent.title}
           </h1>
-          <p className="mt-5 font-editorial-serif text-2xl italic leading-relaxed text-slate-100 sm:text-3xl max-w-3xl">
+          <p className="mt-4 sm:mt-5 font-editorial-serif text-xl italic leading-relaxed text-slate-100 sm:text-3xl max-w-3xl">
             “{visionContent.subtitle}”
           </p>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
@@ -251,7 +251,7 @@ export function Vision() {
             </div>
 
             {/* Center Statement */}
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#10B981]/40 bg-gradient-to-b from-[#0B1730] to-[#030705] p-8 text-center lg:col-span-4">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#10B981]/40 bg-gradient-to-b from-[#0B1E13] to-[#030705] p-7 sm:p-8 text-center lg:col-span-4 shadow-[0_0_40px_-20px_rgba(16,185,129,0.35)]">
               <Scale className="h-6 w-6 text-[#34D399]" />
               <p className="mt-4 font-editorial-serif text-2xl italic leading-snug text-[#F8FAFC]">
                 “{visionContent.balance.centerStatement}”

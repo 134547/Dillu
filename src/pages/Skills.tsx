@@ -51,12 +51,12 @@ export function Skills() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030705]/80 via-[#030705]/85 to-[#030705]"
         />
-        <div className="relative z-10 mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">What I Can Do</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             My Skills & Expertise
           </h1>
-          <p className="mt-3 text-lg text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-base sm:text-lg text-slate-300">
             Combining Technology, Creativity, and Continuous Learning.
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8]">
@@ -131,10 +131,10 @@ export function Skills() {
                   type="button"
                   onClick={() => setExpandedId(isOpen ? '' : cat.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-left hover:bg-[#07130C]/50 transition-colors cursor-pointer sm:p-7"
+                  className="flex w-full items-center justify-between gap-3 p-4 sm:p-6 lg:p-7 text-left hover:bg-[#07130C]/50 transition-colors cursor-pointer"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-800/45 bg-[#07130C] text-[#34D399]">
+                  <div className="flex items-start gap-3 sm:gap-4 min-w-0">
+                    <div className="mt-0.5 inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-800/45 bg-[#07130C] text-[#34D399]">
                       <Icon className="h-5 w-5" />
                     </div>
                     <div>
@@ -243,11 +243,11 @@ export function Skills() {
           title="Leadership & Personal Skills"
           description="Alongside technical learning, I value teamwork, responsibility, leadership, and the ability to turn ideas into meaningful work."
         />
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-4">
           {personalSkills.map((skill) => (
             <div
               key={skill}
-              className="rounded-xl border border-emerald-900/45 bg-[#07130C]/55 px-5 py-4 text-sm font-medium text-[#F8FAFC]"
+              className="rounded-xl border border-emerald-900/45 bg-[#07130C]/55 px-3.5 py-3.5 sm:px-5 sm:py-4 text-xs sm:text-sm font-medium text-[#F8FAFC]"
             >
               {skill}
             </div>

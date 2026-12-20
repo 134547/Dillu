@@ -42,20 +42,20 @@ export function ProfileFrame({ className = '', showCaption = true }: ProfileFram
         />
 
         {/* Sharp tactical L-corner brackets */}
-        <span aria-hidden="true" className="pointer-events-none absolute left-4 top-4 z-30 h-5 w-5 border-l-2 border-t-2 border-[#34D399]/75" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-4 top-4 z-30 h-5 w-5 border-r-2 border-t-2 border-[#34D399]/75" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-4 z-30 h-5 w-5 border-b-2 border-l-2 border-[#34D399]/75" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-4 right-4 z-30 h-5 w-5 border-b-2 border-r-2 border-[#34D399]/75" />
+        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 sm:left-4 sm:top-4 z-30 h-4 w-4 sm:h-5 sm:w-5 border-l-2 border-t-2 border-[#34D399]/75" />
+        <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 sm:right-4 sm:top-4 z-30 h-4 w-4 sm:h-5 sm:w-5 border-r-2 border-t-2 border-[#34D399]/75" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 z-30 h-4 w-4 sm:h-5 sm:w-5 border-b-2 border-l-2 border-[#34D399]/75" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-30 h-4 w-4 sm:h-5 sm:w-5 border-b-2 border-r-2 border-[#34D399]/75" />
 
         {/* Deep obsidian-emerald bottom blend gradient for legible caption */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-44 bg-gradient-to-t from-[#030705] via-[#030705]/78 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36 sm:h-44 bg-gradient-to-t from-[#030705] via-[#030705]/78 to-transparent"
         />
 
         {showCaption && (
-          <div className="absolute inset-x-0 bottom-0 z-30 px-7 pb-7 pt-6">
-            <p className="font-display text-lg font-bold tracking-tight text-[#F8FAFC]">
+          <div className="absolute inset-x-0 bottom-0 z-30 px-5 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
+            <p className="font-display text-base sm:text-lg font-bold tracking-tight text-[#F8FAFC]">
               {personalInfo.name}
             </p>
             <p className="mt-0.5 text-xs font-medium text-[#6EE7B7]">

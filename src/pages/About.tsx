@@ -35,11 +35,11 @@ export function About() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#07130C]/60 to-[#030705]"
         />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
-          <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-20">
+          <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-12">
             <div className="flex flex-col justify-center lg:col-span-7">
               <p className="text-sm font-medium text-[#34D399]">Get to Know Me</p>
-              <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+              <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
                 About Me
               </h1>
               <p className="mt-3 text-lg text-slate-300">
@@ -72,8 +72,8 @@ export function About() {
           </div>
 
           {/* High-speed odometer summary strip */}
-          <div className="mt-12 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
-            <div className="grid grid-cols-2 divide-y divide-emerald-900/45 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
+          <div className="mt-10 sm:mt-12 overflow-hidden rounded-2xl border border-emerald-500/25 bg-emerald-900/45 shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
+            <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
               <MetricTile
                 value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                 suffix="+"

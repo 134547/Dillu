@@ -80,11 +80,11 @@ export function Navbar() {
           : 'bg-[#030705]/70 backdrop-blur-sm border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-8 sm:px-8">
         {/* Zone 1: Single-line brand mark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors"
+          className="inline-flex items-center gap-2 font-display text-base font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors sm:gap-2.5 sm:text-lg"
         >
           <img
             src="/assets/aistudio/image_d5a744c8.png"
@@ -198,7 +198,7 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-[#F8FAFC] hover:bg-[#07130C] transition-colors lg:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[#F8FAFC] hover:bg-[#07130C] transition-colors lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

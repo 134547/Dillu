@@ -45,15 +45,15 @@ export function Gallery() {
 
       {/* Hero */}
       <section className="border-b border-emerald-900/40 bg-gradient-to-b from-[#07130C]/70 to-[#030705]">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16 lg:py-24">
           <p className="text-sm font-medium text-[#34D399]">My Creative World</p>
-          <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
+          <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-5xl">
             Gallery & Memories
           </h1>
-          <p className="mt-3 text-lg text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-base sm:text-lg text-slate-300">
             A Visual Collection of My Journey, Creativity, Projects, and Experiences.
           </p>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#94A3B8]">
+          <p className="mt-4 sm:mt-5 max-w-2xl text-sm leading-relaxed text-[#94A3B8]">
             Featuring real photography from stage recognitions, sound console operations, paintings,
             event posters, and live web projects — alongside editorial artwork and open slots for
             future certificates.
@@ -62,8 +62,8 @@ export function Gallery() {
       </section>
 
       {/* Filters & Masonry Grid */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <div className="flex flex-wrap items-center gap-2 border-b border-emerald-900/45 pb-6">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 border-b border-emerald-900/45 pb-5 sm:flex-wrap sm:overflow-visible sm:pb-6">
           {GALLERY_CATEGORIES.map((category) => {
             const active = activeCategory === category;
             return (
@@ -71,10 +71,10 @@ export function Gallery() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`rounded-lg px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#10B981] text-[#021208] font-semibold'
-                    : 'border border-emerald-900/45 bg-[#07130C]/60 text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
+                    : 'border border-emerald-900/45 bg-[#07130C]/60 font-medium text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
                 }`}
               >
                 {category}

@@ -30,8 +30,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-emerald-900/45 bg-[#030705]">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-12">
           {/* Identity column */}
           <div className="md:col-span-5 space-y-4">
             <Link
@@ -96,24 +96,26 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Navigation columns */}
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading} className="md:col-span-2 space-y-3">
-              <h3 className="text-sm font-semibold text-[#F8FAFC]">{col.heading}</h3>
-              <ul className="space-y-2.5 text-sm">
-                {col.links.map((link) => (
-                  <li key={link.to}>
-                    <Link
-                      to={link.to}
-                      className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Navigation columns — side-by-side on mobile */}
+          <div className="grid grid-cols-2 gap-8 md:col-span-4">
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.heading} className="space-y-3">
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">{col.heading}</h3>
+                <ul className="space-y-2.5 text-sm">
+                  {col.links.map((link) => (
+                    <li key={link.to}>
+                      <Link
+                        to={link.to}
+                        className="text-[#94A3B8] hover:text-[#F8FAFC] transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
           {/* Direct contact column */}
           <div className="md:col-span-3 space-y-3">

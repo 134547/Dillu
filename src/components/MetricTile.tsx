@@ -58,7 +58,7 @@ export function MetricTile({
       onMouseEnter={triggerReplay}
       onMouseMove={handleMouseMove}
       onClick={triggerReplay}
-      className={`group relative overflow-hidden p-6 sm:p-7 transition-colors duration-200 hover:bg-emerald-950/35 cursor-pointer select-none ${
+      className={`group relative overflow-hidden bg-[#051009] p-4 sm:p-6 lg:p-7 transition-colors duration-200 hover:bg-[#091c11] cursor-pointer select-none min-w-0 ${
         centered ? 'text-center' : ''
       }`}
     >
