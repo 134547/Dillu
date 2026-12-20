@@ -61,8 +61,8 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University',
     },
     {
-      url: '/assets/aistudio/IMG-20260915-WA0000_0349aded.jpg',
-      alt: 'Dilshad Ansari receiving stage recognition at Darul Huda with Arts Runners Up trophy',
+      url: '/assets/aistudio/IMG_20260915_163506_e4b7b21e.jpg',
+      alt: 'Full stage award recognition at Darul Huda with the Arts Runners Up rolling trophy',
       title: 'Stage Recognition',
       subtitle: 'Arts Runners Up · Darul Huda',
     },

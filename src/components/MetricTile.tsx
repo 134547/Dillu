@@ -21,6 +21,8 @@ interface MetricTileProps {
   sizeClass?: string;
   /** Center-align numeral, divider, and labels */
   centered?: boolean;
+  /** Optional external counter bumped by a shared refresh/replay button */
+  externalReplayKey?: number;
 }
 
 /**
@@ -37,10 +39,12 @@ export function MetricTile({
   sublabel,
   sizeClass = 'text-4xl sm:text-5xl',
   centered = false,
+  externalReplayKey = 0,
 }: MetricTileProps) {
   const tileRef = useRef<HTMLDivElement>(null);
   const inView = useInView(tileRef, { once: false, amount: 0.25 });
   const [replayKey, setReplayKey] = useState(0);
+  const combinedReplayKey = replayKey + externalReplayKey;
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
     const el = tileRef.current;
@@ -93,7 +97,7 @@ export function MetricTile({
             padZero={padZero}
             duration={duration}
             mode="countup"
-            replayKey={replayKey}
+            replayKey={combinedReplayKey}
             glyphClassName="text-electric-gradient"
           />
         </p>
@@ -106,9 +110,9 @@ export function MetricTile({
           }`}
         >
           <motion.span
-            key={`${inView ? 'in' : 'out'}-${replayKey}`}
+            key={`${inView ? 'in' : 'out'}-${combinedReplayKey}`}
             initial={{ scaleX: 0 }}
-            animate={{ scaleX: inView || replayKey > 0 ? 1 : 0 }}
+            animate={{ scaleX: inView || combinedReplayKey > 0 ? 1 : 0 }}
             transition={{
               duration: duration / 1000,
               ease: [0.22, 1, 0.36, 1],

@@ -85,6 +85,7 @@ export function About() {
               <MetricTile
                 value={projects.length}
                 padZero={2}
+                suffix="+"
                 duration={1300}
                 label="Featured Builds"
                 sublabel="Published in showcase"
@@ -93,6 +94,7 @@ export function About() {
               <MetricTile
                 value={leadershipRoles.length}
                 padZero={2}
+                suffix="+"
                 duration={1150}
                 label="Leadership Roles"
                 sublabel="At DHIU"
@@ -101,6 +103,7 @@ export function About() {
               <MetricTile
                 value={awards.length}
                 padZero={2}
+                suffix="+"
                 duration={1100}
                 label="Recognitions"
                 sublabel="Awards earned"

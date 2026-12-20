@@ -11,6 +11,7 @@ import {
   Download,
   GraduationCap,
   MapPin,
+  RotateCcw,
   Scale,
 } from 'lucide-react';
 import { personalInfo } from '../data/personalInfo';
@@ -40,6 +41,7 @@ export function Home() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvNoticeOpen, setCvNoticeOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<HomeProjectTab>('featured');
+  const [metricsReplayKey, setMetricsReplayKey] = useState(0);
 
   const liveProjects = useMemo(() => projects.filter((p) => p.liveUrl), []);
 
@@ -175,46 +177,70 @@ export function Home() {
             </motion.div>
           </div>
 
-          {/* CodeSpot-style smooth count-up metrics bar (re-counts on scroll, hover, or tap) */}
+          {/* CodeSpot-style smooth count-up metrics bar with Refresh button */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 sm:mt-14 overflow-hidden rounded-2xl border border-emerald-500/30 bg-emerald-900/45 shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]"
+            className="mt-10 sm:mt-14"
           >
-            <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
-              <MetricTile
-                value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
-                suffix="+"
-                duration={1550}
-                label="Digital Projects"
-                sublabel="Websites & portals built"
-                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-              />
-              <MetricTile
-                value={projects.length}
-                padZero={2}
-                duration={1350}
-                label="Showcased Builds"
-                sublabel="Featured in portfolio"
-                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-              />
-              <MetricTile
-                value={liveProjects.length}
-                padZero={2}
-                duration={1200}
-                label="Live Web Links"
-                sublabel="Deployed & accessible"
-                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-              />
-              <MetricTile
-                value={awards.length}
-                padZero={2}
-                duration={1100}
-                label="Recognitions"
-                sublabel="Reader & leadership awards"
-                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-              />
+            <div className="mb-2.5 flex items-center justify-end">
+              <button
+                type="button"
+                onClick={() => setMetricsReplayKey((k) => k + 1)}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-800/55 bg-[#051009]/90 px-3 py-1.5 text-xs font-medium text-[#6EE7B7] transition-colors hover:border-[#34D399] hover:bg-[#091c11] hover:text-[#F8FAFC] cursor-pointer"
+                aria-label="Replay number count animation"
+              >
+                <RotateCcw
+                  key={metricsReplayKey}
+                  className={`h-3.5 w-3.5 transition-transform duration-500 ${
+                    metricsReplayKey > 0 ? 'rotate-[360deg]' : ''
+                  }`}
+                />
+                <span>Refresh Numbers</span>
+              </button>
+            </div>
+            <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-emerald-900/45 shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]">
+              <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
+                <MetricTile
+                  value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                  suffix="+"
+                  duration={1550}
+                  label="Digital Projects"
+                  sublabel="Websites & portals built"
+                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                  externalReplayKey={metricsReplayKey}
+                />
+                <MetricTile
+                  value={projects.length}
+                  padZero={2}
+                  suffix="+"
+                  duration={1350}
+                  label="Showcased Builds"
+                  sublabel="Featured in portfolio"
+                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                  externalReplayKey={metricsReplayKey}
+                />
+                <MetricTile
+                  value={15}
+                  suffix="+"
+                  duration={1450}
+                  label="Live Web Links"
+                  sublabel="Deployed & accessible"
+                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                  externalReplayKey={metricsReplayKey}
+                />
+                <MetricTile
+                  value={awards.length}
+                  padZero={2}
+                  suffix="+"
+                  duration={1100}
+                  label="Recognitions"
+                  sublabel="Reader & leadership awards"
+                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                  externalReplayKey={metricsReplayKey}
+                />
+              </div>
             </div>
           </motion.div>
         </div>
@@ -265,7 +291,14 @@ export function Home() {
                     <Code2 className="h-5 w-5 text-[#34D399]" />
                   </div>
                   <span className="tabular-nums text-xs font-medium text-[#6EE7B7]">
-                    <AnimatedCounter to={liveProjects.length} mode="turbo" duration={420} /> live links
+                    <AnimatedCounter
+                      to={15}
+                      suffix="+"
+                      mode="countup"
+                      duration={1200}
+                      replayKey={metricsReplayKey}
+                    />{' '}
+                    live links
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-[#F8FAFC]">

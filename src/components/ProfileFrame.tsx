@@ -95,7 +95,7 @@ export function ProfileFrame({
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-35 blur-2xl"
             />
-            {/* Full crisp photograph with zero cropping */}
+            {/* Full crisp photograph with zero cropping and clear space above caption */}
             <img
               src={activeSlide.url}
               alt={activeSlide.alt}
@@ -106,7 +106,7 @@ export function ProfileFrame({
                   [activeSlide.url]: true,
                 }))
               }
-              className="relative z-10 h-full w-full object-contain object-center px-1.5 pt-1.5 pb-16 sm:pb-20"
+              className="relative z-10 h-full w-full object-contain object-center px-2 pt-2 pb-[88px] sm:pb-[96px]"
             />
           </motion.div>
         </AnimatePresence>
@@ -157,10 +157,10 @@ export function ProfileFrame({
           </>
         )}
 
-        {/* Deep obsidian-emerald bottom blend gradient for legible caption */}
+        {/* Compact obsidian-emerald caption strip leaving full photo unobstructed above */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 sm:h-48 bg-gradient-to-t from-[#030705] via-[#030705]/80 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 sm:h-28 bg-gradient-to-t from-[#030705] via-[#030705]/92 to-transparent"
         />
 
         {showCaption && (

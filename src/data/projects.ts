@@ -246,7 +246,7 @@ export const projects: ProjectItem[] = [
       'Integrated WhatsApp Support',
     ],
     technologies: ['E-Commerce Design', 'Web Development', 'Responsive Storefront UI'],
-    liveUrl: null,
+    liveUrl: 'https://reyaz.vercel.app/',
     image: '/assets/aistudio/Screenshot_2026-12-19_153743_b06d198e.png',
     galleryImages: ['/assets/aistudio/Screenshot_2026-12-19_153743_b06d198e.png'],
     featured: true,

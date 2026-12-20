@@ -536,6 +536,7 @@ export const galleryItems: GalleryItem[] = [
     description:
       'Storefront homepage capture for Reyaz Shopping Center (Horanda Alias Ramgarh, Palamu) featuring Men, Women, Kids, Traditional Wear, and WhatsApp support.',
     imageUrl: '/assets/aistudio/Screenshot_2026-12-19_153743_b06d198e.png',
+    liveUrl: 'https://reyaz.vercel.app/',
     objectPosition: 'top',
     span: 'standard',
   },
