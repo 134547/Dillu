@@ -25,6 +25,7 @@ import { SectionHeader } from '../components/SectionHeader';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { CvNoticeModal } from '../components/CvNoticeModal';
 import { PageMeta } from '../components/PageMeta';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 
 type HomeProjectTab = 'featured' | 'education' | 'webapps';
 
@@ -171,44 +172,65 @@ export function Home() {
             </motion.div>
           </div>
 
-          {/* Full-width overview strip below the split */}
+          {/* CodeSpot-inspired animated dark-emerald metrics bar */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 grid grid-cols-1 gap-6 border-t border-emerald-900/45 pt-8 sm:grid-cols-2 lg:grid-cols-4"
+            transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-14 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_60px_-20px_rgba(16,185,129,0.32)]"
           >
-            <div>
-              <p className="font-display text-3xl font-bold text-[#F8FAFC] tabular-nums">
-                {personalInfo.projectsCountLabel}
-              </p>
-              <p className="mt-1 text-sm text-[#94A3B8]">
-                {personalInfo.projectsCountDescription}
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-lg font-semibold text-[#F8FAFC]">
-                Darul Huda (DHIU)
-              </p>
-              <p className="mt-1 text-sm text-[#94A3B8]">
-                Senior Secondary Final Year
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-lg font-semibold text-[#F8FAFC]">
-                Fiqh Manager
-              </p>
-              <p className="mt-1 text-sm text-[#94A3B8]">
-                Current Class Responsibility
-              </p>
-            </div>
-            <div>
-              <p className="font-display text-lg font-semibold text-[#F8FAFC]">
-                3 Recognitions
-              </p>
-              <p className="mt-1 text-sm text-[#94A3B8]">
-                Reader & Leadership Awards
-              </p>
+            <div className="grid grid-cols-2 divide-y divide-emerald-900/45 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
+              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
+                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
+                  <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1500} />
+                </p>
+                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
+                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
+                  Digital Projects
+                </p>
+                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                  Websites &amp; portals built
+                </p>
+              </div>
+
+              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
+                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
+                  <AnimatedCounter to={projects.length} padZero={2} duration={1300} />
+                </p>
+                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
+                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
+                  Showcased Builds
+                </p>
+                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                  Featured in portfolio
+                </p>
+              </div>
+
+              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
+                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
+                  <AnimatedCounter to={liveProjects.length} padZero={2} duration={1200} />
+                </p>
+                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
+                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
+                  Live Web Links
+                </p>
+                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                  Deployed &amp; accessible
+                </p>
+              </div>
+
+              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
+                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
+                  <AnimatedCounter to={awards.length} padZero={2} duration={1100} />
+                </p>
+                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
+                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
+                  Recognitions
+                </p>
+                <p className="mt-0.5 text-xs text-[#94A3B8]">
+                  Reader &amp; leadership awards
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -254,9 +276,12 @@ export function Home() {
             <div className="flex h-full flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
-                  <Code2 className="h-5 w-5 text-[#34D399]" />
-                  <span className="tabular-nums text-xs text-slate-400">
-                    {liveProjects.length} live links
+                  <div className="flex items-center gap-2.5">
+                    <span className="tabular-nums text-xs font-semibold text-[#34D399]">01</span>
+                    <Code2 className="h-5 w-5 text-[#34D399]" />
+                  </div>
+                  <span className="tabular-nums text-xs font-medium text-[#6EE7B7]">
+                    <AnimatedCounter to={liveProjects.length} duration={1000} /> live links
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-[#F8FAFC]">
@@ -311,7 +336,10 @@ export function Home() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#030705] via-[#030705]/75 to-[#030705]/30" />
             <div className="relative z-10 flex h-full flex-col justify-end p-7 sm:p-8">
-              <BookOpen className="h-5 w-5 text-[#34D399]" />
+              <div className="flex items-center gap-2.5">
+                <span className="tabular-nums text-xs font-semibold text-[#34D399]">02</span>
+                <BookOpen className="h-5 w-5 text-[#34D399]" />
+              </div>
               <h3 className="mt-4 font-display text-2xl font-semibold text-[#F8FAFC]">
                 Islamic Scholarship & Fiqh
               </h3>
@@ -333,7 +361,10 @@ export function Home() {
           <SpotlightCard className="lg:col-span-4 p-7">
             <div className="flex h-full flex-col justify-between">
               <div>
-                <Scale className="h-5 w-5 text-[#34D399]" />
+                <div className="flex items-center gap-2.5">
+                  <span className="tabular-nums text-xs font-semibold text-[#34D399]">03</span>
+                  <Scale className="h-5 w-5 text-[#34D399]" />
+                </div>
                 <h3 className="mt-4 font-display text-xl font-semibold text-[#F8FAFC]">
                   Leadership at DHIU
                 </h3>
@@ -359,7 +390,10 @@ export function Home() {
           <SpotlightCard className="lg:col-span-4 p-7">
             <div className="flex h-full flex-col justify-between">
               <div>
-                <Cpu className="h-5 w-5 text-[#34D399]" />
+                <div className="flex items-center gap-2.5">
+                  <span className="tabular-nums text-xs font-semibold text-[#34D399]">04</span>
+                  <Cpu className="h-5 w-5 text-[#34D399]" />
+                </div>
                 <h3 className="mt-4 font-display text-xl font-semibold text-[#F8FAFC]">
                   Skills & AI Tools
                 </h3>
@@ -382,7 +416,10 @@ export function Home() {
           <SpotlightCard className="lg:col-span-4 p-7">
             <div className="flex h-full flex-col justify-between">
               <div>
-                <Award className="h-5 w-5 text-[#34D399]" />
+                <div className="flex items-center gap-2.5">
+                  <span className="tabular-nums text-xs font-semibold text-[#34D399]">05</span>
+                  <Award className="h-5 w-5 text-[#34D399]" />
+                </div>
                 <h3 className="mt-4 font-display text-xl font-semibold text-[#F8FAFC]">
                   Awards & Recognition
                 </h3>

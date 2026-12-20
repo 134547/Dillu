@@ -81,12 +81,17 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-5 sm:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Single-line brand mark */}
         <Link
           to="/"
-          className="font-display text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors"
+          className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors"
         >
-          {personalInfo.brandMark}
+          <img
+            src="/assets/aistudio/image_d5a744c8.png"
+            alt="Dilshad Ansari logo"
+            className="h-8 w-8 rounded-lg bg-white p-0.5 object-contain ring-1 ring-emerald-500/45 shadow-[0_0_16px_rgba(16,185,129,0.22)] shrink-0"
+          />
+          <span>{personalInfo.brandMark}</span>
         </Link>
 
         {/* Zone 2: Concise single-line desktop nav */}

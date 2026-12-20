@@ -13,6 +13,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 
 const DEVELOPMENT_STEPS = [
   {
@@ -118,8 +119,8 @@ export function Projects() {
 
           <div className="mt-10 grid grid-cols-2 gap-6 border-t border-emerald-900/45 pt-7 sm:grid-cols-4">
             <div>
-              <p className="font-display text-2xl font-semibold text-[#F8FAFC] tabular-nums">
-                {personalInfo.projectsCountLabel}
+              <p className="font-display text-3xl font-bold text-electric-gradient tabular-nums">
+                <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1400} />
               </p>
               <p className="mt-0.5 text-xs text-[#94A3B8]">
                 {personalInfo.projectsCountDescription}
@@ -265,14 +266,14 @@ export function Projects() {
                 will be added here as they are completed.
               </p>
             </div>
-            <div className="lg:col-span-4 rounded-2xl border border-emerald-900/45 bg-[#030705]/70 p-6 text-center">
-              <p className="font-display text-4xl font-bold text-[#34D399] tabular-nums">
-                {personalInfo.projectsCountLabel}
+            <div className="lg:col-span-4 rounded-2xl border border-emerald-500/30 bg-[#030705]/75 p-7 text-center shadow-[0_0_40px_-18px_rgba(16,185,129,0.35)]">
+              <p className="font-display text-5xl font-bold text-electric-gradient tabular-nums">
+                <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1500} />
               </p>
-              <p className="mt-1.5 text-sm font-medium text-[#F8FAFC]">
+              <p className="mt-2 text-sm font-medium text-[#F8FAFC]">
                 {personalInfo.projectsCountDescription}
               </p>
-              <p className="mt-1 text-xs text-slate-500">Editable in personalInfo.ts</p>
+              <p className="mt-1 text-xs text-[#6EE7B7]">Websites, Portals &amp; Digital Apps</p>
             </div>
           </div>
         </div>

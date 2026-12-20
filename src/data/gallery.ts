@@ -251,8 +251,10 @@ export const galleryItems: GalleryItem[] = [
     id: 'cert-slot-leader',
     title: 'Leadership & Academic Certificates',
     category: 'Certificates',
-    description: 'Reserved slot for scanned award certificates (Team Leader, Best Leader, Best Reader).',
-    imageUrl: null,
+    description:
+      'NOESIS — Khayal 2K26 leadership team visual featuring Dilshad Ansari in the Manager role alongside the team Leader and Assistant Leader.',
+    imageUrl: '/assets/aistudio/image_1dc986b7.png',
+    objectPosition: 'top',
     span: 'standard',
   },
   {

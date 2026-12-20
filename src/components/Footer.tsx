@@ -36,9 +36,14 @@ export function Footer() {
           <div className="md:col-span-5 space-y-4">
             <Link
               to="/"
-              className="font-display text-xl font-semibold tracking-tight text-[#F8FAFC] hover:text-[#34D399] transition-colors"
+              className="inline-flex items-center gap-3 font-display text-xl font-semibold tracking-tight text-[#F8FAFC] hover:text-[#34D399] transition-colors"
             >
-              {personalInfo.name.toUpperCase()}
+              <img
+                src="/assets/aistudio/image_d5a744c8.png"
+                alt="Dilshad Ansari logo"
+                className="h-9 w-9 rounded-lg bg-white p-0.5 object-contain ring-1 ring-emerald-500/45 shrink-0"
+              />
+              <span>{personalInfo.name.toUpperCase()}</span>
             </Link>
             <p className="text-sm text-[#94A3B8] leading-relaxed max-w-sm">
               {personalInfo.headline}
