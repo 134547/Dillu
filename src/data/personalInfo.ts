@@ -49,6 +49,13 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University',
     },
     {
+      url: '/assets/aistudio/image_01349657.png',
+      alt: 'Dilshad Ansari standing in full view outside the Darul Huda Islamic University office building',
+      title: 'Campus Office · DHIU',
+      subtitle: 'Darul Huda Islamic University',
+      fitClass: 'object-contain object-center px-3 pt-2.5 pb-[92px] sm:px-4 sm:pt-3 sm:pb-[98px]',
+    },
+    {
       url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
       alt: 'Dilshad Ansari outdoors by the beach in white kurta',
       title: 'Coastal Portrait',
@@ -62,9 +69,10 @@ export const personalInfo = {
     },
     {
       url: '/assets/aistudio/IMG_20260915_163506_e4b7b21e.jpg',
-      alt: 'Full stage award recognition at Darul Huda with the Arts Runners Up rolling trophy',
+      alt: 'Dilshad Ansari receiving stage recognition at Darul Huda',
       title: 'Stage Recognition',
       subtitle: 'Arts Runners Up · Darul Huda',
+      fitClass: 'object-cover object-[42%_48%] origin-[42%_50%] scale-[1.85]',
     },
     {
       url: '/assets/aistudio/IMG-20260906-WA0002_6bd8467f.jpg',
@@ -72,11 +80,25 @@ export const personalInfo = {
       title: 'Live Audio Operations',
       subtitle: 'Behind the Scenes · DHIU',
     },
+    {
+      url: '/assets/aistudio/image_1dc986b7.png',
+      alt: 'NOESIS Khayal 2K26 team leadership poster featuring Dilshad Ansari as Manager',
+      title: 'NOESIS · Manager',
+      subtitle: 'Khayal 2K26 · Darul Huda',
+      fitClass: 'object-contain object-center px-2 pt-2 pb-[92px] sm:pb-[100px]',
+    },
+    {
+      url: '/assets/aistudio/image_da35314e.png',
+      alt: 'Dilshad Ansari outdoor portrait standing among lush green palms',
+      title: 'Outdoor Portrait',
+      subtitle: 'Darul Huda Campus · DHIU',
+    },
   ] as Array<{
     url: string;
     alt: string;
     title: string;
     subtitle: string;
+    fitClass?: string;
   }>,
   /** Optional CV file URL — set to your uploaded PDF path when ready */
   cvUrl: null as string | null,
