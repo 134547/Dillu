@@ -64,11 +64,7 @@ export function Home() {
   }, [activeTab]);
 
   const handleCvClick = () => {
-    if (personalInfo.cvUrl) {
-      window.open(personalInfo.cvUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      setCvNoticeOpen(true);
-    }
+    setCvNoticeOpen(true);
   };
 
   return (

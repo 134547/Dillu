@@ -5,14 +5,15 @@ export const visionContent = {
   intro:
     'My journey is driven by a desire to gain meaningful knowledge, develop useful skills, and make a positive contribution to society.',
   biggestAmbition: {
-    title: 'Becoming an Islamic Scholar',
+    title: 'Becoming an Imam & Serving Through Knowledge',
     description:
-      'My primary ambition is to become an Islamic scholar with strong knowledge, understanding, and the ability to guide and serve people through Islamic teachings.',
+      'My primary ambition is to become an Imam, continue gaining authentic Islamic knowledge, and guide and serve my village and community with humility, faith, and beneficial learning.',
     highlights: [
-      'Islamic knowledge',
+      'Becoming an Imam and continuing Islamic studies',
       'Fiqh and Islamic jurisprudence',
-      'Higher Islamic studies',
-      'Teaching and sharing beneficial knowledge',
+      'Sunni / Ahl-e-Sunnat wa Jamaat sources (Qur’an, Hadith, Tafsir)',
+      'Classical Islamic books & recognized Sunni scholars',
+      'Improving Arabic language and English communication',
       'Serving society through knowledge and good character',
     ],
   },
@@ -74,11 +75,11 @@ export const visionContent = {
       title: 'Short-Term Goals',
       label: 'Current Focus',
       items: [
-        'Complete my current academic journey.',
-        'Strengthen my Islamic knowledge.',
-        'Improve web development skills.',
-        'Build meaningful digital projects.',
-        'Continue learning and gaining experience.',
+        'Complete Class 12 / Senior Secondary at DHIU.',
+        'Strengthen Islamic knowledge and Fiqh foundations.',
+        'Improve Arabic language and English communication.',
+        'Develop technical skills in web development and AI.',
+        'Build practical educational and digital projects.',
       ],
     },
     {
@@ -86,10 +87,10 @@ export const visionContent = {
       title: 'Medium-Term Goals',
       label: 'Next Horizon',
       items: [
-        'Pursue higher Islamic studies.',
-        'Develop stronger expertise in Fiqh.',
-        'Build more useful educational technology projects.',
-        'Improve leadership and teaching abilities.',
+        'Pursue higher Islamic studies and research.',
+        'Deepen study of Qur’an, Hadith, Tafsir, and Sunni scholarship.',
+        'Help educational institutions through useful technology.',
+        'Grow leadership, teaching, and technical abilities.',
       ],
     },
     {
@@ -97,10 +98,10 @@ export const visionContent = {
       title: 'Long-Term Goals',
       label: 'Lifelong Direction',
       items: [
-        'Become an Islamic scholar.',
-        'Serve my village and community.',
-        'Contribute to education and knowledge.',
-        'Use technology for meaningful social benefit.',
+        'Become an Imam and serve my village and community.',
+        'Use knowledge responsibly and contribute positively to society.',
+        'Support education, faith, and community growth.',
+        'Combine Islamic values with practical modern technology.',
       ],
     },
   ],

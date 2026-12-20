@@ -48,15 +48,15 @@ export const projects: ProjectItem[] = [
     categoryLabel: 'Educational Platform · Management System',
     categories: ['Educational Platforms', 'Management Systems'],
     description:
-      'A school and hostel management platform designed to support educational administration, student information, academic activities, and institutional management.',
+      'A school and hostel management platform concept for S.V.N Gurukulam Residential School (also referenced at gurukulam.vercel.app) covering student admission, attendance, fees, parents, timetable, academic reports, and hostel management.',
     purpose:
       'To bring school and hostel administrative workflows into one clear, accessible digital platform for institutional use.',
     contribution:
-      'Worked across the website’s design and development, creating a digital platform for school and hostel-related management.',
+      'Worked across the website’s design and development, creating a digital platform concept for school and hostel-related management.',
     highlights: [
-      'School Management',
-      'Hostel Management',
-      'Student Information',
+      'Student Admission & Hostel Management',
+      'Attendance, Fees & Parent Records',
+      'Timetable & Academic Reports',
       'Educational Administration',
       'Digital Management Interface',
     ],
@@ -70,23 +70,23 @@ export const projects: ProjectItem[] = [
   {
     id: 'madarsa-gausiya',
     projectNumber: '02',
-    title: 'Madarsa Gausiya Management Portal',
+    title: 'Madarsa Gausiya Rizviya Islamnagar',
     slug: 'madarsa-gausiya-management-portal',
     categoryLabel: 'Educational Platform · Management System',
     categories: ['Educational Platforms', 'Management Systems'],
     description:
-      'An institutional management portal designed to organize madrasa-related information and educational activities.',
+      'A madrasa website and management portal involving admission, students, attendance, fees, reports, Urdu documents, and poster generation (previously hosted at gausiya.zite.so).',
     purpose:
-      'To support digital administration and structured record organization tailored for a madrasa environment.',
+      'To support digital administration, Urdu documentation, and structured record organization tailored for a madrasa environment.',
     contribution:
-      'Worked on the design and development of a digital management experience for an educational institution.',
+      'Worked on the design and development of a digital management experience for Madarsa Gausiya Rizviya Islamnagar (previous link: https://gausiya.zite.so/).',
     highlights: [
-      'Educational Management',
-      'Student Information',
+      'Admission, Students & Attendance',
+      'Fees Management & Reports',
+      'Urdu Documents & Poster Generation',
       'Institutional Portal',
-      'Digital Administration',
     ],
-    technologies: ['Web Development', 'Digital Interface Design'],
+    technologies: ['Web Development', 'Digital Interface Design', 'Digital Reporting'],
     liveUrl: 'https://gausiya-madarsa.vercel.app/',
     image: '/assets/aistudio/Screenshot_2026-12-19_073816_680187a6.png',
     galleryImages: ['/assets/aistudio/Screenshot_2026-12-19_073816_680187a6.png'],
@@ -153,18 +153,18 @@ export const projects: ProjectItem[] = [
     categoryLabel: 'AI Project · Web Application',
     categories: ['AI Projects', 'Web Applications'],
     description:
-      'An AI-focused web project exploring the integration of artificial intelligence into a web-based experience.',
+      'ONE — Global AI Personal Assistant: a proposed AI-powered personal assistant platform focused on converting problems and goals into organized, practical actions.',
     purpose:
-      'To experiment with presenting AI-assisted tools inside a clean, accessible web interface.',
+      'To explore bringing AI-assisted planning, research, and task organization into one clean, accessible web workspace.',
     contribution:
-      'Explored an AI-oriented digital project through web design and creative development.',
+      'Explored the product concept and web interface for an AI-oriented personal assistant experience.',
     highlights: [
-      'AI Project Concept',
-      'Web Interface',
-      'Digital Innovation',
+      'Proposed AI Assistant Concept',
+      'Problems & Goals → Organized Actions',
+      'Web Interface & Prompt Workflows',
       'AI Exploration',
     ],
-    technologies: ['AI Project Exploration', 'Web Application Design'],
+    technologies: ['AI Project Exploration', 'Web Application Design', 'Prompt Writing'],
     liveUrl: 'https://one-ai.zite.so/',
     image: '/assets/aistudio/Screenshot_2026-12-19_153057_c90adb1a.png',
     galleryImages: ['/assets/aistudio/Screenshot_2026-12-19_153057_c90adb1a.png'],
@@ -174,28 +174,27 @@ export const projects: ProjectItem[] = [
   {
     id: 'ilm-dhiu-niic',
     projectNumber: '06',
-    title: 'ILM / DHIU NIIC Program Management',
+    title: 'ILM App — Integrated Learning & Management',
     slug: 'ilm-dhiu-niic-program-management',
-    categoryLabel: 'Educational Platform · Program Management',
+    categoryLabel: 'Educational Platform · Management System',
     categories: ['Educational Platforms', 'Management Systems'],
     description:
-      'An educational and institutional program-management project focused on organizing activities, participants, competitions, and related information.',
+      'An educational management platform involving student records, classes, competitions, posters, weekly results, library resources, and administrative controls. Database direction: Google Sheets → Supabase PostgreSQL.',
     purpose:
-      'To streamline coordination of institutional events, student participation, and competition records.',
+      'To streamline coordination of student records, competitions, weekly results, library resources, and institutional admin controls.',
     contribution:
-      'Structured the project concept around institutional program workflows and participant organization.',
+      'Structured the platform around educational workflows with a planned transition from Google Sheets to Supabase PostgreSQL.',
     highlights: [
-      'Program Management',
-      'Competition Management',
-      'Participant Information',
-      'Institutional Activities',
-      'Educational Organization',
+      'Student Records & Class Organization',
+      'Competitions, Posters & Weekly Results',
+      'Library Resources & Admin Controls',
+      'Google Sheets → Supabase PostgreSQL',
     ],
-    technologies: ['Educational Platform Concepts'],
+    technologies: ['Educational Platform', 'Google Sheets', 'Supabase PostgreSQL (Direction)'],
     liveUrl: null,
     image: '/assets/aistudio/Screenshot_2026-12-19_152859_f9e8071a.png',
     galleryImages: ['/assets/aistudio/Screenshot_2026-12-19_152859_f9e8071a.png'],
-    featured: false,
+    featured: true,
     motif: 'program',
   },
   {
@@ -250,6 +249,84 @@ export const projects: ProjectItem[] = [
     image: '/assets/aistudio/Screenshot_2026-12-19_153743_b06d198e.png',
     galleryImages: ['/assets/aistudio/Screenshot_2026-12-19_153743_b06d198e.png'],
     featured: true,
+    motif: 'school',
+  },
+  {
+    id: 'dhiu-travel-system',
+    projectNumber: '09',
+    title: 'DHIU Student Travel Management System',
+    slug: 'dhiu-student-travel-management-system',
+    categoryLabel: 'Project Concept · Management System',
+    categories: ['Management Systems', 'Educational Platforms'],
+    description:
+      'A student journey and transport management platform concept featuring ticket PDF extraction, train information, student records, expenses, and accounting.',
+    purpose:
+      'To simplify institutional group travel coordination, ticket tracking, and transparent expense records for students.',
+    contribution:
+      'Planned the feature concept, workflow structure, and data organization for student travel administration (project concept — not yet publicly deployed).',
+    highlights: [
+      'Ticket PDF Extraction Concept',
+      'Train Information & Schedules',
+      'Student Travel Records',
+      'Expenses & Basic Accounting',
+    ],
+    technologies: ['Project Planning', 'Workflow Design', 'Database Concepts'],
+    liveUrl: null,
+    image: null,
+    galleryImages: [],
+    featured: false,
+    motif: 'program',
+  },
+  {
+    id: 'competition-management-system',
+    projectNumber: '10',
+    title: 'Competition Management System',
+    slug: 'competition-management-system',
+    categoryLabel: 'Project Concept · Management System',
+    categories: ['Management Systems', 'Educational Platforms'],
+    description:
+      'A flexible institutional competition platform concept built around rounds, participants, coordinators, manual marks entry, and live leaderboards.',
+    purpose:
+      'To reduce manual errors and organize multi-round student competitions with transparent scoring and real-time standings.',
+    contribution:
+      'Designed the system concept covering coordinator roles, round setup, manual marking workflows, and leaderboard views (project concept).',
+    highlights: [
+      'Rounds & Participant Management',
+      'Coordinator Role Workflows',
+      'Manual Marks Entry',
+      'Live Leaderboards Concept',
+    ],
+    technologies: ['Application Feature Planning', 'Admin Dashboard Concepts', 'Leaderboard Logic'],
+    liveUrl: null,
+    image: null,
+    galleryImages: [],
+    featured: false,
+    motif: 'portal',
+  },
+  {
+    id: 'dhiu-senior-secondary-marksheet',
+    projectNumber: '11',
+    title: 'DHIU Senior Secondary Marksheet',
+    slug: 'dhiu-senior-secondary-marksheet',
+    categoryLabel: 'Google Sheets System · Academic Tool',
+    categories: ['Educational Platforms', 'Management Systems'],
+    description:
+      'A Google Sheets-based academic marksheet tool featuring student lookup, subject marks, grades, ranks, percentage, pass/fail status, and PDF printing.',
+    purpose:
+      'To generate accurate, printable student marksheets quickly using structured spreadsheet formulas and clean lookup templates.',
+    contribution:
+      'Built the spreadsheet concept with automated calculations, student record lookup, and print-ready PDF formatting.',
+    highlights: [
+      'Student Lookup & Subject Marks',
+      'Automatic Grades, Ranks & Percentage',
+      'Pass / Fail Calculation',
+      'PDF Marksheet Printing',
+    ],
+    technologies: ['Google Sheets', 'Microsoft Excel', 'Digital Reporting'],
+    liveUrl: null,
+    image: null,
+    galleryImages: [],
+    featured: false,
     motif: 'school',
   },
 ];

@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   ChevronDown,
   Github,
+  Globe,
   Instagram,
   Mail,
   MessageCircle,
@@ -160,21 +161,60 @@ export function Contact() {
             <div>
               <Mail className="h-5 w-5 text-[#34D399]" />
               <h2 className="mt-4 font-display text-xl font-semibold text-[#F8FAFC]">
-                Email Address
+                Email Addresses
               </h2>
-              <p className="mt-1 text-sm text-[#34D399] break-all">
-                {personalInfo.contact.email}
-              </p>
+              <div className="mt-1 space-y-1">
+                <p className="text-sm text-[#34D399] break-all">
+                  {personalInfo.contact.email}
+                </p>
+                <p className="text-sm text-emerald-300/80 break-all">
+                  {personalInfo.contact.secondaryEmail}
+                </p>
+              </div>
               <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
                 Send me an email for questions, collaboration, or professional communication.
               </p>
             </div>
-            <div className="mt-6 pt-4 border-t border-emerald-900/40">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-emerald-900/40">
               <a
                 href={`mailto:${personalInfo.contact.email}`}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F8FAFC] hover:text-[#34D399] transition-colors"
               >
-                <span>Send Email</span>
+                <span>Primary Email</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href={`mailto:${personalInfo.contact.secondaryEmail}`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#94A3B8] hover:text-[#34D399] transition-colors"
+              >
+                <span>Secondary</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </article>
+
+          {/* Personal Portfolio */}
+          <article className="flex flex-col justify-between rounded-2xl border border-emerald-900/45 bg-[#07130C]/70 p-6">
+            <div>
+              <Globe className="h-5 w-5 text-[#34D399]" />
+              <h2 className="mt-4 font-display text-xl font-semibold text-[#F8FAFC]">
+                Personal Portfolio
+              </h2>
+              <p className="mt-1 text-sm text-[#34D399] break-all">
+                dillubhai.vercel.app
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
+                Visit my personal portfolio website showcasing projects, skills, and education.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-emerald-900/40">
+              <a
+                href={personalInfo.contact.portfolioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#F8FAFC] hover:text-[#34D399] transition-colors"
+              >
+                <span>Visit Website</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>

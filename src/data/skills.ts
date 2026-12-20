@@ -46,6 +46,20 @@ export const skillCategories: SkillCategory[] = [
         name: 'UI/UX Design',
         description: 'Designing clear navigation flows and uncluttered interfaces.',
       },
+      {
+        name: 'Website & Feature Planning',
+        description: 'Planning page structures, user roles, workflows, and practical feature sets.',
+        note: 'Practical focus',
+      },
+      {
+        name: 'Admin Dashboard Concepts',
+        description: 'Structuring management panels for records, attendance, fees, and reports.',
+        note: 'Conceptual & learning',
+      },
+      {
+        name: 'Educational Technology',
+        description: 'Applying web tools and digital workflows to support schools and madrasas.',
+      },
     ],
   },
   {
@@ -102,6 +116,26 @@ export const skillCategories: SkillCategory[] = [
         name: 'Information Organization',
         description: 'Turning institutional requirements into clear, manageable structures.',
       },
+      {
+        name: 'Supabase & PostgreSQL',
+        description: 'Exploring relational database schemas, migration directions, and cloud backends.',
+        note: 'Explored / learning',
+      },
+      {
+        name: 'API Integrations & Auth',
+        description: 'Understanding authentication flows, environment variables, and external APIs.',
+        note: 'Explored / learning',
+      },
+      {
+        name: 'SMS Gateways & DLT',
+        description: 'Explored Twilio, MSG91, and DLT registration concepts for notifications.',
+        note: 'Explored / learning',
+      },
+      {
+        name: 'Security & Encryption Basics',
+        description: 'Learning data encryption, backend configuration, and safe key handling.',
+        note: 'Explored / learning',
+      },
     ],
   },
   {
@@ -126,6 +160,10 @@ export const skillCategories: SkillCategory[] = [
       {
         name: 'Data Organization',
         description: 'Maintaining clean tables, summaries, and readable record sheets.',
+      },
+      {
+        name: 'Digital Reporting',
+        description: 'Designing marksheets, lookup summaries, and printable PDF report layouts.',
       },
     ],
   },
@@ -252,12 +290,14 @@ export const learningApproach = [
 ];
 
 export const futureSkills = [
-  'Advanced JavaScript',
-  'Modern React Development',
+  'Advanced JavaScript & React',
   'Advanced Python',
-  'Database Management',
-  'Backend Development',
-  'AI Integration',
+  'Supabase & PostgreSQL',
+  'Vercel & Google Cloud Run',
+  'imgbb & Media Workflows',
+  'API Integrations & Authentication',
+  'Backend Configuration & Encryption',
+  'AI Integration & Prompt Engineering',
   'Advanced UI/UX Design',
 ];
 

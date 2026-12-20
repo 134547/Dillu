@@ -17,17 +17,17 @@ export const personalInfo = {
   headline: 'Islamic Student | Web Developer | Digital Creator',
   tagline: 'Learning with Purpose. Creating with Passion. Growing with Knowledge.',
   institution: 'Darul Huda Islamic University (DHIU)',
-  academicLevel: 'Senior Secondary Final Year',
+  academicLevel: 'Class 12 / Senior Secondary Final Year',
   location: 'Palamu, Jharkhand, India',
   shortIntro:
-    'I am Dilshad Ansari, a student at Darul Huda Islamic University, passionate about Islamic studies, web development, digital creativity, and transforming ideas into practical digital solutions.',
+    'I am Dilshad Ansari, a Class 12 / Senior Secondary student at Darul Huda Islamic University, passionate about Islamic education, Arabic, web development, AI tools, digital creativity, and transforming ideas into practical digital solutions.',
   aboutParagraphs: [
-    'My name is Dilshad Ansari. I am a Senior Secondary student at Darul Huda Islamic University (DHIU), with a strong interest in Islamic studies, technology, and creative digital development.',
-    'I am passionate about building websites, designing digital platforms, and transforming ideas into practical solutions. I have worked on more than 20 website design and digital projects, including educational platforms, school management systems, institutional portals, and creative web applications.',
-    'My technical interests include web development, UI/UX design, HTML, JavaScript, Python, database concepts, Microsoft Excel, Google Sheets, graphic design, and AI-powered tools.',
-    'Alongside my academic journey, I actively participate in institutional and class activities. I have served as a Mathematics and Science Manager in Anjuman-e-Huda, previously worked as a class secretary, and currently serve as a Fiqh Manager in my class.',
-    'I also enjoy reading Urdu literature, Islamic history, and Urdu novels. My long-term ambition is to become an Islamic scholar and Faqih while continuing to develop my knowledge and capabilities in the field of technology.',
-    'I believe in continuous learning, hard work, leadership, and using knowledge to make a meaningful contribution to society.',
+    'My name is Dilshad Ansari. I am a Class 12 / Senior Secondary student at Darul Huda Islamic University (DHIU) from Palamu, Jharkhand, India, with strong interests in Islamic education, Arabic, technology, website development, AI tools, digital creativity, and educational management systems.',
+    'I enjoy exploring new technologies and transforming ideas into practical digital solutions. I have worked on websites, web applications, educational platforms, institutional portals, and management system concepts — including more than 20 website design and digital projects.',
+    'My technical interests include web development, UI/UX design, website and application feature planning, admin dashboard concepts, digital reporting, prompt writing, database concepts, Microsoft Excel, Google Sheets, and AI-assisted development.',
+    'Alongside my academic journey, I actively participate in institutional and class activities. I have experience in student leadership responsibilities, having served as a Mathematics and Science Manager in Anjuman-e-Huda, previously worked as a class secretary, and currently serving as a Fiqh Manager in my class.',
+    'I also enjoy reading books, Urdu literature, Islamic history, and Urdu novels. For Islamic research, I prefer authentic Sunni / Ahl-e-Sunnat wa Jamaat sources — Qur’an, Hadith, Tafsir, classical Islamic books, and recognized Sunni scholars.',
+    'My ambition is to become an Imam, continue gaining beneficial Islamic and technical knowledge, improve my Arabic and English communication, and serve my village and community.',
   ],
   /** Editable count displayed across the portfolio */
   projectsCountLabel: '20+',
@@ -100,10 +100,12 @@ export const personalInfo = {
     subtitle: string;
     fitClass?: string;
   }>,
-  /** Optional CV file URL — set to your uploaded PDF path when ready */
-  cvUrl: null as string | null,
+  /** Visual CV uploaded by Dilshad Ansari */
+  cvUrl: '/assets/aistudio/image_d67d5292.png' as string | null,
   contact: {
-    email: 'dil.dil.a1345@gmail.com',
+    email: 'arzaildc@gmail.com',
+    secondaryEmail: 'dil.dil.a1345@gmail.com',
+    portfolioUrl: 'https://dillubhai.vercel.app/',
     phone: '+91 72096 29509',
     phoneHref: 'tel:+917209629509',
     githubUrl: 'https://github.com/134547',
@@ -121,11 +123,14 @@ export const personalInfo = {
   profileFields: [
     { label: 'Full Name', value: 'Dilshad Ansari' },
     { label: 'Current Institution', value: 'Darul Huda Islamic University (DHIU)' },
-    { label: 'Academic Level', value: 'Senior Secondary Final Year' },
+    { label: 'Academic Level', value: 'Class 12 / Senior Secondary Final Year' },
     { label: 'Location', value: 'Palamu, Jharkhand, India' },
-    { label: 'Main Interests', value: 'Islamic Studies and Technology' },
+    { label: 'Personal Portfolio', value: 'dillubhai.vercel.app' },
+    { label: 'Ambition', value: 'Become an Imam & Serve My Community' },
+    { label: 'Main Interests', value: 'Islamic Education, Arabic & Technology' },
+    { label: 'Islamic Research Preference', value: 'Sunni / Ahl-e-Sunnat wa Jamaat Sources' },
     { label: 'Favourite Subjects', value: 'Fiqh and Information Technology' },
-    { label: 'Hobbies', value: 'Reading and Web Development' },
+    { label: 'Hobbies', value: 'Reading, Research, AI & Web Development' },
   ] as ProfileField[],
   languages: [
     { name: 'English', proficiency: 'Editable' },
@@ -135,8 +140,13 @@ export const personalInfo = {
   ] as LanguageEntry[],
   interests: [
     {
-      title: 'Islamic Studies',
-      description: 'Deepening understanding of classical and contemporary Islamic sciences.',
+      title: 'Islamic Education & Research',
+      description:
+        'Studying Qur’an, Hadith, Tafsir, and classical books from recognized Sunni / Ahl-e-Sunnat wa Jamaat sources.',
+    },
+    {
+      title: 'Arabic & English',
+      description: 'Continuously improving Arabic language understanding and English communication.',
     },
     {
       title: 'Fiqh',
@@ -144,27 +154,23 @@ export const personalInfo = {
     },
     {
       title: 'Web Development',
-      description: 'Designing structured websites, portals, and practical digital experiences.',
+      description: 'Planning and designing structured websites, portals, and educational management systems.',
     },
     {
       title: 'Urdu Literature',
       description: 'Appreciating classical prose, poetry, and expressive literary traditions.',
     },
     {
-      title: 'Islamic History',
-      description: 'Studying the heritage, scholarship, and milestones of Islamic civilization.',
+      title: 'Reading & Research',
+      description: 'Books, Islamic history, Urdu novels, and continuous self-directed research.',
     },
     {
-      title: 'Reading',
-      description: 'Urdu novels, scholarly works, and continuous self-directed reading.',
+      title: 'Community Service',
+      description: 'Using knowledge and practical digital skills to benefit my village and society.',
     },
     {
-      title: 'Digital Design',
-      description: 'Visual layouts, posters, UI concepts, and creative digital media.',
-    },
-    {
-      title: 'Technology and AI',
-      description: 'Learning modern tools, structured prompting, and emerging workflows.',
+      title: 'AI Tools & Digital Creativity',
+      description: 'Exploring modern tools, prompt writing, digital design, and educational technology.',
     },
   ],
   coreValues: [
@@ -221,18 +227,18 @@ export const personalInfo = {
   ],
   vision: {
     paragraphs: [
-      'My primary ambition is to become an Islamic scholar and Faqih. I want to continue my Islamic education, deepen my understanding of Fiqh, and contribute positively to society through knowledge and service.',
-      'Alongside my Islamic studies, I want to continue developing my skills in web development, technology, and digital creativity.',
-      'I also have an interest in higher competitive studies and may pursue UPSC/IPS preparation in the future.',
+      'My primary ambition is to become an Imam, continue gaining authentic Islamic knowledge, and deepen my understanding of Fiqh and Sunni / Ahl-e-Sunnat wa Jamaat scholarship so I can serve my village and community.',
+      'Alongside my Islamic education, I want to improve my Arabic and English, develop stronger technical and web development skills, and learn more about AI and educational technology.',
+      'I want to build useful websites, applications, and management platforms that help educational institutions and contribute positively to society. I also maintain an interest in higher competitive studies such as UPSC/IPS preparation.',
     ],
     goals: [
-      'Become an Islamic scholar.',
-      'Develop deep knowledge of Fiqh.',
-      'Continue higher Islamic education.',
-      'Improve my web development skills.',
-      'Build useful educational and digital platforms.',
-      'Learn new technologies.',
-      'Contribute to society through knowledge and hard work.',
+      'Become an Imam and serve my village and community.',
+      'Continue gaining authentic Islamic knowledge and study Fiqh.',
+      'Research from Qur’an, Hadith, Tafsir, and recognized Sunni scholars.',
+      'Improve Arabic language and English communication.',
+      'Develop technical skills in web development, databases, and AI.',
+      'Build useful platforms that help educational institutions.',
+      'Use knowledge responsibly and contribute positively to society.',
     ],
   },
 };

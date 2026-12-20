@@ -12,8 +12,8 @@ export interface EducationEntry {
 
 export const currentEducation = {
   institution: 'Darul Huda Islamic University (DHIU)',
-  level: 'Senior Secondary Final Year',
-  favouriteSubjects: ['Fiqh', 'Information Technology'],
+  level: 'Class 12 / Senior Secondary Final Year',
+  favouriteSubjects: ['Fiqh', 'Arabic', 'Information Technology'],
   activities: [
     'Institutional academic activities',
     'Class responsibilities',
@@ -58,23 +58,23 @@ export const favouriteSubjects = [
 ];
 
 export const learningInterests = [
-  'Islamic Sciences',
+  'Islamic Education & Research (Sunni / Ahl-e-Sunnat wa Jamaat)',
+  'Qur’an, Hadith, Tafsir & Classical Books',
   'Fiqh',
-  'Arabic Studies',
-  'Web Development',
-  'Programming',
-  'Artificial Intelligence',
-  'Database Concepts',
-  'Digital Design',
+  'Arabic Language',
+  'English Communication',
+  'Reading & Research',
+  'Web Development & AI Tools',
+  'Database Concepts & Educational Technology',
 ];
 
 export const educationalGoals = [
-  'Complete my current Senior Secondary education.',
-  'Continue higher Islamic education.',
-  'Deepen my understanding of Fiqh.',
-  'Work towards becoming an Islamic scholar and Faqih.',
-  'Continue developing web development and programming skills.',
-  'Explore further academic opportunities, including my interest in UPSC/IPS preparation.',
+  'Complete Class 12 / Senior Secondary at Darul Huda Islamic University.',
+  'Continue higher Islamic education and research from recognized Sunni sources.',
+  'Improve Arabic language and English communication.',
+  'Work towards becoming an Imam and serving my village and community.',
+  'Continue developing web development, database, and AI skills.',
+  'Help educational institutions through technology and explore UPSC/IPS preparation.',
 ];
 
 export const educationTimeline: EducationEntry[] = [
@@ -92,10 +92,10 @@ export const educationTimeline: EducationEntry[] = [
     id: 'dhiu',
     stageLabel: 'Current Education',
     institution: 'Darul Huda Islamic University (DHIU)',
-    level: 'Senior Secondary Final Year',
+    level: 'Class 12 / Senior Secondary Final Year',
     dateRange: null,
     description:
-      'Pursuing Senior Secondary studies with strong focus on Fiqh and Information Technology alongside active class and institutional responsibilities.',
+      'Pursuing Class 12 / Senior Secondary studies with strong focus on Islamic studies, Arabic, English communication, Fiqh, and Information Technology alongside active class leadership.',
     highlights: [
       'Fiqh Manager (Current Class)',
       'Mathematics & Science Manager (Anjuman-e-Huda)',
