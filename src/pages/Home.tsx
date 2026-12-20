@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -26,6 +26,7 @@ import { SpotlightCard } from '../components/SpotlightCard';
 import { CvNoticeModal } from '../components/CvNoticeModal';
 import { PageMeta } from '../components/PageMeta';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { MetricTile } from '../components/MetricTile';
 
 type HomeProjectTab = 'featured' | 'education' | 'webapps';
 
@@ -139,7 +140,7 @@ export function Home() {
               <div className="mt-9 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_42px_rgba(52,211,153,0.45)] transition-all whitespace-nowrap"
+                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all whitespace-nowrap"
                 >
                   <span>Explore My Work</span>
                   <ArrowRight className="h-4 w-4" />
@@ -172,65 +173,46 @@ export function Home() {
             </motion.div>
           </div>
 
-          {/* CodeSpot-inspired animated dark-emerald metrics bar */}
+          {/* High-speed odometer metrics bar (hover or click any tile to re-spin) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-14 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_60px_-20px_rgba(16,185,129,0.32)]"
+            transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-14 overflow-hidden rounded-2xl border border-emerald-500/30 surface-glass shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]"
           >
             <div className="grid grid-cols-2 divide-y divide-emerald-900/45 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
-              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
-                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
-                  <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1500} />
-                </p>
-                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
-                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
-                  Digital Projects
-                </p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
-                  Websites &amp; portals built
-                </p>
-              </div>
-
-              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
-                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
-                  <AnimatedCounter to={projects.length} padZero={2} duration={1300} />
-                </p>
-                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
-                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
-                  Showcased Builds
-                </p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
-                  Featured in portfolio
-                </p>
-              </div>
-
-              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
-                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
-                  <AnimatedCounter to={liveProjects.length} padZero={2} duration={1200} />
-                </p>
-                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
-                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
-                  Live Web Links
-                </p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
-                  Deployed &amp; accessible
-                </p>
-              </div>
-
-              <div className="group p-6 sm:p-7 transition-colors hover:bg-emerald-950/35">
-                <p className="font-display text-4xl font-bold tracking-tight text-electric-gradient sm:text-5xl">
-                  <AnimatedCounter to={awards.length} padZero={2} duration={1100} />
-                </p>
-                <div aria-hidden="true" className="my-3 h-px w-8 bg-[#10B981]/60 transition-all duration-300 group-hover:w-14 group-hover:bg-[#34D399]" />
-                <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
-                  Recognitions
-                </p>
-                <p className="mt-0.5 text-xs text-[#94A3B8]">
-                  Reader &amp; leadership awards
-                </p>
-              </div>
+              <MetricTile
+                value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                suffix="+"
+                duration={580}
+                label="Digital Projects"
+                sublabel="Websites & portals built"
+                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+              />
+              <MetricTile
+                value={projects.length}
+                padZero={2}
+                duration={520}
+                label="Showcased Builds"
+                sublabel="Featured in portfolio"
+                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+              />
+              <MetricTile
+                value={liveProjects.length}
+                padZero={2}
+                duration={480}
+                label="Live Web Links"
+                sublabel="Deployed & accessible"
+                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+              />
+              <MetricTile
+                value={awards.length}
+                padZero={2}
+                duration={460}
+                label="Recognitions"
+                sublabel="Reader & leadership awards"
+                sizeClass="text-4xl sm:text-5xl lg:text-[3.25rem]"
+              />
             </div>
           </motion.div>
         </div>
@@ -281,7 +263,7 @@ export function Home() {
                     <Code2 className="h-5 w-5 text-[#34D399]" />
                   </div>
                   <span className="tabular-nums text-xs font-medium text-[#6EE7B7]">
-                    <AnimatedCounter to={liveProjects.length} duration={1000} /> live links
+                    <AnimatedCounter to={liveProjects.length} mode="turbo" duration={420} /> live links
                   </span>
                 </div>
                 <h3 className="mt-4 font-display text-2xl font-semibold text-[#F8FAFC]">
@@ -299,14 +281,14 @@ export function Home() {
                       href={proj.liveUrl as string}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-[#34D399]"
+                      className="group/row flex items-center justify-between gap-4 py-3 text-sm transition-colors hover:text-[#34D399]"
                     >
-                      <span className="font-medium text-[#F8FAFC] truncate">
+                      <span className="font-medium text-[#F8FAFC] truncate transition-transform duration-150 group-hover/row:translate-x-1">
                         {proj.title}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs text-[#34D399] shrink-0">
                         <span>Visit</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover/row:translate-x-0.5 group-hover/row:-translate-y-0.5" />
                       </span>
                     </a>
                   ))}
@@ -480,15 +462,24 @@ export function Home() {
             </div>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleProjects.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                onSelect={setSelectedProject}
-              />
-            ))}
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {visibleProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onSelect={setSelectedProject}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
 
           <div className="mt-10 flex justify-center">
             <Link
@@ -586,7 +577,7 @@ export function Home() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/vision"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_42px_rgba(52,211,153,0.45)] transition-all"
+              className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] transition-all"
             >
               <span>Explore My Vision</span>
               <ArrowRight className="h-4 w-4" />

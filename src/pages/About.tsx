@@ -12,10 +12,12 @@ import {
 import { personalInfo } from '../data/personalInfo';
 import { leadershipRoles } from '../data/experience';
 import { awards } from '../data/achievements';
+import { projects } from '../data/projects';
 import { EDITORIAL_ASSETS } from '../data/assets';
 import { ProfileFrame } from '../components/ProfileFrame';
 import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
+import { MetricTile } from '../components/MetricTile';
 
 export function About() {
   const roleIcons = [Scale, Calculator, FileText];
@@ -66,6 +68,44 @@ export function About() {
 
             <div className="lg:col-span-5">
               <ProfileFrame className="h-full min-h-[320px] lg:min-h-[380px]" />
+            </div>
+          </div>
+
+          {/* High-speed odometer summary strip */}
+          <div className="mt-12 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
+            <div className="grid grid-cols-2 divide-y divide-emerald-900/45 sm:grid-cols-4 sm:divide-y-0 sm:divide-x">
+              <MetricTile
+                value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                suffix="+"
+                duration={560}
+                label="Digital Projects"
+                sublabel="Websites & apps built"
+                sizeClass="text-3xl sm:text-4xl"
+              />
+              <MetricTile
+                value={projects.length}
+                padZero={2}
+                duration={500}
+                label="Featured Builds"
+                sublabel="Published in showcase"
+                sizeClass="text-3xl sm:text-4xl"
+              />
+              <MetricTile
+                value={leadershipRoles.length}
+                padZero={2}
+                duration={460}
+                label="Leadership Roles"
+                sublabel="At DHIU"
+                sizeClass="text-3xl sm:text-4xl"
+              />
+              <MetricTile
+                value={awards.length}
+                padZero={2}
+                duration={440}
+                label="Recognitions"
+                sublabel="Awards earned"
+                sizeClass="text-3xl sm:text-4xl"
+              />
             </div>
           </div>
         </div>

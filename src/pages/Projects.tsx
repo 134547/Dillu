@@ -14,6 +14,7 @@ import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
 import { AnimatedCounter } from '../components/AnimatedCounter';
+import { MetricTile } from '../components/MetricTile';
 
 const DEVELOPMENT_STEPS = [
   {
@@ -119,8 +120,14 @@ export function Projects() {
 
           <div className="mt-10 grid grid-cols-2 gap-6 border-t border-emerald-900/45 pt-7 sm:grid-cols-4">
             <div>
-              <p className="font-display text-3xl font-bold text-electric-gradient tabular-nums">
-                <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1400} />
+              <p className="font-display text-3xl font-bold tabular-nums sm:text-4xl">
+                <AnimatedCounter
+                  to={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                  suffix="+"
+                  duration={540}
+                  mode="odometer"
+                  glyphClassName="text-electric-gradient"
+                />
               </p>
               <p className="mt-0.5 text-xs text-[#94A3B8]">
                 {personalInfo.projectsCountDescription}
@@ -191,7 +198,15 @@ export function Projects() {
 
             <div className="flex items-center gap-4 text-xs text-[#94A3B8]">
               <span className="tabular-nums">
-                Showing {filteredProjects.length} of {projects.length} featured projects
+                Showing{' '}
+                <AnimatedCounter
+                  to={filteredProjects.length}
+                  mode="turbo"
+                  duration={260}
+                  replayKey={filteredProjects.length}
+                  glyphClassName="font-semibold text-[#6EE7B7]"
+                />{' '}
+                of {projects.length} featured projects
               </span>
               {hasActiveCriteria && (
                 <button
@@ -266,14 +281,16 @@ export function Projects() {
                 will be added here as they are completed.
               </p>
             </div>
-            <div className="lg:col-span-4 rounded-2xl border border-emerald-500/30 bg-[#030705]/75 p-7 text-center shadow-[0_0_40px_-18px_rgba(16,185,129,0.35)]">
-              <p className="font-display text-5xl font-bold text-electric-gradient tabular-nums">
-                <AnimatedCounter to={parseInt(personalInfo.projectsCountLabel, 10) || 20} suffix="+" duration={1500} />
-              </p>
-              <p className="mt-2 text-sm font-medium text-[#F8FAFC]">
-                {personalInfo.projectsCountDescription}
-              </p>
-              <p className="mt-1 text-xs text-[#6EE7B7]">Websites, Portals &amp; Digital Apps</p>
+            <div className="lg:col-span-4 overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#030705]/80 text-center shadow-[0_0_48px_-18px_rgba(16,185,129,0.4)]">
+              <MetricTile
+                value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                suffix="+"
+                duration={580}
+                label={personalInfo.projectsCountDescription}
+                sublabel="Websites, Portals & Digital Apps"
+                sizeClass="text-5xl sm:text-6xl"
+                centered
+              />
             </div>
           </div>
         </div>

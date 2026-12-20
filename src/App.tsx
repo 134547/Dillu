@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { BackToTop } from './components/BackToTop';
 import { PageTransition } from './components/PageTransition';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Home } from './pages/Home';
 import { About } from './pages/About';
 import { Education } from './pages/Education';
@@ -128,6 +129,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
+        <ScrollProgressBar />
         <div className="flex min-h-screen flex-col bg-[#030705] text-[#F8FAFC]">
           <Navbar />
           <main className="flex-1">

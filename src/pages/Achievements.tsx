@@ -13,6 +13,7 @@ import { AwardCard } from '../components/AwardCard';
 import { LightboxModal, type LightboxEntry } from '../components/LightboxModal';
 import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
+import { MetricTile } from '../components/MetricTile';
 
 const STAGE_RECOGNITION_PHOTO: LightboxEntry = {
   id: 'stage-recognition-darul-huda',
@@ -80,6 +81,35 @@ export function Achievements() {
             continuous improvement. My journey includes academic recognition, leadership awards,
             competitions, and institutional participation.
           </p>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-emerald-500/25 surface-glass shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
+            <div className="grid grid-cols-1 divide-y divide-emerald-900/45 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+              <MetricTile
+                value={awards.length}
+                padZero={2}
+                duration={480}
+                label="Awards & Honors"
+                sublabel="Academic & leadership"
+                sizeClass="text-4xl sm:text-5xl"
+              />
+              <MetricTile
+                value={CERTIFICATE_CATEGORIES.length - 1}
+                padZero={2}
+                duration={520}
+                label="Certificate Tracks"
+                sublabel="Organized archive"
+                sizeClass="text-4xl sm:text-5xl"
+              />
+              <MetricTile
+                value={competitionsParticipation.length}
+                padZero={2}
+                duration={540}
+                label="Activity Areas"
+                sublabel="Debate, speech & writing"
+                sizeClass="text-4xl sm:text-5xl"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
