@@ -21,7 +21,7 @@ const STAGE_RECOGNITION_PHOTO: LightboxEntry = {
   subtitle: 'Event Moment · Darul Huda',
   description:
     'On-stage recognition ceremony captured at Darul Huda with the Arts Runners Up rolling trophy visible in the foreground.',
-  imageUrl: '/assets/aistudio/image_6f2be790.png',
+  imageUrl: '/assets/aistudio/image_0f534ac9.png',
 };
 
 export function Achievements() {

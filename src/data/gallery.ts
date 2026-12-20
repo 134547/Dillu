@@ -436,7 +436,7 @@ export const galleryItems: GalleryItem[] = [
     category: 'Events & Activities',
     description:
       'On-stage recognition moment at Darul Huda with the Arts Runners Up rolling trophy displayed in the foreground.',
-    imageUrl: '/assets/aistudio/image_6f2be790.png',
+    imageUrl: '/assets/aistudio/image_0f534ac9.png',
     objectPosition: 'top',
     span: 'standard',
   },
