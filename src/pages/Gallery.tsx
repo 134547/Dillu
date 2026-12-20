@@ -54,9 +54,9 @@ export function Gallery() {
             A Visual Collection of My Journey, Creativity, Projects, and Experiences.
           </p>
           <p className="mt-4 sm:mt-5 max-w-2xl text-sm leading-relaxed text-[#94A3B8]">
-            Featuring real photography from stage recognitions, sound console operations, paintings,
-            event posters, and live web projects — alongside editorial artwork and open slots for
-            future certificates.
+            Real campus photography from Darul Huda Islamic University, Khayal 2K26 teams,
+            controllers, judges, candidates, stage &amp; sports moments, paintings, custom brand
+            logos, live sound operations, and web projects.
           </p>
         </div>
       </section>
@@ -88,7 +88,7 @@ export function Gallery() {
             <article
               key={item.id}
               className={`group flex flex-col overflow-hidden rounded-2xl border border-emerald-900/45 bg-[#07130C]/65 transition-colors hover:border-[#10B981]/60 ${
-                item.span === 'wide' && activeCategory === 'All' ? 'lg:col-span-2' : ''
+                item.span === 'wide' && filteredItems.length >= 3 ? 'sm:col-span-2 lg:col-span-2' : ''
               }`}
             >
               <button
@@ -100,7 +100,7 @@ export function Gallery() {
                 {item.imageUrl ? (
                   <div
                     className={`relative overflow-hidden bg-[#030705] ${
-                      item.span === 'wide' && activeCategory === 'All'
+                      item.span === 'wide' && filteredItems.length >= 3
                         ? 'aspect-[16/9]'
                         : 'aspect-[4/3]'
                     }`}

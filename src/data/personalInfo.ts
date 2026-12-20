@@ -34,6 +34,32 @@ export const personalInfo = {
   projectsCountDescription: 'Website Design and Digital Projects',
   /** User-selected white-turban portrait photograph */
   profilePhotoUrl: '/assets/aistudio/11766509_c44a3af3.jpg' as string | null,
+  /** Curated personal photos cycled in the auto-rotating hero portrait frame */
+  heroPortraitSlides: [
+    {
+      url: '/assets/aistudio/11766509_c44a3af3.jpg',
+      alt: 'Dilshad Ansari — crisp front portrait in white turban',
+      title: 'Dilshad Ansari',
+      subtitle: 'Darul Huda Islamic University · Palamu',
+    },
+    {
+      url: '/assets/aistudio/IMG_20260319_083239_172_21b9fa83.jpg',
+      alt: 'Dilshad Ansari seated outdoors at Darul Huda Islamic University campus',
+      title: 'Campus Portrait',
+      subtitle: 'Darul Huda Islamic University',
+    },
+    {
+      url: '/assets/aistudio/IMG-20260821-WA0050_ee733565.jpg',
+      alt: 'Dilshad Ansari holding the framed Afnan Friends Darul Huda photo',
+      title: 'Afnan Friends · 23rd Batch',
+      subtitle: 'Darul Huda Islamic University',
+    },
+  ] as Array<{
+    url: string;
+    alt: string;
+    title: string;
+    subtitle: string;
+  }>,
   /** Optional CV file URL — set to your uploaded PDF path when ready */
   cvUrl: null as string | null,
   contact: {

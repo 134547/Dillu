@@ -21,15 +21,74 @@ import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
 import { LightboxModal, type LightboxEntry } from '../components/LightboxModal';
 
-const LIVE_OPERATIONS_MEDIA: LightboxEntry[] = [
+const KHAYAL_TEAM_MEDIA: LightboxEntry[] = [
   {
-    id: 'exp-noesis-poster',
-    title: 'NOESIS — Khayal 2K26 Team Poster',
-    subtitle: 'Program Leadership · Manager',
+    id: 'khayal-noesis',
+    title: 'NOESIS — Team Leadership',
+    subtitle: 'Khayal 2K26 · Manager (Dilshad Ansari)',
     description:
-      'Team leadership poster for NOESIS (Khayal 2K26), featuring Dilshad Ansari in the Manager role.',
+      'Official team leadership poster for NOESIS (Khayal 2K26), featuring Dilshad Ansari in the Manager role alongside the Leader and Asst. LDR.',
     imageUrl: '/assets/aistudio/file_00000000e30481fdb88dbe483095d9e6_fa929851.png',
   },
+  {
+    id: 'khayal-kairos',
+    title: 'KAIROS — Team Leadership',
+    subtitle: 'Khayal 2K26 · Official Team',
+    description:
+      'Official team leadership poster for KAIROS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0009_3a78b559.jpg',
+  },
+  {
+    id: 'khayal-logos',
+    title: 'LOGOS — Team Leadership',
+    subtitle: 'Khayal 2K26 · Official Team',
+    description:
+      'Official team leadership poster for LOGOS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0008_14228b69.jpg',
+  },
+  {
+    id: 'khayal-ontos',
+    title: 'ONTOS — Team Leadership',
+    subtitle: 'Khayal 2K26 · Official Team',
+    description:
+      'Official team leadership poster for ONTOS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0010_3b16f92b.jpg',
+  },
+  {
+    id: 'khayal-controllers',
+    title: 'Art-Fest CONTROLLERS 2K26',
+    subtitle: 'Khayal 2K26 · Event Controllers',
+    description:
+      'Official Khayal 2K26 Art-Fest Controllers poster honoring the coordination team.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0006_17f083b1.jpg',
+  },
+  {
+    id: 'khayal-field-controllers',
+    title: 'Field Controllers on Duty',
+    subtitle: 'Khayal 2K26 · Sports Coordination',
+    description:
+      'Controllers with whistles overseeing live outdoor Sports Fest matches.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0097_ce99271d.jpg',
+  },
+  {
+    id: 'khayal-judge-panel',
+    title: 'Judges Reviewing Evaluations',
+    subtitle: 'Khayal 2K26 · Judging Panel',
+    description:
+      'Two judges discussing evaluation notes during Khayal 2K26 competitive rounds.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0025_2928d931.jpg',
+  },
+  {
+    id: 'khayal-collage',
+    title: 'Glimpses of Khayal 2K26',
+    subtitle: 'Khayal 2K26 · Sports & Arts Fest',
+    description:
+      'Full collage of Sports Fest, Arts Fest, stage performances, judges, and student highlights.',
+    imageUrl: '/assets/aistudio/Noesis_COLLAGE_DIGITAL_394b38fa.jpg',
+  },
+];
+
+const LIVE_OPERATIONS_MEDIA: LightboxEntry[] = [
   {
     id: 'exp-audio-console',
     title: 'Operating Sound Console',
@@ -54,6 +113,19 @@ const LIVE_OPERATIONS_MEDIA: LightboxEntry[] = [
       'SMProfessional mixing console paired with equalizer and Ahuja amplifier rack setup.',
     imageUrl: '/assets/aistudio/IMG-20260830-WA0001_47169691.jpg',
   },
+  {
+    id: 'exp-candidate-podium',
+    title: 'Stage Program & Podium Session',
+    subtitle: 'Program Coordination · Khayal 2K26',
+    description:
+      'Candidate delivering a speech at the podium while scoring desk coordinates beside the stage.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0106_c06fc4a7.jpg',
+  },
+];
+
+const ALL_EXPERIENCE_MEDIA: LightboxEntry[] = [
+  ...KHAYAL_TEAM_MEDIA,
+  ...LIVE_OPERATIONS_MEDIA,
 ];
 
 const OVERVIEW_ITEMS = [
@@ -202,19 +274,68 @@ export function Experience() {
             })}
           </div>
 
+          {/* Khayal 2K26 — 4 Teams, Controllers & Judges */}
+          <div className="mt-16 border-t border-emerald-900/40 pt-14">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <SectionHeader
+                kicker="Khayal 2K26 · Darul Huda"
+                title="4 Teams, Controllers & Judges"
+                description="Official leadership posters for NOESIS, KAIROS, LOGOS, and ONTOS alongside Art-Fest controllers and judging panel highlights."
+              />
+              <Link
+                to="/gallery"
+                className="inline-flex items-center gap-2 text-sm font-medium text-[#34D399] hover:text-[#F8FAFC] transition-colors whitespace-nowrap"
+              >
+                <span>Open Full Gallery</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {KHAYAL_TEAM_MEDIA.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setMediaIndex(idx)}
+                  aria-label={`Inspect ${item.title}`}
+                  className="group overflow-hidden rounded-2xl border border-emerald-900/45 bg-[#030705]/75 text-left transition-colors hover:border-[#10B981]/60 cursor-pointer"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#07130C]">
+                    <img
+                      src={item.imageUrl as string}
+                      alt={item.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030705]/70 via-transparent to-transparent" />
+                    <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-800/50 bg-[#030705]/80 text-[#F8FAFC] opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs text-[#34D399]">{item.subtitle.split(' · ')[1] ?? 'Khayal 2K26'}</p>
+                    <h3 className="mt-1 font-display text-sm font-semibold text-[#F8FAFC]">
+                      {item.title}
+                    </h3>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Live Program & Audio Operations Photos */}
           <div className="mt-16 border-t border-emerald-900/40 pt-14">
             <SectionHeader
               kicker="Behind the Scenes"
               title="Program & Sound Operating Highlights"
-              description="Real photos from institutional program coordination, team posters, and live audio console handling."
+              description="Real photos from live stage sessions and audio console handling during institutional programs."
             />
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {LIVE_OPERATIONS_MEDIA.map((item, idx) => (
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setMediaIndex(idx)}
+                  onClick={() => setMediaIndex(KHAYAL_TEAM_MEDIA.length + idx)}
                   aria-label={`Inspect ${item.title}`}
                   className="group overflow-hidden rounded-2xl border border-emerald-900/45 bg-[#030705]/75 text-left transition-colors hover:border-[#10B981]/60 cursor-pointer"
                 >
@@ -327,7 +448,7 @@ export function Experience() {
         </div>
       </section>
       <LightboxModal
-        items={LIVE_OPERATIONS_MEDIA}
+        items={ALL_EXPERIENCE_MEDIA}
         activeIndex={mediaIndex}
         onClose={() => setMediaIndex(null)}
         onChangeIndex={setMediaIndex}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -7,6 +8,7 @@ import {
   Code2,
   GraduationCap,
   Laptop,
+  Maximize2,
 } from 'lucide-react';
 import {
   currentEducation,
@@ -20,8 +22,37 @@ import {
 import { EDITORIAL_ASSETS } from '../data/assets';
 import { SectionHeader } from '../components/SectionHeader';
 import { PageMeta } from '../components/PageMeta';
+import { LightboxModal, type LightboxEntry } from '../components/LightboxModal';
+
+const DHIU_CAMPUS_MEDIA: LightboxEntry[] = [
+  {
+    id: 'edu-dhiu-flowers',
+    title: 'Darul Huda Islamic University — Main Campus',
+    subtitle: 'Campus Photography · Darul Huda',
+    description:
+      'Main white-domed building of Darul Huda Islamic University framed by golden cosmos flowers beneath dramatic skies.',
+    imageUrl: '/assets/aistudio/IMG-20260827-WA0000_1fd3dad1.jpg',
+  },
+  {
+    id: 'edu-dhiu-monsoon',
+    title: 'MONSOON @ DHIU',
+    subtitle: 'Campus Atmosphere · Darul Huda',
+    description:
+      'Five-frame monsoon collage capturing rain-soaked courtyards and stormy skies across campus.',
+    imageUrl: '/assets/aistudio/IMG-20260708-WA0000_6a94e82f.jpg',
+  },
+  {
+    id: 'edu-afnan-friends',
+    title: 'Afnan Friends — Class Group Photo',
+    subtitle: '23rd Batch · Darul Huda',
+    description:
+      'Classmates posing together holding the framed Afnan Friends Darul Huda Islamic University batch collage.',
+    imageUrl: '/assets/aistudio/IMG-20260821-WA0052_fb751865.jpg',
+  },
+];
 
 export function Education() {
+  const [campusIndex, setCampusIndex] = useState<number | null>(null);
   return (
     <div>
       <PageMeta
@@ -61,50 +92,101 @@ export function Education() {
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
         <SectionHeader kicker="Currently Studying" title="Current Institution" />
 
-        <div className="mt-8 sm:mt-10 rounded-2xl border border-emerald-900/45 bg-[#07130C]/70 p-5 sm:p-8 lg:p-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-4 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-800/50 bg-[#030705]/70 text-[#34D399]">
-                  <GraduationCap className="h-6 w-6" />
-                </div>
-                <p className="mt-5 text-xs text-[#34D399]">Active Academic Level</p>
-                <h2 className="mt-1 font-display text-2xl font-semibold text-[#F8FAFC]">
+        <div className="mt-8 sm:mt-10 overflow-hidden rounded-2xl border border-emerald-900/45 bg-[#07130C]/70">
+          {/* Featured real campus hero photograph */}
+          <button
+            type="button"
+            onClick={() => setCampusIndex(0)}
+            aria-label="Open Darul Huda Islamic University campus photo"
+            className="group relative block w-full overflow-hidden border-b border-emerald-900/45 bg-[#030705] text-left cursor-pointer"
+          >
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden">
+              <img
+                src={DHIU_CAMPUS_MEDIA[0].imageUrl as string}
+                alt="Darul Huda Islamic University main domed building framed by golden flowers"
+                loading="eager"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030705] via-[#030705]/30 to-transparent" />
+              <span className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-emerald-500/40 bg-[#030705]/70 text-[#F8FAFC] opacity-80 transition-opacity group-hover:opacity-100">
+                <Maximize2 className="h-4 w-4" />
+              </span>
+              <div className="absolute inset-x-0 bottom-0 px-5 pb-4 pt-6 sm:px-8 sm:pb-6 lg:px-10">
+                <p className="text-xs font-medium text-[#6EE7B7]">Active Academic Institution</p>
+                <h2 className="mt-1 font-display text-2xl font-bold text-[#F8FAFC] sm:text-3xl">
                   {currentEducation.institution}
                 </h2>
-                <p className="mt-2 text-sm text-[#94A3B8]">{currentEducation.level}</p>
               </div>
-              <p className="mt-6 text-xs text-slate-500">
-                Institution emblem placeholder — no unofficial logo used.
-              </p>
             </div>
+          </button>
 
-            <div className="lg:col-span-8 grid grid-cols-1 gap-8 border-t border-emerald-900/45 pt-8 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <div>
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">Favourite Subjects</h3>
-                <p className="mt-2 text-sm text-[#94A3B8]">
-                  {currentEducation.favouriteSubjects.join(' · ')}
-                </p>
-
-                <h3 className="mt-6 text-sm font-semibold text-[#F8FAFC]">
-                  Academic Activities
-                </h3>
-                <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
-                  {currentEducation.activities.map((item) => (
-                    <li key={item}>— {item}</li>
+          <div className="p-5 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-4 flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-800/50 bg-[#030705]/70 text-[#34D399]">
+                    <GraduationCap className="h-5 w-5" />
+                  </div>
+                  <p className="mt-4 text-xs text-[#34D399]">Current Level</p>
+                  <p className="mt-1 font-display text-xl font-semibold text-[#F8FAFC]">
+                    {currentEducation.level}
+                  </p>
+                </div>
+                <div className="mt-6 flex items-center gap-3">
+                  {DHIU_CAMPUS_MEDIA.slice(1).map((item, offset) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setCampusIndex(offset + 1)}
+                      aria-label={`View ${item.title}`}
+                      className="group relative h-14 w-20 overflow-hidden rounded-lg border border-emerald-900/55 bg-[#030705] cursor-pointer hover:border-[#34D399]"
+                    >
+                      <img
+                        src={item.imageUrl as string}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </button>
                   ))}
-                </ul>
+                  <Link
+                    to="/gallery"
+                    className="text-xs font-medium text-[#34D399] hover:text-[#F8FAFC] transition-colors"
+                  >
+                    More Campus Photos →
+                  </Link>
+                </div>
               </div>
 
-              <div>
-                <h3 className="text-sm font-semibold text-[#F8FAFC]">
-                  Leadership Responsibilities
-                </h3>
-                <ul className="mt-2.5 space-y-2.5 text-sm text-[#94A3B8]">
-                  {currentEducation.leadershipRoles.map((role) => (
-                    <li key={role}>— {role}</li>
-                  ))}
-                </ul>
+              <div className="lg:col-span-8 grid grid-cols-1 gap-8 border-t border-emerald-900/45 pt-8 sm:grid-cols-2 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                <div>
+                  <h3 className="text-sm font-semibold text-[#F8FAFC]">Favourite Subjects</h3>
+                  <p className="mt-2 text-sm text-[#94A3B8]">
+                    {currentEducation.favouriteSubjects.join(' · ')}
+                  </p>
+
+                  <h3 className="mt-6 text-sm font-semibold text-[#F8FAFC]">
+                    Academic Activities
+                  </h3>
+                  <ul className="mt-2.5 space-y-2 text-sm text-[#94A3B8]">
+                    {currentEducation.activities.map((item) => (
+                      <li key={item}>— {item}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                    Leadership Responsibilities
+                  </h3>
+                  <ul className="mt-2.5 space-y-2.5 text-sm text-[#94A3B8]">
+                    {currentEducation.leadershipRoles.map((role) => (
+                      <li key={role}>— {role}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -340,6 +422,13 @@ export function Education() {
           </div>
         </div>
       </section>
+
+      <LightboxModal
+        items={DHIU_CAMPUS_MEDIA}
+        activeIndex={campusIndex}
+        onClose={() => setCampusIndex(null)}
+        onChangeIndex={setCampusIndex}
+      />
     </div>
   );
 }

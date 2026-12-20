@@ -3,7 +3,8 @@ import { EDITORIAL_ASSETS } from './assets';
 export type GalleryCategory =
   | 'All'
   | 'Personal'
-  | 'Education'
+  | 'DHIU Campus'
+  | 'Khayal 2K26'
   | 'Projects'
   | 'Website Designs'
   | 'Posters & Graphics'
@@ -33,7 +34,8 @@ export interface GalleryItem {
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'All',
   'Personal',
-  'Education',
+  'DHIU Campus',
+  'Khayal 2K26',
   'Projects',
   'Website Designs',
   'Posters & Graphics',
@@ -43,15 +45,382 @@ export const GALLERY_CATEGORIES: GalleryCategory[] = [
 ];
 
 export const galleryItems: GalleryItem[] = [
+  /* ── Featured Campus Banner ── */
+  {
+    id: 'dhiu-campus-flowers',
+    title: 'Darul Huda Islamic University — Campus View',
+    category: 'DHIU Campus',
+    description:
+      'Darul Huda Islamic University main domed building framed by golden cosmos flowers beneath dramatic skies.',
+    imageUrl: '/assets/aistudio/IMG-20260827-WA0000_1fd3dad1.jpg',
+    objectPosition: 'center',
+    span: 'wide',
+  },
+
+  /* ── Personal Portraits (Featured up front) ── */
   {
     id: 'personal-portrait',
     title: 'Dilshad Ansari — Portrait',
     category: 'Personal',
-    description: 'Updated personal portrait used across the portfolio hero and profile sections.',
+    description: 'Primary white-turban portrait featured on the hero slideshow and profile sections.',
     imageUrl: EDITORIAL_ASSETS.dilshadPortrait,
     objectPosition: 'top',
     span: 'standard',
   },
+  {
+    id: 'personal-dhiu-seated',
+    title: 'Dilshad Ansari at Darul Huda Campus',
+    category: 'Personal',
+    description: 'Campus portrait seated outdoors with the Darul Huda Islamic University building in the background.',
+    imageUrl: '/assets/aistudio/IMG_20260319_083239_172_21b9fa83.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'personal-afnan-frame',
+    title: 'With Afnan Friends Framed Memory',
+    category: 'Personal',
+    description: 'Holding the framed "Moments Never Forget — Afnan Friends, Darul Huda Islamic University" batch photo.',
+    imageUrl: '/assets/aistudio/IMG-20260821-WA0050_ee733565.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'personal-office-front',
+    title: 'Outside the Campus Office',
+    category: 'Personal',
+    description: 'Standing in front of the university office building (المكتب OFFICE) at DHIU.',
+    imageUrl: '/assets/aistudio/IMG_20260319_083435_242_570ede87.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── Khayal 2K26 Wide Highlights Collage ── */
+  {
+    id: 'khayal-glimpses-collage',
+    title: 'Glimpses of Khayal 2K26 — Sports & Arts Fest',
+    category: 'Khayal 2K26',
+    description:
+      'Wide collage capturing sports competitions, stage performances, judges, controllers, and inaugural highlights from Khayal 2K26 at Darul Huda.',
+    imageUrl: '/assets/aistudio/Noesis_COLLAGE_DIGITAL_394b38fa.jpg',
+    objectPosition: 'center',
+    span: 'wide',
+  },
+
+  /* ── All 4 Khayal 2K26 Teams + Controllers ── */
+  {
+    id: 'poster-noesis-khayal',
+    title: 'NOESIS — Khayal 2K26 Team Poster',
+    category: 'Khayal 2K26',
+    description:
+      'Official team leadership poster for NOESIS (Khayal 2K26), featuring Dilshad Ansari in the Manager role alongside Leader and Asst. LDR.',
+    imageUrl: '/assets/aistudio/file_00000000e30481fdb88dbe483095d9e6_fa929851.png',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'poster-kairos-khayal',
+    title: 'KAIROS — Khayal 2K26 Team Poster',
+    category: 'Khayal 2K26',
+    description:
+      'Official team leadership poster for KAIROS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0009_3a78b559.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'poster-logos-khayal',
+    title: 'LOGOS — Khayal 2K26 Team Poster',
+    category: 'Khayal 2K26',
+    description:
+      'Official team leadership poster for LOGOS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0008_14228b69.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'poster-ontos-khayal',
+    title: 'ONTOS — Khayal 2K26 Team Poster',
+    category: 'Khayal 2K26',
+    description:
+      'Official team leadership poster for ONTOS (Khayal 2K26) featuring the Leader, Manager, and Assistant Leader.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0010_3b16f92b.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-controllers-poster',
+    title: 'Art-Fest CONTROLLERS 2K26',
+    category: 'Khayal 2K26',
+    description:
+      'Official Khayal 2K26 Art-Fest Controllers poster honoring the event coordination team.',
+    imageUrl: '/assets/aistudio/IMG-20260909-WA0006_17f083b1.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-controllers-field',
+    title: 'Sports Fest Controllers on Duty',
+    category: 'Khayal 2K26',
+    description:
+      'Event controllers overseeing outdoor Sports Fest competitions with whistles during match play.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0097_ce99271d.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── Judges & Scoring Panel ── */
+  {
+    id: 'khayal-judge-mic',
+    title: 'Judge Panel — Live Session Commentary',
+    category: 'Khayal 2K26',
+    description: 'Judge addressing the stage session with scoring materials during Khayal 2K26.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0076_c0d53874.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-judge-frame',
+    title: 'Judging Desk — Khayal Frame',
+    category: 'Khayal 2K26',
+    description: 'Featured Khayal 2K26 graphic frame highlighting a member of the judging panel.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0026_eeeeb3ca.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-judges-discussion',
+    title: 'Judges Reviewing Evaluation Notes',
+    category: 'Khayal 2K26',
+    description: 'Two judges consulting notes and evaluation sheets during competitive rounds.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0025_2928d931.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── Candidates, Stage & Campus Media ── */
+  {
+    id: 'khayal-candidate-podium',
+    title: 'Candidate Speech at Podium',
+    category: 'Khayal 2K26',
+    description: 'Candidate delivering an energetic speech while student scorers record notes beside the podium.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0106_c06fc4a7.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-candidate-stage',
+    title: 'Stage Contestant — Khayal Backdrop',
+    category: 'Khayal 2K26',
+    description: 'Candidate presenting on stage in front of the Khayal event backdrop.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0109_f8941948.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-candidates-group-song',
+    title: 'Group Performance — Khayal BAHISHT',
+    category: 'Khayal 2K26',
+    description: 'Three candidates performing together on stage during the Khayal Arts Fest.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0068_1cac5893.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-stage-panel',
+    title: 'Stage Host & Candidate Panel — Khayal ’26',
+    category: 'Khayal 2K26',
+    description: 'Interactive stage program featuring the host and seated participants on the BAHISHT stage.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0107_5b90103d.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-candidate-writing',
+    title: 'Candidate Writing Session',
+    category: 'Khayal 2K26',
+    description: 'Khayal 2K26 graphic frame featuring a focused candidate during a writing competition.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0020_46fac08a.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-computer-lab',
+    title: 'Computer Lab — Digital Competition',
+    category: 'Khayal 2K26',
+    description: 'Participant working intently at a desktop workstation during a digital event.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0105_93af7113.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-night-flag',
+    title: 'Night Arts Fest Crowd & Flag',
+    category: 'Khayal 2K26',
+    description: 'Vibrant evening audience waving team flags under festival lights.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0027_02637de6.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-night-stage-wide',
+    title: 'Khayal Arts Fest — Evening Audience View',
+    category: 'Khayal 2K26',
+    description: 'Wide view of spectators gathered before the lit BAHISHT stage at Darul Huda.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0029_99e6ce4f.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-photo-booth',
+    title: 'Khayal Arts Fest Photo Frame',
+    category: 'Khayal 2K26',
+    description: 'Student posing inside the lit Khayal Darul Huda Arts Fest NIICS frame.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0037_4aff00e7.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-campus-filming',
+    title: 'Filming Before DHIU Main Building',
+    category: 'Khayal 2K26',
+    description: 'Capturing outdoor video footage directly in front of Darul Huda Islamic University.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0077_845b71fa.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-campus-reel',
+    title: 'Campus Reel Recording',
+    category: 'Khayal 2K26',
+    description: 'On-campus video recording moment in the Darul Huda courtyard.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0073_191d540a.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-cricket-action',
+    title: 'Sports Fest Cricket — Match Action',
+    category: 'Khayal 2K26',
+    description: 'Batsman striking the ball during a lively campus cricket match.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0099_45327688.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-cricket-courtyard',
+    title: 'Courtyard Cricket Match',
+    category: 'Khayal 2K26',
+    description: 'Students gathered around the courtyard watching friendly cricket action.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0100_b3fe6378.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-junior-batting',
+    title: 'Junior Student Batting',
+    category: 'Khayal 2K26',
+    description: 'Junior student enjoying courtyard batting while classmates watch from behind.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0101_5dc2b800.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-tug-of-war',
+    title: 'Sports Fest — Tug of War',
+    category: 'Khayal 2K26',
+    description: 'High-energy tug-of-war showdown between student teams at Khayal 2K26.',
+    imageUrl: '/assets/aistudio/IMG-20260910-WA0046_28c9870e.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-brick-moment',
+    title: 'Campus Fun Moment',
+    category: 'Khayal 2K26',
+    description: 'Playful behind-the-scenes moment captured in the campus corridor.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0098_0906c3de.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'khayal-ball-steps',
+    title: 'Match Break on Campus Steps',
+    category: 'Khayal 2K26',
+    description: 'Student holding the match ball on the campus steps between games.',
+    imageUrl: '/assets/aistudio/IMG-20260913-WA0064_1fe67003.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── DHIU Campus & Batch Memories ── */
+  {
+    id: 'dhiu-monsoon-collage',
+    title: 'MONSOON @ DHIU',
+    category: 'DHIU Campus',
+    description: 'Five-frame atmospheric monsoon collage capturing rain-soaked courtyards and stormy skies across DHIU.',
+    imageUrl: '/assets/aistudio/IMG-20260708-WA0000_6a94e82f.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'dhiu-afnan-class-group',
+    title: 'Afnan Friends — Class Group Photo',
+    category: 'DHIU Campus',
+    description: 'Classmates posing together holding the framed Afnan Friends Darul Huda batch collage.',
+    imageUrl: '/assets/aistudio/IMG-20260821-WA0052_fb751865.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'dhiu-afnan-frame-closeup',
+    title: 'Afnan Friends — Framed Batch Collage',
+    category: 'DHIU Campus',
+    description: 'Close-up of the framed "Moments Never Forget — Afnan Friends, Darul Huda Islamic University" keepsake.',
+    imageUrl: '/assets/aistudio/IMG-20260821-WA0042_76c0bc72.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'dhiu-candid-window',
+    title: 'Quiet Reading Break by the Window',
+    category: 'DHIU Campus',
+    description: 'Candid campus moment inside the Darul Huda hostel corridor.',
+    imageUrl: '/assets/aistudio/IMG-20260821-WA0049_14ff6b1b.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'dhiu-teachers-day-poster',
+    title: "Happy Teachers' Day 2026 — DHIU Poster",
+    category: 'Posters & Graphics',
+    description: "Commemorative Teachers' Day 2026 poster featuring Darul Huda Islamic University.",
+    imageUrl: '/assets/aistudio/IMG-20260906-WA0049_e8580cbf.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+
+  /* ── Custom Personal Logos ── */
+  {
+    id: 'logo-dillu-gold',
+    title: 'DILLU — 3D Gold Arabic Brand Mark',
+    category: 'Posters & Graphics',
+    description: 'Clean watermark-free 3D metallic gold Arabic calligraphy logo design ("ديلو / DILLU") on matte black.',
+    imageUrl: '/assets/aistudio/20250618_1611_Dillu_Logo_Design_simple_compose_01jy19zsdhe43b18s29getxxv7_08304780.png',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'logo-dilu-minimal',
+    title: 'DILU — Minimalist Arabic Wordmark',
+    category: 'Posters & Graphics',
+    description: 'Clean minimalist dark-brown Arabic typography logo ("ديلو / DILU") on warm cream background.',
+    imageUrl: '/assets/aistudio/20250618_1609_Dillu_Arabic_Logo_simple_compose_01jy19x9g4f4ha2nbyy5ca2evz_5386116d.png',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+
+  /* ── Existing Stage Awards & Live Sound Operations ── */
   {
     id: 'stage-award-ceremony',
     title: 'Stage Award Recognition — Darul Huda',
@@ -59,26 +428,6 @@ export const galleryItems: GalleryItem[] = [
     description:
       'On-stage recognition moment at Darul Huda with the Arts Runners Up rolling trophy displayed in the foreground.',
     imageUrl: '/assets/aistudio/IMG_20260915_163506_e4b7b21e.jpg',
-    objectPosition: 'top',
-    span: 'standard',
-  },
-  {
-    id: 'painting-beach',
-    title: 'Watercolor Painting by the Shore',
-    category: 'Creative Work',
-    description:
-      'Outdoor watercolor landscape painting session on the beach beside a traditional fishing boat.',
-    imageUrl: '/assets/aistudio/file_0000000021948211a8afcf6dbe116dcf_86296bf6.png',
-    objectPosition: 'center',
-    span: 'standard',
-  },
-  {
-    id: 'poster-noesis-khayal',
-    title: 'NOESIS — Khayal 2K26 Team Poster',
-    category: 'Posters & Graphics',
-    description:
-      'Official team leadership poster for NOESIS (Khayal 2K26), featuring Dilshad Ansari in the Manager role.',
-    imageUrl: '/assets/aistudio/file_00000000e30481fdb88dbe483095d9e6_fa929851.png',
     objectPosition: 'top',
     span: 'standard',
   },
@@ -92,6 +441,28 @@ export const galleryItems: GalleryItem[] = [
     objectPosition: 'top',
     span: 'standard',
   },
+  {
+    id: 'audio-uhf-mic',
+    title: 'Wireless UHF Microphone Soundcheck',
+    category: 'Events & Activities',
+    description:
+      'Checking UHF wireless microphone frequency (866.25 MHz) and signal readiness ahead of stage events.',
+    imageUrl: '/assets/aistudio/IMG-20260830-WA0000_ed8446fb.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'audio-mixer-rack',
+    title: 'Sound Mixer & Amplifier Rack Setup',
+    category: 'Events & Activities',
+    description:
+      'SMProfessional mixing console paired with equalizer and Ahuja amplifier rack used for event audio operations.',
+    imageUrl: '/assets/aistudio/IMG-20260830-WA0001_47169691.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+
+  /* ── Live Web Projects ── */
   {
     id: 'proj-svn',
     title: 'S.V.N Gurukulam School Management',
@@ -125,66 +496,6 @@ export const galleryItems: GalleryItem[] = [
     span: 'standard',
   },
   {
-    id: 'painting-landscape-study',
-    title: 'Landscape Painting — Mosque & Trees',
-    category: 'Creative Work',
-    description:
-      'Hand-painted acrylic landscape artwork depicting greenery, sky, a pathway, and architectural silhouettes.',
-    imageUrl: '/assets/aistudio/IMG_20260912_193146_d8507254.jpg',
-    rotateDeg: -90,
-    objectPosition: 'center',
-    span: 'standard',
-  },
-  {
-    id: 'audio-uhf-mic',
-    title: 'Wireless UHF Microphone Soundcheck',
-    category: 'Events & Activities',
-    description:
-      'Checking UHF wireless microphone frequency (866.25 MHz) and signal readiness ahead of stage events.',
-    imageUrl: '/assets/aistudio/IMG-20260830-WA0000_ed8446fb.jpg',
-    objectPosition: 'center',
-    span: 'standard',
-  },
-  {
-    id: 'audio-mixer-rack',
-    title: 'Sound Mixer & Amplifier Rack Setup',
-    category: 'Events & Activities',
-    description:
-      'SMProfessional mixing console paired with equalizer and Ahuja amplifier rack used for event audio operations.',
-    imageUrl: '/assets/aistudio/IMG-20260830-WA0001_47169691.jpg',
-    objectPosition: 'center',
-    span: 'standard',
-  },
-  {
-    id: 'personal-beach-moment',
-    title: 'Beach Excursion with Classmates',
-    category: 'Personal',
-    description: 'Outdoor coastal moment captured during a class outing by the sea.',
-    imageUrl: '/assets/aistudio/1773730995202_ae2b707d.jpg',
-    objectPosition: 'top',
-    span: 'standard',
-  },
-  {
-    id: 'art-geometry',
-    title: 'Geometric Study — Knowledge & Structure',
-    category: 'Creative Work',
-    description:
-      'Decorative editorial artwork blending architectural geometry with calm emerald-green lighting.',
-    imageUrl: EDITORIAL_ASSETS.heroGeometry,
-    isEditorialArtwork: true,
-    span: 'wide',
-  },
-  {
-    id: 'art-library',
-    title: 'Study & Literature Mood',
-    category: 'Education',
-    description:
-      'Decorative editorial still life representing reading, Islamic history, and continuous learning.',
-    imageUrl: EDITORIAL_ASSETS.editorialLibrary,
-    isEditorialArtwork: true,
-    span: 'standard',
-  },
-  {
     id: 'proj-vidtube',
     title: 'Vid-Tube Video Platform',
     category: 'Projects',
@@ -193,16 +504,6 @@ export const galleryItems: GalleryItem[] = [
     imageUrl: '/assets/aistudio/Screenshot_2026-12-19_152820_65d9c757.png',
     liveUrl: 'https://vid-tube.zite.so/',
     objectPosition: 'top',
-    span: 'standard',
-  },
-  {
-    id: 'art-digital',
-    title: 'Layered Digital Architecture',
-    category: 'Website Designs',
-    description:
-      'Abstract editorial artwork evoking structured digital systems and web interfaces.',
-    imageUrl: EDITORIAL_ASSETS.digitalCraft,
-    isEditorialArtwork: true,
     span: 'standard',
   },
   {
@@ -230,7 +531,7 @@ export const galleryItems: GalleryItem[] = [
   {
     id: 'proj-afnan-friends',
     title: 'Afnan Friends — 23rd Batch of DHIU NIICS',
-    category: 'Education',
+    category: 'Projects',
     description:
       'Live capture of the Afnan Portal Education ERP covering students, teachers, attendance, exams, fees, library, transport, hostel, and chat.',
     imageUrl: '/assets/aistudio/Screenshot_2026-12-19_153506_e79f6419.png',
@@ -247,6 +548,38 @@ export const galleryItems: GalleryItem[] = [
     objectPosition: 'top',
     span: 'standard',
   },
+
+  /* ── Creative Work, Excursion & Certificates ── */
+  {
+    id: 'painting-beach',
+    title: 'Watercolor Painting by the Shore',
+    category: 'Creative Work',
+    description:
+      'Outdoor watercolor landscape painting session on the beach beside a traditional fishing boat.',
+    imageUrl: '/assets/aistudio/file_0000000021948211a8afcf6dbe116dcf_86296bf6.png',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'painting-landscape-study',
+    title: 'Landscape Painting — Mosque & Trees',
+    category: 'Creative Work',
+    description:
+      'Hand-painted acrylic landscape artwork depicting greenery, sky, a pathway, and architectural silhouettes.',
+    imageUrl: '/assets/aistudio/IMG_20260912_193146_d8507254.jpg',
+    rotateDeg: -90,
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'personal-beach-moment',
+    title: 'Beach Excursion with Classmates',
+    category: 'Personal',
+    description: 'Outdoor coastal moment captured during a class outing by the sea.',
+    imageUrl: '/assets/aistudio/1773730995202_ae2b707d.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
   {
     id: 'cert-slot-leader',
     title: 'Leadership & Academic Certificates',
@@ -255,6 +588,38 @@ export const galleryItems: GalleryItem[] = [
       'NOESIS — Khayal 2K26 leadership team visual featuring Dilshad Ansari in the Manager role alongside the team Leader and Assistant Leader.',
     imageUrl: '/assets/aistudio/image_1dc986b7.png',
     objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── Decorative Editorial Artwork ── */
+  {
+    id: 'art-geometry',
+    title: 'Geometric Study — Knowledge & Structure',
+    category: 'Creative Work',
+    description:
+      'Decorative editorial artwork blending architectural geometry with calm emerald-green lighting.',
+    imageUrl: EDITORIAL_ASSETS.heroGeometry,
+    isEditorialArtwork: true,
+    span: 'wide',
+  },
+  {
+    id: 'art-library',
+    title: 'Study & Literature Mood',
+    category: 'DHIU Campus',
+    description:
+      'Decorative editorial still life representing reading, Islamic history, and continuous learning.',
+    imageUrl: EDITORIAL_ASSETS.editorialLibrary,
+    isEditorialArtwork: true,
+    span: 'standard',
+  },
+  {
+    id: 'art-digital',
+    title: 'Layered Digital Architecture',
+    category: 'Website Designs',
+    description:
+      'Abstract editorial artwork evoking structured digital systems and web interfaces.',
+    imageUrl: EDITORIAL_ASSETS.digitalCraft,
+    isEditorialArtwork: true,
     span: 'standard',
   },
   {
