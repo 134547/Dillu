@@ -124,8 +124,8 @@ export function Projects() {
                 <AnimatedCounter
                   to={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                   suffix="+"
-                  duration={540}
-                  mode="odometer"
+                  duration={1500}
+                  mode="countup"
                   glyphClassName="text-electric-gradient"
                 />
               </p>
@@ -285,7 +285,7 @@ export function Projects() {
               <MetricTile
                 value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                 suffix="+"
-                duration={580}
+                duration={1500}
                 label={personalInfo.projectsCountDescription}
                 sublabel="Websites, Portals & Digital Apps"
                 sizeClass="text-5xl sm:text-6xl"

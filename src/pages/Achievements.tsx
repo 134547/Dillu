@@ -87,7 +87,7 @@ export function Achievements() {
               <MetricTile
                 value={awards.length}
                 padZero={2}
-                duration={480}
+                duration={1100}
                 label="Awards"
                 sublabel="Academic & leadership"
                 sizeClass="text-2xl sm:text-4xl lg:text-5xl"
@@ -95,7 +95,7 @@ export function Achievements() {
               <MetricTile
                 value={CERTIFICATE_CATEGORIES.length - 1}
                 padZero={2}
-                duration={520}
+                duration={1250}
                 label="Categories"
                 sublabel="Archive tracks"
                 sizeClass="text-2xl sm:text-4xl lg:text-5xl"
@@ -103,7 +103,7 @@ export function Achievements() {
               <MetricTile
                 value={competitionsParticipation.length}
                 padZero={2}
-                duration={540}
+                duration={1350}
                 label="Activities"
                 sublabel="Debate & writing"
                 sizeClass="text-2xl sm:text-4xl lg:text-5xl"

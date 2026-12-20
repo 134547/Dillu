@@ -43,9 +43,9 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University · Palamu',
     },
     {
-      url: '/assets/aistudio/IMG_20260319_083239_172_21b9fa83.jpg',
-      alt: 'Dilshad Ansari seated outdoors at Darul Huda Islamic University campus',
-      title: 'Campus Portrait',
+      url: '/assets/aistudio/image_1779798056155_b1e3b49a.jpg',
+      alt: 'Dilshad Ansari front portrait in white turban with Darul Huda reflected in glass',
+      title: 'Student & Developer',
       subtitle: 'Darul Huda Islamic University',
     },
     {
@@ -53,6 +53,24 @@ export const personalInfo = {
       alt: 'Dilshad Ansari outdoors by the beach in white kurta',
       title: 'Coastal Portrait',
       subtitle: 'Class Excursion · Darul Huda',
+    },
+    {
+      url: '/assets/aistudio/IMG_20260319_083239_172_21b9fa83.jpg',
+      alt: 'Dilshad Ansari seated outdoors at Darul Huda Islamic University campus',
+      title: 'Campus Portrait',
+      subtitle: 'Darul Huda Islamic University',
+    },
+    {
+      url: '/assets/aistudio/IMG-20260915-WA0000_0349aded.jpg',
+      alt: 'Dilshad Ansari receiving stage recognition at Darul Huda with Arts Runners Up trophy',
+      title: 'Stage Recognition',
+      subtitle: 'Arts Runners Up · Darul Huda',
+    },
+    {
+      url: '/assets/aistudio/IMG-20260906-WA0002_6bd8467f.jpg',
+      alt: 'Dilshad Ansari operating live sound console during institutional program',
+      title: 'Live Audio Operations',
+      subtitle: 'Behind the Scenes · DHIU',
     },
   ] as Array<{
     url: string;

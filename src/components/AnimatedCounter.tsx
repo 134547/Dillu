@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 
-export type CounterMode = 'odometer' | 'turbo';
+export type CounterMode = 'countup' | 'odometer' | 'turbo';
 
 interface AnimatedCounterProps {
   /** Target numeric value to animate to */
   to: number;
-  /** Optional starting value for turbo mode (default 0) */
+  /** Optional starting value (default 0) */
   from?: number;
-  /** Animation duration in milliseconds (default 580ms for fast snappy feel) */
+  /** Animation duration in milliseconds (default 1400ms for smooth CodeSpot-style count-up) */
   duration?: number;
   /** Optional prefix such as '#' or '+' */
   prefix?: string;
@@ -16,10 +16,12 @@ interface AnimatedCounterProps {
   suffix?: string;
   /** Minimum digits with leading zeros (e.g. 2 renders 03, 08) */
   padZero?: number;
-  /** Visual mode: vertical rapid digit wheel ('odometer') or fast count ('turbo') */
+  /** Visual mode: smooth count-up ('countup' default), slot-wheel ('odometer'), or fast ('turbo') */
   mode?: CounterMode;
-  /** Increment this value to replay the high-speed roll animation (e.g. on hover) */
+  /** Increment this value to replay the count animation (e.g. on hover/click) */
   replayKey?: number;
+  /** Optional callback fired when progress changes (0..1) so parent can sync progress bars */
+  onComplete?: () => void;
   /** Class applied to the outer wrapper */
   className?: string;
   /** Class applied to each visible numeral glyph (use for gradient text clipping) */
@@ -46,7 +48,6 @@ function OdometerDigit({
   durationSec: number;
   glyphClassName: string;
 }) {
-  // Spin through a full 0-9 revolution plus land precisely on the target digit
   const targetStep = 10 + digit;
 
   return (
@@ -83,92 +84,119 @@ function OdometerDigit({
 }
 
 /**
- * High-speed kinetic counter with two compositor-friendly modes:
- * - 'odometer': rapid vertical slot-wheel digits that whip past 0-9 and snap into place.
- * - 'turbo': snappy exponential ease-out numeric count-up.
+ * Smooth CodeSpot-inspired numeric counter that visibly counts up from 0 to target
+ * whenever scrolled into view or replayed via hover/tap, with a crisp completion pop.
  */
 export function AnimatedCounter({
   to,
   from = 0,
-  duration = 580,
+  duration = 1400,
   prefix = '',
   suffix = '',
   padZero = 0,
-  mode = 'odometer',
+  mode = 'countup',
   replayKey = 0,
+  onComplete,
   className = '',
   glyphClassName = '',
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.2 });
-  const prefersReducedMotion = useReducedMotion();
-  const [turboValue, setTurboValue] = useState(prefersReducedMotion ? to : from);
+  const inView = useInView(ref, { once: false, amount: 0.25 });
+  const [displayValue, setDisplayValue] = useState(from);
+  const [donePulse, setDonePulse] = useState(0);
 
   const formattedTarget = useMemo(
     () => (padZero > 0 ? String(to).padStart(padZero, '0') : String(to)),
     [to, padZero]
   );
 
-  // Fast exponential ease-out loop for turbo mode
+  // Smooth count-up / turbo animation loop (re-runs whenever scrolled into view or replayed)
   useEffect(() => {
-    if (mode !== 'turbo') return;
-    if (prefersReducedMotion) {
-      setTurboValue(to);
-      return;
-    }
+    if (mode === 'odometer') return;
     if (!inView && replayKey === 0) return;
 
     let frameId = 0;
     const startTime = performance.now();
-    const startVal = replayKey > 0 ? 0 : from;
+    const startVal = from;
     const delta = to - startVal;
+    const effectiveDuration = mode === 'turbo' ? Math.min(duration, 700) : duration;
+
+    setDisplayValue(startVal);
 
     const tick = (now: number) => {
       const elapsed = now - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      // Fast punchy exponential ease-out
-      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -9 * progress);
-      setTurboValue(Math.round(startVal + delta * eased));
+      const progress = Math.min(elapsed / effectiveDuration, 1);
+      // Smooth CodeSpot-style cubic/expo ease-out so every integer step reads clearly
+      const eased =
+        progress === 1
+          ? 1
+          : mode === 'turbo'
+            ? 1 - Math.pow(2, -9 * progress)
+            : 1 - Math.pow(1 - progress, 3.2);
+
+      const next = Math.round(startVal + delta * eased);
+      setDisplayValue(next);
 
       if (progress < 1) {
         frameId = requestAnimationFrame(tick);
       } else {
-        setTurboValue(to);
+        setDisplayValue(to);
+        setDonePulse((p) => p + 1);
+        onComplete?.();
       }
     };
 
     frameId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frameId);
-  }, [mode, inView, to, from, duration, replayKey, prefersReducedMotion]);
+  }, [mode, inView, to, from, duration, replayKey, onComplete]);
 
-  if (prefersReducedMotion) {
+  if (mode === 'odometer') {
+    const chars = formattedTarget.split('');
+    const durationSec = duration / 1000;
+
     return (
-      <span ref={ref} className={`tabular-nums inline-flex items-baseline ${className}`}>
-        <span className={glyphClassName}>
-          {prefix}
-          {formattedTarget}
-          {suffix}
-        </span>
+      <span
+        ref={ref}
+        aria-label={`${prefix}${formattedTarget}${suffix}`}
+        className={`tabular-nums inline-flex items-baseline ${className}`}
+      >
+        {prefix && (
+          <span aria-hidden="true" className={glyphClassName}>
+            {prefix}
+          </span>
+        )}
+        {chars.map((char, idx) => {
+          const parsed = Number(char);
+          if (Number.isNaN(parsed)) {
+            return (
+              <span key={idx} aria-hidden="true" className={glyphClassName}>
+                {char}
+              </span>
+            );
+          }
+          return (
+            <OdometerDigit
+              key={idx}
+              digit={parsed}
+              index={idx}
+              active={inView || replayKey > 0}
+              replayKey={replayKey}
+              durationSec={durationSec}
+              glyphClassName={glyphClassName}
+            />
+          );
+        })}
+        {suffix && (
+          <span aria-hidden="true" className={`ml-[0.02em] ${glyphClassName}`}>
+            {suffix}
+          </span>
+        )}
       </span>
     );
   }
 
-  if (mode === 'turbo') {
-    const formatted =
-      padZero > 0 ? String(turboValue).padStart(padZero, '0') : String(turboValue);
-    return (
-      <span ref={ref} className={`tabular-nums inline-flex items-baseline ${className}`}>
-        <span className={glyphClassName}>
-          {prefix}
-          {formatted}
-          {suffix}
-        </span>
-      </span>
-    );
-  }
-
-  const chars = formattedTarget.split('');
-  const durationSec = duration / 1000;
+  const formatted =
+    padZero > 0 ? String(displayValue).padStart(padZero, '0') : String(displayValue);
 
   return (
     <span
@@ -176,37 +204,27 @@ export function AnimatedCounter({
       aria-label={`${prefix}${formattedTarget}${suffix}`}
       className={`tabular-nums inline-flex items-baseline ${className}`}
     >
-      {prefix && (
+      <motion.span
+        key={donePulse}
+        initial={donePulse > 0 ? { scale: 1.08 } : false}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+        className="inline-flex items-baseline"
+      >
+        {prefix && (
+          <span aria-hidden="true" className={glyphClassName}>
+            {prefix}
+          </span>
+        )}
         <span aria-hidden="true" className={glyphClassName}>
-          {prefix}
+          {formatted}
         </span>
-      )}
-      {chars.map((char, idx) => {
-        const parsed = Number(char);
-        if (Number.isNaN(parsed)) {
-          return (
-            <span key={idx} aria-hidden="true" className={glyphClassName}>
-              {char}
-            </span>
-          );
-        }
-        return (
-          <OdometerDigit
-            key={idx}
-            digit={parsed}
-            index={idx}
-            active={inView || replayKey > 0}
-            replayKey={replayKey}
-            durationSec={durationSec}
-            glyphClassName={glyphClassName}
-          />
-        );
-      })}
-      {suffix && (
-        <span aria-hidden="true" className={`ml-[0.02em] ${glyphClassName}`}>
-          {suffix}
-        </span>
-      )}
+        {suffix && (
+          <span aria-hidden="true" className={`ml-[0.04em] ${glyphClassName}`}>
+            {suffix}
+          </span>
+        )}
+      </motion.span>
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import { useRef, useState, type MouseEvent } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { AnimatedCounter } from './AnimatedCounter';
 
 interface MetricTileProps {
@@ -10,7 +11,7 @@ interface MetricTileProps {
   suffix?: string;
   /** Leading zero padding count (e.g. 2 renders 08) */
   padZero?: number;
-  /** Rapid roll duration in ms */
+  /** Count-up duration in ms */
   duration?: number;
   /** Primary metric title */
   label: string;
@@ -23,21 +24,22 @@ interface MetricTileProps {
 }
 
 /**
- * Interactive high-speed odometer metric tile with cursor-tracking emerald glow.
- * Hovering or clicking re-spins the digits instantaneously for tactile feedback.
+ * Interactive CodeSpot-style metric tile: counts smoothly from 0 to target on scroll
+ * with a synchronized emerald progress line, cursor spotlight glow, and tap/hover replay.
  */
 export function MetricTile({
   value,
   prefix = '',
   suffix = '',
   padZero = 0,
-  duration = 560,
+  duration = 1400,
   label,
   sublabel,
   sizeClass = 'text-4xl sm:text-5xl',
   centered = false,
 }: MetricTileProps) {
   const tileRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(tileRef, { once: false, amount: 0.25 });
   const [replayKey, setReplayKey] = useState(0);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
@@ -90,18 +92,31 @@ export function MetricTile({
             suffix={suffix}
             padZero={padZero}
             duration={duration}
-            mode="odometer"
+            mode="countup"
             replayKey={replayKey}
             glyphClassName="text-electric-gradient"
           />
         </p>
 
+        {/* Synced emerald progress bar filling as the counter reaches target */}
         <div
           aria-hidden="true"
-          className={`my-3 h-px w-8 bg-[#10B981]/65 transition-all duration-200 group-hover:w-16 group-hover:bg-[#34D399] group-hover:shadow-[0_0_8px_rgba(52,211,153,0.7)] ${
+          className={`my-3 h-[2px] w-12 overflow-hidden rounded-full bg-emerald-950/90 transition-all duration-300 group-hover:w-20 ${
             centered ? 'mx-auto' : ''
           }`}
-        />
+        >
+          <motion.span
+            key={`${inView ? 'in' : 'out'}-${replayKey}`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: inView || replayKey > 0 ? 1 : 0 }}
+            transition={{
+              duration: duration / 1000,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            style={{ transformOrigin: 'left center' }}
+            className="block h-full w-full bg-gradient-to-r from-[#10B981] to-[#6EE7B7] shadow-[0_0_8px_rgba(52,211,153,0.65)]"
+          />
+        </div>
 
         <p className="text-xs font-medium text-[#F8FAFC] sm:text-sm">
           {label}

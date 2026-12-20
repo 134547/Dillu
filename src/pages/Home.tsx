@@ -175,7 +175,7 @@ export function Home() {
             </motion.div>
           </div>
 
-          {/* High-speed odometer metrics bar (hover or tap any tile to re-spin) */}
+          {/* CodeSpot-style smooth count-up metrics bar (re-counts on scroll, hover, or tap) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -186,7 +186,7 @@ export function Home() {
               <MetricTile
                 value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                 suffix="+"
-                duration={580}
+                duration={1550}
                 label="Digital Projects"
                 sublabel="Websites & portals built"
                 sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
@@ -194,7 +194,7 @@ export function Home() {
               <MetricTile
                 value={projects.length}
                 padZero={2}
-                duration={520}
+                duration={1350}
                 label="Showcased Builds"
                 sublabel="Featured in portfolio"
                 sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
@@ -202,7 +202,7 @@ export function Home() {
               <MetricTile
                 value={liveProjects.length}
                 padZero={2}
-                duration={480}
+                duration={1200}
                 label="Live Web Links"
                 sublabel="Deployed & accessible"
                 sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
@@ -210,7 +210,7 @@ export function Home() {
               <MetricTile
                 value={awards.length}
                 padZero={2}
-                duration={460}
+                duration={1100}
                 label="Recognitions"
                 sublabel="Reader & leadership awards"
                 sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"

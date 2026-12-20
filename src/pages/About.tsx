@@ -71,13 +71,13 @@ export function About() {
             </div>
           </div>
 
-          {/* High-speed odometer summary strip */}
+          {/* CodeSpot-style smooth count-up summary strip */}
           <div className="mt-10 sm:mt-12 overflow-hidden rounded-2xl border border-emerald-500/25 bg-emerald-900/45 shadow-[0_0_50px_-20px_rgba(16,185,129,0.3)]">
             <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
               <MetricTile
                 value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
                 suffix="+"
-                duration={560}
+                duration={1500}
                 label="Digital Projects"
                 sublabel="Websites & apps built"
                 sizeClass="text-3xl sm:text-4xl"
@@ -85,7 +85,7 @@ export function About() {
               <MetricTile
                 value={projects.length}
                 padZero={2}
-                duration={500}
+                duration={1300}
                 label="Featured Builds"
                 sublabel="Published in showcase"
                 sizeClass="text-3xl sm:text-4xl"
@@ -93,7 +93,7 @@ export function About() {
               <MetricTile
                 value={leadershipRoles.length}
                 padZero={2}
-                duration={460}
+                duration={1150}
                 label="Leadership Roles"
                 sublabel="At DHIU"
                 sizeClass="text-3xl sm:text-4xl"
@@ -101,7 +101,7 @@ export function About() {
               <MetricTile
                 value={awards.length}
                 padZero={2}
-                duration={440}
+                duration={1100}
                 label="Recognitions"
                 sublabel="Awards earned"
                 sizeClass="text-3xl sm:text-4xl"
