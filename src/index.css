@@ -173,17 +173,11 @@
 }
 
 .animate-editorial-marquee {
-  animation: editorial-marquee 22s linear infinite;
-}
-
-.animate-editorial-marquee:hover {
-  animation-play-state: paused;
+  animation: editorial-marquee 60s linear infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-editorial-marquee {
-    animation: none;
-  }
   .btn-sheen::after {
     display: none;
   }

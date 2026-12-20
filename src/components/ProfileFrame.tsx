@@ -77,25 +77,38 @@ export function ProfileFrame({
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_36%,rgba(16,185,129,0.32),rgba(7,19,12,0.58)_54%,#030705_88%)]"
         />
 
-        {/* Smooth auto-changing slide image */}
+        {/* Smooth auto-changing full image (no excessive zoom or cropping) */}
         <AnimatePresence mode="sync" initial={false}>
-          <motion.img
+          <motion.div
             key={activeSlide.url}
-            src={activeSlide.url}
-            alt={activeSlide.alt}
-            referrerPolicy="no-referrer"
-            onError={() =>
-              setFailedUrls((prev) => ({
-                ...prev,
-                [activeSlide.url]: true,
-              }))
-            }
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-            animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.99 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 z-10 h-full w-full object-cover object-top"
-          />
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-0 z-10"
+          >
+            {/* Soft ambient blurred fill so non-matching aspect ratios look rich, not empty */}
+            <img
+              src={activeSlide.url}
+              alt=""
+              aria-hidden="true"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover object-center opacity-35 blur-2xl"
+            />
+            {/* Full crisp photograph with zero cropping */}
+            <img
+              src={activeSlide.url}
+              alt={activeSlide.alt}
+              referrerPolicy="no-referrer"
+              onError={() =>
+                setFailedUrls((prev) => ({
+                  ...prev,
+                  [activeSlide.url]: true,
+                }))
+              }
+              className="relative z-10 h-full w-full object-contain object-center px-1.5 pt-1.5 pb-16 sm:pb-20"
+            />
+          </motion.div>
         </AnimatePresence>
 
         {/* Subtle emerald edge sheen */}
