@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #030705;
+  --color-surface: #07130c;
+  --color-surface-elevated: #0b1e13;
+  --color-accent: #10b981;
+  --color-accent-bright: #34d399;
+  --color-ink: #f8fafc;
+  --color-ink-muted: #94a3b8;
+}
+
+@layer base {
+  html {
+    background-color: #030705;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030705;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #064e3b;
+    border-radius: 999px;
+    border: 2px solid #030705;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #10b981;
+  }
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Razor emerald architectural grid overlay */
+.architectural-grid {
+  background-image: linear-gradient(to right, rgba(16, 185, 129, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.065) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Obsidian-emerald glass surface with sharp upper hairline highlight */
+.surface-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(9, 26, 17, 0.78) 0%,
+    rgba(5, 15, 9, 0.68) 100%
+  );
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(52, 211, 153, 0.14);
+}
+
+/* Venom emerald atmospheric spotlights */
+.hero-spotlight {
+  background: radial-gradient(
+    55% 48% at 74% 36%,
+    rgba(16, 185, 129, 0.30) 0%,
+    rgba(52, 211, 153, 0.09) 42%,
+    transparent 74%
+  );
+}
+
+.hero-spotlight-left {
+  background: radial-gradient(
+    48% 48% at 14% 18%,
+    rgba(5, 150, 105, 0.22) 0%,
+    transparent 72%
+  );
+}
+
+/* Subtle diagonal emerald razor glow */
+.danger-slash {
+  background: linear-gradient(
+    125deg,
+    transparent 36%,
+    rgba(16, 185, 129, 0.08) 49%,
+    rgba(52, 211, 153, 0.14) 50%,
+    rgba(16, 185, 129, 0.05) 52%,
+    transparent 65%
+  );
+}
+
+/* Razor metallic emerald gradient headline */
+.text-electric-gradient {
+  background: linear-gradient(115deg, #f8fafc 14%, #a7f3d0 54%, #10b981 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hue-grades deep blue architectural motif assets into obsidian venom emerald */
+.emerald-backdrop {
+  filter: hue-rotate(-72deg) saturate(1.52) brightness(0.95) contrast(1.08);
+}
+
+/* Subtle emerald glowing hairline divider */
+.emerald-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.55) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle animated marquee for section rhythm */
+@keyframes editorial-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-editorial-marquee {
+  animation: editorial-marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-marquee {
+    animation: none;
+  }
+}
