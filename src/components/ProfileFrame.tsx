@@ -7,7 +7,7 @@ import { EDITORIAL_ASSETS } from '../data/assets';
 interface ProfileFrameProps {
   className?: string;
   showCaption?: boolean;
-  /** Auto-advance interval in milliseconds (defaults to 3800ms) */
+  /** Auto-advance interval in milliseconds (defaults to 3000ms) */
   intervalMs?: number;
 }
 
@@ -19,7 +19,7 @@ interface ProfileFrameProps {
 export function ProfileFrame({
   className = '',
   showCaption = true,
-  intervalMs = 3800,
+  intervalMs = 3000,
 }: ProfileFrameProps) {
   const prefersReducedMotion = useReducedMotion();
   const [failedUrls, setFailedUrls] = useState<Record<string, boolean>>({});

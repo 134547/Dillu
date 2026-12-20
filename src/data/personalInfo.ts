@@ -49,10 +49,10 @@ export const personalInfo = {
       subtitle: 'Darul Huda Islamic University',
     },
     {
-      url: '/assets/aistudio/IMG-20260821-WA0050_ee733565.jpg',
-      alt: 'Dilshad Ansari holding the framed Afnan Friends Darul Huda photo',
-      title: 'Afnan Friends · 23rd Batch',
-      subtitle: 'Darul Huda Islamic University',
+      url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
+      alt: 'Dilshad Ansari outdoors by the beach in white kurta',
+      title: 'Coastal Portrait',
+      subtitle: 'Class Excursion · Darul Huda',
     },
   ] as Array<{
     url: string;

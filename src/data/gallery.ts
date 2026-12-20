@@ -77,15 +77,6 @@ export const galleryItems: GalleryItem[] = [
     span: 'standard',
   },
   {
-    id: 'personal-afnan-frame',
-    title: 'With Afnan Friends Framed Memory',
-    category: 'Personal',
-    description: 'Holding the framed "Moments Never Forget — Afnan Friends, Darul Huda Islamic University" batch photo.',
-    imageUrl: '/assets/aistudio/IMG-20260821-WA0050_ee733565.jpg',
-    objectPosition: 'top',
-    span: 'standard',
-  },
-  {
     id: 'personal-office-front',
     title: 'Outside the Campus Office',
     category: 'Personal',
