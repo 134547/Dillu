@@ -7,11 +7,14 @@ import {
   type GalleryCategory,
 } from '../data/gallery';
 import { LightboxModal, type LightboxEntry } from '../components/LightboxModal';
+import { CvNoticeModal } from '../components/CvNoticeModal';
+import { CV_HEIGHT, CV_WIDTH, DilshadCvCard } from '../components/DilshadCvCard';
 import { PageMeta } from '../components/PageMeta';
 
 export function Gallery() {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [cvModalOpen, setCvModalOpen] = useState(false);
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'All') return galleryItems;
@@ -20,19 +23,21 @@ export function Gallery() {
 
   const lightboxEntries: LightboxEntry[] = useMemo(
     () =>
-      filteredItems.map((item) => ({
-        id: item.id,
-        title: item.title,
-        subtitle: item.isEditorialArtwork
-          ? `${item.category} · Decorative Editorial Artwork`
-          : item.imageUrl
-            ? item.category
-            : `${item.category} · Upload Placeholder`,
-        description: item.description,
-        imageUrl: item.imageUrl,
-        liveUrl: item.liveUrl,
-        rotateDeg: item.rotateDeg,
-      })),
+      filteredItems
+        .filter((item) => item.id !== 'personal-visual-cv')
+        .map((item) => ({
+          id: item.id,
+          title: item.title,
+          subtitle: item.isEditorialArtwork
+            ? `${item.category} · Decorative Editorial Artwork`
+            : item.imageUrl
+              ? item.category
+              : `${item.category} · Upload Placeholder`,
+          description: item.description,
+          imageUrl: item.imageUrl,
+          liveUrl: item.liveUrl,
+          rotateDeg: item.rotateDeg,
+        })),
     [filteredItems]
   );
 
@@ -84,7 +89,10 @@ export function Gallery() {
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item, idx) => (
+          {filteredItems.map((item) => {
+            const isCvCard = item.id === 'personal-visual-cv';
+            const lightboxPos = lightboxEntries.findIndex((entry) => entry.id === item.id);
+            return (
             <article
               key={item.id}
               className={`group flex flex-col overflow-hidden rounded-2xl border border-emerald-900/45 bg-[#07130C]/65 transition-colors hover:border-[#10B981]/60 ${
@@ -93,11 +101,35 @@ export function Gallery() {
             >
               <button
                 type="button"
-                onClick={() => setLightboxIndex(idx)}
+                onClick={() => {
+                  if (isCvCard) {
+                    setCvModalOpen(true);
+                  } else if (lightboxPos >= 0) {
+                    setLightboxIndex(lightboxPos);
+                  }
+                }}
                 className="relative block w-full overflow-hidden text-left cursor-pointer"
                 aria-label={`Open ${item.title} in viewer`}
               >
-                {item.imageUrl ? (
+                {isCvCard ? (
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#08151B]">
+                    <div
+                      className="pointer-events-none absolute left-1/2 top-0"
+                      style={{
+                        width: `${CV_WIDTH}px`,
+                        height: `${CV_HEIGHT}px`,
+                        transform: 'translateX(-50%) scale(0.36)',
+                        transformOrigin: 'top center',
+                      }}
+                    >
+                      <DilshadCvCard />
+                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#030705]/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                    <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#030705]/75 border border-emerald-800/50 text-[#F8FAFC] opacity-0 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </div>
+                ) : item.imageUrl ? (
                   <div
                     className={`relative overflow-hidden bg-[#030705] ${
                       item.span === 'wide' && filteredItems.length >= 3
@@ -181,7 +213,8 @@ export function Gallery() {
                 )}
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -217,6 +250,8 @@ export function Gallery() {
         onClose={() => setLightboxIndex(null)}
         onChangeIndex={setLightboxIndex}
       />
+
+      <CvNoticeModal open={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </div>
   );
 }

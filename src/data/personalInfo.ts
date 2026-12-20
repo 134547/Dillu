@@ -100,8 +100,8 @@ export const personalInfo = {
     subtitle: string;
     fitClass?: string;
   }>,
-  /** Visual CV uploaded by Dilshad Ansari */
-  cvUrl: '/assets/aistudio/image_d67d5292.png' as string | null,
+  /** Visual CV is rendered cleanly in vector HD via DilshadCvCard (zero watermark) */
+  cvUrl: 'rendered' as string | null,
   contact: {
     email: 'arzaildc@gmail.com',
     secondaryEmail: 'dil.dil.a1345@gmail.com',

@@ -605,8 +605,8 @@ export const galleryItems: GalleryItem[] = [
     title: 'Dilshad Ansari — Visual CV',
     category: 'Certificates',
     description:
-      'Personal visual CV summarizing education at Darul Huda Islamic University, contact details, major projects, technical skills, interests, and Imam/community goals.',
-    imageUrl: '/assets/aistudio/image_d67d5292.png',
+      'Clean watermark-free HD visual CV featuring real portrait photography, education at Darul Huda Islamic University, contact details, major projects, technical skills, interests, and Imam/community goals.',
+    imageUrl: null,
     objectPosition: 'top',
     span: 'standard',
   },
