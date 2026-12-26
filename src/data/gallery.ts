@@ -106,13 +106,123 @@ export const galleryItems: GalleryItem[] = [
     span: 'standard',
   },
 
-  /* ── Trip & Travel Memories ── */
+  /* ── Trip & Travel Memories — "El-Recorrido" · Afnan Friends ── */
+  {
+    id: 'trip-el-recorrido-boating-group',
+    title: 'El-Recorrido — Boating with Afnan Friends',
+    category: 'Trip',
+    description:
+      'Kayaking together during the “El-Recorrido” Afnan Friends trip — riding red and blue kayaks through scenic forest waters in bright orange life jackets.',
+    imageUrl: '/assets/aistudio/1000070371_bc907021.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-kayaking-selfie',
+    title: 'El-Recorrido — River Kayaking Selfie',
+    category: 'Trip',
+    description:
+      'Smiling kayaking selfie on calm river waters during “El-Recorrido” with Afnan Friends.',
+    imageUrl: '/assets/aistudio/1000070367_f1dd445b.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-kayaking-action',
+    title: 'El-Recorrido — Kayaking Adventure',
+    category: 'Trip',
+    description:
+      'Mid-river boating moment in a red kayak with paddles across the water on the “El-Recorrido” Afnan Friends trip.',
+    imageUrl: '/assets/aistudio/1000070372_66b3711d.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-paddling-green',
+    title: 'El-Recorrido — Paddling Through Green Waters',
+    category: 'Trip',
+    description:
+      'Clear water and overhanging trees framing our kayaking run during “El-Recorrido” with Afnan Friends.',
+    imageUrl: '/assets/aistudio/1000070366_2e801562.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-rocky-hill-crew',
+    title: 'El-Recorrido — Rocky Hill Crew',
+    category: 'Trip',
+    description:
+      'Low-angle group shot sitting along the steep rocky cliff face beneath clear blue skies during the “El-Recorrido” Afnan Friends trip.',
+    imageUrl: '/assets/aistudio/1000070263_cdf97b7b.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-cliff-smile',
+    title: 'El-Recorrido — Smiling on the Cliff',
+    category: 'Trip',
+    description:
+      'Wide low-angle group memory resting on the rocky hillside during “El-Recorrido” with Afnan Friends.',
+    imageUrl: '/assets/aistudio/1000070255_5bd3800c.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-hilltop-hangout',
+    title: 'El-Recorrido — Hilltop Hangout',
+    category: 'Trip',
+    description:
+      'Relaxed moment perched on the rugged hill rocks with Afnan Friends during “El-Recorrido”.',
+    imageUrl: '/assets/aistudio/1000070261_a6f772ce.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-cliffside-friends',
+    title: 'El-Recorrido — Cliffside Friends',
+    category: 'Trip',
+    description:
+      'Resting together on the rocky mountain slope during our “El-Recorrido” Afnan Friends excursion.',
+    imageUrl: '/assets/aistudio/1000070262_32ae334d.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-mountain-rock-view',
+    title: 'El-Recorrido — Mountain Rock View',
+    category: 'Trip',
+    description:
+      'Group snapshot set against the towering rock face on the “El-Recorrido” Afnan Friends hill trip.',
+    imageUrl: '/assets/aistudio/1000070259_2867c45d.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-wide-rock-view',
+    title: 'El-Recorrido — Wide Rocky Hill View',
+    category: 'Trip',
+    description:
+      'Capturing the full scale of the rocky hill climb with friends during “El-Recorrido” — Afnan Friends.',
+    imageUrl: '/assets/aistudio/1000070260_44c9a2a2.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-el-recorrido-scenic-walkway',
+    title: 'El-Recorrido — Scenic Walkway',
+    category: 'Trip',
+    description:
+      'Strolling along the walled scenic lookout walkway overlooking green hills during “El-Recorrido” with Afnan Friends.',
+    imageUrl: '/assets/aistudio/1000070373_ac6f3aa9.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
   {
     id: 'trip-hill-closeup-monkey',
     title: 'Hill Trip Portrait — Forest View',
     category: 'Trip',
     description:
-      'Close-up mountain trip portrait along the scenic hillside road with lush green forest hills and a curious monkey resting on the wall behind.',
+      'Close-up mountain trip portrait from “El-Recorrido” · Afnan Friends with lush green forest hills and a curious monkey resting on the wall behind.',
     imageUrl: '/assets/aistudio/1000070093_6b252998.jpg',
     objectPosition: 'top',
     span: 'standard',
@@ -122,7 +232,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Mountain Road Trip — Valley Backdrop',
     category: 'Trip',
     description:
-      'Full-view roadside snapshot framed by tall misty green hills during our road trip journey.',
+      'Full-view roadside snapshot framed by tall misty green hills during the “El-Recorrido” Afnan Friends road trip.',
     imageUrl: '/assets/aistudio/1000070091_8a9b4dc3.jpg',
     objectPosition: 'center',
     span: 'standard',
@@ -132,7 +242,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'On the Way — Hilltop Road',
     category: 'Trip',
     description:
-      'Travel stop along the winding mountain road overlooking dense forest slopes.',
+      'Travel stop along the winding mountain road overlooking dense forest slopes during “El-Recorrido” · Afnan Friends.',
     imageUrl: '/assets/aistudio/1000070090_1a2c8a1d.jpg',
     objectPosition: 'center',
     span: 'standard',
@@ -142,7 +252,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Walking Toward the Misty Hills',
     category: 'Trip',
     description:
-      'Candid walk along the quiet edge of the hill road facing the misty green valley.',
+      'Candid walk along the quiet edge of the hill road facing the misty green valley on the “El-Recorrido” Afnan Friends trip.',
     imageUrl: '/assets/aistudio/1000070089_4fbac609.jpg',
     objectPosition: 'center',
     span: 'standard',
@@ -152,7 +262,7 @@ export const galleryItems: GalleryItem[] = [
     title: 'Road Trip Moment with Friends',
     category: 'Trip',
     description:
-      'Candid travel moment with friends beside the car overlooking green mountain trees.',
+      'Candid travel moment with Afnan Friends beside the car overlooking green mountain trees during “El-Recorrido”.',
     imageUrl: '/assets/aistudio/1000070112_a962fd8c.jpg',
     objectPosition: 'top',
     span: 'standard',

@@ -120,8 +120,36 @@ export const personalInfo = {
       url: '/assets/aistudio/1000070112_a962fd8c.jpg',
       alt: 'Candid road trip moment with friends beside the car in the hills',
       title: 'Road Trip with Friends',
-      subtitle: 'Travel Memories · Trip',
+      subtitle: 'El-Recorrido · Afnan Friends',
       fitClass: 'object-cover object-top',
+    },
+    {
+      url: '/assets/aistudio/1000070371_bc907021.jpg',
+      alt: 'Dilshad Ansari and Afnan Friends kayaking together in red and blue kayaks in orange life jackets',
+      title: 'El-Recorrido · Boating',
+      subtitle: 'Afnan Friends · Trip',
+      fitClass: 'object-cover object-[50%_58%]',
+    },
+    {
+      url: '/assets/aistudio/1000070367_f1dd445b.jpg',
+      alt: 'Smiling river kayaking selfie on calm waters during the El-Recorrido Afnan Friends trip',
+      title: 'River Kayaking',
+      subtitle: 'El-Recorrido · Afnan Friends',
+      fitClass: 'object-cover object-[50%_52%]',
+    },
+    {
+      url: '/assets/aistudio/1000070263_cdf97b7b.jpg',
+      alt: 'Dilshad Ansari sitting on a steep rocky hill cliff with Afnan Friends beneath blue skies',
+      title: 'El-Recorrido · Hill Climb',
+      subtitle: 'Afnan Friends · Trip',
+      fitClass: 'object-cover object-[50%_55%]',
+    },
+    {
+      url: '/assets/aistudio/1000070373_ac6f3aa9.jpg',
+      alt: 'Walking along a scenic hillside lookout walkway during the El-Recorrido Afnan Friends trip',
+      title: 'El-Recorrido · Scenic Walk',
+      subtitle: 'Afnan Friends · Trip',
+      fitClass: 'object-cover object-center',
     },
   ] as Array<{
     url: string;

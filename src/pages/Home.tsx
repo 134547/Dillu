@@ -599,14 +599,14 @@ export function Home() {
         </motion.div>
       </section>
 
-      {/* 5b. Trip & Travel Memories Showcase */}
+      {/* 5b. "El-Recorrido" — Afnan Friends Trip Showcase */}
       <section className="border-t border-emerald-900/40 bg-[#07130C]/30">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeader
-              kicker="Trip & Travel"
-              title="Hill Trip Memories"
-              description="Snapshots from our scenic mountain road trip — swipe or tap Gallery to see the full collection."
+              kicker="Trip · Afnan Friends"
+              title="“El-Recorrido” Memories"
+              description="Boating, rocky hills, and road trip moments from our “El-Recorrido” journey with Afnan Friends — swipe or tap Gallery to see every photo."
             />
             <Link
               to="/gallery"
@@ -617,7 +617,7 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="mt-8 flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-4 sm:overflow-visible sm:pb-0">
+          <div className="mt-8 flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-4 sm:overflow-visible sm:pb-0">
             {galleryItems
               .filter((item) => item.category === 'Trip' && item.imageUrl)
               .map((item) => (
@@ -646,7 +646,7 @@ export function Home() {
                       {item.title}
                     </p>
                     <p className="mt-0.5 text-[11px] font-medium text-[#6EE7B7]">
-                      Trip · Travel
+                      El-Recorrido · Afnan Friends
                     </p>
                   </div>
                 </Link>
