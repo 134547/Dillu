@@ -21,6 +21,7 @@ import { EDITORIAL_ASSETS } from '../data/assets';
 import { projects, type ProjectItem } from '../data/projects';
 import { awards } from '../data/achievements';
 import { leadershipRoles } from '../data/experience';
+import { galleryItems } from '../data/gallery';
 import { ProfileFrame } from '../components/ProfileFrame';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
@@ -596,6 +597,62 @@ export function Home() {
             </div>
           </div>
         </motion.div>
+      </section>
+
+      {/* 5b. Trip & Travel Memories Showcase */}
+      <section className="border-t border-emerald-900/40 bg-[#07130C]/30">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <SectionHeader
+              kicker="Trip & Travel"
+              title="Hill Trip Memories"
+              description="Snapshots from our scenic mountain road trip — swipe or tap Gallery to see the full collection."
+            />
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#34D399] hover:text-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Open Full Gallery</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 flex gap-3.5 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory sm:grid sm:grid-cols-3 lg:grid-cols-5 sm:gap-4 sm:overflow-visible sm:pb-0">
+            {galleryItems
+              .filter((item) => item.category === 'Trip' && item.imageUrl)
+              .map((item) => (
+                <Link
+                  key={item.id}
+                  to="/gallery"
+                  className="group relative w-[72vw] max-w-[260px] shrink-0 snap-start overflow-hidden rounded-2xl border border-emerald-900/50 bg-[#030705] sm:w-auto sm:max-w-none transition-colors hover:border-[#10B981]/65"
+                >
+                  <div className="aspect-[3/4] overflow-hidden bg-[#030705]">
+                    <img
+                      src={item.imageUrl as string}
+                      alt={item.title}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className={`h-full w-full object-cover ${
+                        item.objectPosition === 'top' ? 'object-top' : 'object-center'
+                      } transition-transform duration-500 ease-out group-hover:scale-[1.04]`}
+                    />
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030705]/95 via-[#030705]/65 to-transparent"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-3.5">
+                    <p className="truncate font-display text-sm font-semibold text-[#F8FAFC]">
+                      {item.title}
+                    </p>
+                    <p className="mt-0.5 text-[11px] font-medium text-[#6EE7B7]">
+                      Trip · Travel
+                    </p>
+                  </div>
+                </Link>
+              ))}
+          </div>
+        </div>
       </section>
 
       {/* 6. Atmospheric Vision & Final CTA Band */}

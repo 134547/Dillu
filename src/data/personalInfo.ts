@@ -88,6 +88,41 @@ export const personalInfo = {
       subtitle: 'Darul Huda Campus · DHIU',
       fitClass: 'object-cover object-[56%_22%] origin-[56%_26%] scale-[1.28]',
     },
+    {
+      url: '/assets/aistudio/1000070093_6b252998.jpg',
+      alt: 'Dilshad Ansari close-up portrait on a scenic hill trip with green forest valley and monkey behind',
+      title: 'Hill Trip Memories',
+      subtitle: 'Mountain Journey · Travel',
+      fitClass: 'object-cover object-[55%_25%]',
+    },
+    {
+      url: '/assets/aistudio/1000070091_8a9b4dc3.jpg',
+      alt: 'Dilshad Ansari standing along a misty green mountain road during trip',
+      title: 'Mountain Road Trip',
+      subtitle: 'Scenic Valley · Travel',
+      fitClass: 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]',
+    },
+    {
+      url: '/assets/aistudio/1000070090_1a2c8a1d.jpg',
+      alt: 'Dilshad Ansari standing by the winding hillside road overlooking forest slopes',
+      title: 'Hilltop Road Stop',
+      subtitle: 'Mountain Journey · Travel',
+      fitClass: 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]',
+    },
+    {
+      url: '/assets/aistudio/1000070089_4fbac609.jpg',
+      alt: 'Dilshad Ansari walking along the quiet mountain road facing misty green hills',
+      title: 'Misty Valley Walk',
+      subtitle: 'Into the Hills · Travel',
+      fitClass: 'object-contain object-center px-2 pt-2 pb-[68px] sm:pb-[76px]',
+    },
+    {
+      url: '/assets/aistudio/1000070112_a962fd8c.jpg',
+      alt: 'Candid road trip moment with friends beside the car in the hills',
+      title: 'Road Trip with Friends',
+      subtitle: 'Travel Memories · Trip',
+      fitClass: 'object-cover object-top',
+    },
   ] as Array<{
     url: string;
     alt: string;

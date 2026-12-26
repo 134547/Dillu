@@ -3,6 +3,7 @@ import { EDITORIAL_ASSETS } from './assets';
 export type GalleryCategory =
   | 'All'
   | 'Personal'
+  | 'Trip'
   | 'DHIU Campus'
   | 'Khayal 2K26'
   | 'Projects'
@@ -34,6 +35,7 @@ export interface GalleryItem {
 export const GALLERY_CATEGORIES: GalleryCategory[] = [
   'All',
   'Personal',
+  'Trip',
   'DHIU Campus',
   'Khayal 2K26',
   'Projects',
@@ -100,6 +102,58 @@ export const galleryItems: GalleryItem[] = [
     category: 'Personal',
     description: 'Standing in front of the university office building (المكتب OFFICE) at DHIU.',
     imageUrl: '/assets/aistudio/IMG_20260319_083435_242_570ede87.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+
+  /* ── Trip & Travel Memories ── */
+  {
+    id: 'trip-hill-closeup-monkey',
+    title: 'Hill Trip Portrait — Forest View',
+    category: 'Trip',
+    description:
+      'Close-up mountain trip portrait along the scenic hillside road with lush green forest hills and a curious monkey resting on the wall behind.',
+    imageUrl: '/assets/aistudio/1000070093_6b252998.jpg',
+    objectPosition: 'top',
+    span: 'standard',
+  },
+  {
+    id: 'trip-mountain-road-wide',
+    title: 'Mountain Road Trip — Valley Backdrop',
+    category: 'Trip',
+    description:
+      'Full-view roadside snapshot framed by tall misty green hills during our road trip journey.',
+    imageUrl: '/assets/aistudio/1000070091_8a9b4dc3.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-hill-road-standing',
+    title: 'On the Way — Hilltop Road',
+    category: 'Trip',
+    description:
+      'Travel stop along the winding mountain road overlooking dense forest slopes.',
+    imageUrl: '/assets/aistudio/1000070090_1a2c8a1d.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-walking-misty-valley',
+    title: 'Walking Toward the Misty Hills',
+    category: 'Trip',
+    description:
+      'Candid walk along the quiet edge of the hill road facing the misty green valley.',
+    imageUrl: '/assets/aistudio/1000070089_4fbac609.jpg',
+    objectPosition: 'center',
+    span: 'standard',
+  },
+  {
+    id: 'trip-friends-roadside',
+    title: 'Road Trip Moment with Friends',
+    category: 'Trip',
+    description:
+      'Candid travel moment with friends beside the car overlooking green mountain trees.',
+    imageUrl: '/assets/aistudio/1000070112_a962fd8c.jpg',
     objectPosition: 'top',
     span: 'standard',
   },
