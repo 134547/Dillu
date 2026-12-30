@@ -387,3 +387,43 @@
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* Glossy obsidian mirror floor reflection mask (matches glowing floating stage) */
+.mirror-reflection-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.16) 42%,
+    transparent 88%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.16) 42%,
+    transparent 88%
+  );
+}
+
+/* Chamfered cut-corner glass tile (matches 3D exploded futuristic dashboard reference) */
+.clip-chamfer {
+  clip-path: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
+
+/* Slanted diagonal parallelogram glass shard */
+.clip-slash-shard {
+  clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+}
+
+/* Clean 3D isometric stage container */
+.stage-perspective {
+  perspective: 1350px;
+  transform-style: preserve-3d;
+}
+

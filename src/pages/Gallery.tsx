@@ -9,12 +9,15 @@ import {
 import { LightboxModal, type LightboxEntry } from '../components/LightboxModal';
 import { CvNoticeModal } from '../components/CvNoticeModal';
 import { CV_HEIGHT, CV_WIDTH, DilshadCvCard } from '../components/DilshadCvCard';
+import { TypographyPortrait } from '../components/TypographyPortrait';
 import { PageMeta } from '../components/PageMeta';
 
 export function Gallery() {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [cvModalOpen, setCvModalOpen] = useState(false);
+  const [letterArtMode, setLetterArtMode] = useState(true);
+  const [letterUrls, setLetterUrls] = useState<Record<string, string>>({});
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'All') return galleryItems;
@@ -34,11 +37,12 @@ export function Gallery() {
               ? item.category
               : `${item.category} · Upload Placeholder`,
           description: item.description,
-          imageUrl: item.imageUrl,
+          imageUrl:
+            letterArtMode && letterUrls[item.id] ? letterUrls[item.id] : item.imageUrl,
           liveUrl: item.liveUrl,
-          rotateDeg: item.rotateDeg,
+          rotateDeg: letterArtMode && letterUrls[item.id] ? undefined : item.rotateDeg,
         })),
-    [filteredItems]
+    [filteredItems, letterArtMode, letterUrls]
   );
 
   return (
@@ -68,24 +72,47 @@ export function Gallery() {
 
       {/* Filters & Masonry Grid */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-8 sm:py-16">
-        <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 border-b border-emerald-900/45 pb-5 sm:flex-wrap sm:overflow-visible sm:pb-6">
-          {GALLERY_CATEGORIES.map((category) => {
-            const active = activeCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setActiveCategory(category)}
-                className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  active
-                    ? 'bg-[#10B981] text-[#021208] font-semibold'
-                    : 'border border-emerald-900/45 bg-[#07130C]/60 font-medium text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+        <div className="flex flex-col gap-4 border-b border-emerald-900/45 pb-5 sm:flex-row sm:items-center sm:justify-between sm:pb-6">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar items-center gap-2 sm:flex-wrap sm:overflow-visible">
+            {GALLERY_CATEGORIES.map((category) => {
+              const active = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setActiveCategory(category)}
+                  className={`min-h-[40px] rounded-lg px-3.5 py-2 text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-[#10B981] text-[#021208] font-semibold'
+                      : 'border border-emerald-900/45 bg-[#07130C]/60 font-medium text-[#94A3B8] hover:border-emerald-500/50 hover:text-[#F8FAFC]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1 self-start rounded-full border border-white/15 bg-black/70 p-1 shrink-0 sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setLetterArtMode(true)}
+              className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                letterArtMode ? 'bg-[#F4EFE4] text-black' : 'text-neutral-300 hover:text-white'
+              }`}
+            >
+              Letter Art
+            </button>
+            <button
+              type="button"
+              onClick={() => setLetterArtMode(false)}
+              className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                !letterArtMode ? 'bg-white text-black' : 'text-neutral-300 hover:text-white'
+              }`}
+            >
+              Original
+            </button>
+          </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -130,38 +157,78 @@ export function Gallery() {
                     </span>
                   </div>
                 ) : item.imageUrl ? (
-                  <div
-                    className={`relative overflow-hidden bg-[#030705] ${
-                      item.span === 'wide' && filteredItems.length >= 3
-                        ? 'aspect-[16/9]'
-                        : 'aspect-[4/3]'
-                    }`}
-                  >
-                    <img
-                      src={item.imageUrl}
-                      alt={item.title}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      style={
-                        item.rotateDeg
-                          ? { transform: `rotate(${item.rotateDeg}deg) scale(1.36)` }
-                          : undefined
-                      }
-                      className={`h-full w-full object-cover ${
-                        item.objectPosition === 'top'
-                          ? 'object-top'
-                          : item.objectPosition === 'bottom'
-                            ? 'object-bottom'
-                            : 'object-center'
-                      } transition-transform duration-500 ease-out ${
-                        item.rotateDeg ? '' : 'group-hover:scale-[1.03]'
+                  letterArtMode && item.category !== 'Projects' && item.category !== 'Website Designs' ? (
+                    <div className="relative overflow-hidden bg-[#F2ECE0]">
+                      <TypographyPortrait
+                        src={item.imageUrl}
+                        alt={`${item.title} letter art`}
+                        words={[
+                          item.title.split(' ')[0] || 'Dilshad',
+                          'Dilshad',
+                          'Ansari',
+                          item.category,
+                          'DILLU',
+                          'DHIU',
+                          'Creator',
+                          'El-Recorrido',
+                          'Afnan',
+                        ]}
+                        objectPosition={
+                          item.objectPosition === 'top'
+                            ? 'top'
+                            : item.objectPosition === 'bottom'
+                              ? 'bottom'
+                              : 'center'
+                        }
+                        aspectClass={
+                          item.span === 'wide' && filteredItems.length >= 3
+                            ? 'aspect-[16/10]'
+                            : 'aspect-[3/4]'
+                        }
+                        onReady={(dataUrl) =>
+                          setLetterUrls((prev) =>
+                            prev[item.id] === dataUrl ? prev : { ...prev, [item.id]: dataUrl }
+                          )
+                        }
+                      />
+                      <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/70 border border-white/25 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Maximize2 className="h-4 w-4" />
+                      </span>
+                    </div>
+                  ) : (
+                    <div
+                      className={`relative overflow-hidden bg-[#030705] ${
+                        item.span === 'wide' && filteredItems.length >= 3
+                          ? 'aspect-[16/9]'
+                          : 'aspect-[4/3]'
                       }`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#030705]/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-                    <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#030705]/75 border border-emerald-800/50 text-[#F8FAFC] opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Maximize2 className="h-4 w-4" />
-                    </span>
-                  </div>
+                    >
+                      <img
+                        src={item.imageUrl}
+                        alt={item.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        style={
+                          item.rotateDeg
+                            ? { transform: `rotate(${item.rotateDeg}deg) scale(1.36)` }
+                            : undefined
+                        }
+                        className={`h-full w-full object-cover ${
+                          item.objectPosition === 'top'
+                            ? 'object-top'
+                            : item.objectPosition === 'bottom'
+                              ? 'object-bottom'
+                              : 'object-center'
+                        } transition-transform duration-500 ease-out ${
+                          item.rotateDeg ? '' : 'group-hover:scale-[1.03]'
+                        }`}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#030705]/80 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
+                      <span className="absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#030705]/75 border border-emerald-800/50 text-[#F8FAFC] opacity-0 group-hover:opacity-100 transition-opacity">
+                        <Maximize2 className="h-4 w-4" />
+                      </span>
+                    </div>
+                  )
                 ) : (
                   <div className="flex aspect-[4/3] w-full flex-col items-center justify-center bg-[#07130C] architectural-grid p-6 text-center">
                     <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-800/45 bg-[#030705]/60 text-slate-400 group-hover:text-[#34D399] transition-colors">

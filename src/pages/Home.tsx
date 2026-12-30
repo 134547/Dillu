@@ -26,6 +26,7 @@ import { LiquidGlassStudioHero } from '../components/LiquidGlassStudioHero';
 import { EditorialDragShowcase } from '../components/EditorialDragShowcase';
 import { EditorialPosterSpread } from '../components/EditorialPosterSpread';
 import { SplitFourPhotoStage } from '../components/SplitFourPhotoStage';
+import { LetterArtStudio } from '../components/LetterArtStudio';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { SectionHeader } from '../components/SectionHeader';
@@ -52,37 +53,37 @@ const SPLIT_SHOWCASE_ITEMS: {
   {
     url: '/assets/aistudio/11766509_c44a3af3.jpg',
     title: 'Dilshad Ansari — Portrait',
-    subtitle: '01→04 · Complete White-Turban Portrait',
+    subtitle: 'Complete White-Turban Portrait',
     objectPosition: 'top',
   },
   {
     url: '/assets/aistudio/1000070371_bc907021.jpg',
     title: 'El-Recorrido · Boating',
-    subtitle: '01→04 · Afnan Friends Kayaking',
+    subtitle: 'Afnan Friends Kayaking',
     objectPosition: 'center',
   },
   {
     url: '/assets/aistudio/1000070263_cdf97b7b.jpg',
     title: 'El-Recorrido · Hill Climb',
-    subtitle: '01→04 · Rocky Cliff Crew',
+    subtitle: 'Rocky Cliff Crew',
     objectPosition: 'center',
   },
   {
     url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
     title: 'Coastal Portrait',
-    subtitle: '01→04 · Class Excursion',
+    subtitle: 'Class Excursion',
     objectPosition: 'top',
   },
   {
     url: '/assets/aistudio/image_0f534ac9.png',
     title: 'Stage Recognition',
-    subtitle: '01→04 · Arts Runners Up · DHIU',
+    subtitle: 'Arts Runners Up · DHIU',
     objectPosition: 'top',
   },
   {
     url: '/assets/aistudio/image_5ea398dc.png',
     title: 'Outdoor Campus Portrait',
-    subtitle: '01→04 · Darul Huda Campus',
+    subtitle: 'Darul Huda Campus',
     objectPosition: 'top',
   },
 ];
@@ -115,8 +116,6 @@ export function Home() {
     setSplitDirection(idx > splitIndex ? 1 : -1);
     setSplitIndex(idx);
   };
-
-  const activeSplitItem = SPLIT_SHOWCASE_ITEMS[splitIndex];
 
   const liveProjects = useMemo(() => projects.filter((p) => p.liveUrl), []);
 
@@ -158,14 +157,14 @@ export function Home() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-medium uppercase tracking-widest text-[#7DFF8B]">
-                4-Part Split Gallery
+                3D Exploded Deck
               </p>
               <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F5F5]">
-                Every Photo in 4 Connected Pages
+                10-Layer Floating Showcase
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-neutral-400">
-                Har photo ko 4 chaude, side-by-side tedhe-medhe glass panels (01 → 02 → 03 → 04)
-                mein baanta gaya hai taaki sab milkar ek stylish, complete wide view dikhe.
+                Ek hi signature 3D exploded shape — 10 alag chamfered glass splits ke saath photo
+                automatic aage badhta rehta hai aur uske peeche wala deck saamne aata hai.
               </p>
             </div>
             <Link
@@ -178,65 +177,48 @@ export function Home() {
           </div>
 
           <div className="mt-8 rounded-3xl border border-white/14 bg-[#0B0B0D] p-4 sm:p-8 overflow-hidden">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-medium text-neutral-400">
-                <span className="tabular-nums font-semibold text-[#7DFF8B]">
-                  {String(splitIndex + 1).padStart(2, '0')}
-                </span>
-                <span>/</span>
-                <span className="tabular-nums">
-                  {String(SPLIT_SHOWCASE_ITEMS.length).padStart(2, '0')}
-                </span>
-                <span className="hidden sm:inline text-neutral-500">
-                  · Charo panels ek saath side mein slide hote hain
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setSplitAutoPlay((p) => !p)}
-                  aria-label={splitAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3 text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
-                >
-                  {splitAutoPlay ? (
-                    <Pause className="h-3.5 w-3.5" />
-                  ) : (
-                    <Play className="h-3.5 w-3.5 ml-0.5" />
-                  )}
-                  <span>{splitAutoPlay ? 'Pause' : 'Play'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepSplitSlide(-1)}
-                  aria-label="Previous 4-panel photo"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepSplitSlide(1)}
-                  aria-label="Next 4-panel photo"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
+            <div className="mb-2 flex flex-wrap items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setSplitAutoPlay((p) => !p)}
+                aria-label={splitAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
+                className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3 text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
+              >
+                {splitAutoPlay ? (
+                  <Pause className="h-3.5 w-3.5" />
+                ) : (
+                  <Play className="h-3.5 w-3.5 ml-0.5" />
+                )}
+                <span>{splitAutoPlay ? 'Pause' : 'Play'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => stepSplitSlide(-1)}
+                aria-label="Previous 4-panel photo"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepSplitSlide(1)}
+                aria-label="Next 4-panel photo"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
 
-            {/* Active 4-panel wide tilted group — ALL 4 panels slide sideways together */}
+            {/* 3D forward-stack deck: front 4-panel group steps forward while next peeks behind */}
             <SplitFourPhotoStage
-              url={activeSplitItem.url}
-              title={activeSplitItem.title}
-              subtitle={activeSplitItem.subtitle}
-              objectPosition={activeSplitItem.objectPosition}
+              items={SPLIT_SHOWCASE_ITEMS}
+              activeIndex={splitIndex}
               direction={splitDirection}
               maxWidthClass="max-w-[780px]"
               isPlaying={splitAutoPlay}
             />
 
-            {/* Clickable thumbnail strip of all 6 photos */}
+            {/* Clean clickable thumbnail strip (no numbers over photos) */}
             <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
               {SPLIT_SHOWCASE_ITEMS.map((item, idx) => {
                 const isActive = idx === splitIndex;
@@ -262,9 +244,6 @@ export function Home() {
                         } transition-transform duration-300 group-hover:scale-105`}
                       />
                     </div>
-                    <span className="absolute left-1.5 top-1 text-[9px] font-bold tabular-nums text-[#7DFF8B] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
-                      {String(idx + 1).padStart(2, '0')}
-                    </span>
                   </button>
                 );
               })}
@@ -272,6 +251,9 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      {/* 2c. Real Pixel-Sampled Typography Portrait Studio (Letter Art for all key photos!) */}
+      <LetterArtStudio />
 
       {/* 3. Animated Editorial Poster Magazine Spread */}
       <EditorialPosterSpread />

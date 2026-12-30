@@ -401,14 +401,18 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
               </div>
             </div>
 
-            {/* CENTER COLUMN (lg:col-span-6): Wide 4-panel staggered ("tedha-medha") split photo */}
+            {/* CENTER COLUMN (lg:col-span-6): 10-piece 3D exploded deck in live Typography Letter Art */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center min-w-0">
               <SplitFourPhotoStage
-                url={activeSlide?.url || personalInfo.profilePhotoUrl || ''}
-                title={activeSlide?.title || personalInfo.name}
-                subtitle={activeSlide?.subtitle}
+                items={slides.map((s) => ({
+                  url: s.url,
+                  title: s.title,
+                  subtitle: s.subtitle,
+                  objectPosition: s.objectClass === 'object-top' ? 'top' : 'center',
+                }))}
+                activeIndex={safeIdx}
                 direction={slideDirection}
-                objectPosition={activeSlide?.objectClass === 'object-top' ? 'top' : 'center'}
+                letterArt={mode !== 'project'}
                 maxWidthClass="max-w-[590px]"
                 filterClass={filterToneClass}
                 isPlaying={isPlaying}
