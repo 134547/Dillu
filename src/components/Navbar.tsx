@@ -11,7 +11,6 @@ import {
   Home as HomeIcon,
   Image,
   Mail,
-  Menu,
   MessageCircle,
   Phone,
   User,
@@ -94,22 +93,26 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-all duration-200 ${
-        scrolled
-          ? 'bg-[#030705]/94 backdrop-blur-xl border-b border-emerald-500/25 shadow-[0_8px_30px_rgba(16,185,129,0.08)]'
-          : 'bg-[#030705]/78 backdrop-blur-md border-b border-emerald-950/50 lg:border-transparent'
+      className={`sticky top-0 z-40 w-full px-3 pt-2.5 pb-1 sm:px-6 transition-all duration-200 ${
+        scrolled ? 'bg-transparent' : 'bg-[#050505]/70 backdrop-blur-sm'
       }`}
     >
-      <div className="mx-auto flex h-[60px] lg:h-16 max-w-6xl items-center justify-between gap-2.5 px-4 sm:gap-8 sm:px-8">
+      <div
+        className={`mx-auto flex h-[54px] lg:h-[58px] max-w-[1380px] items-center justify-between gap-2.5 rounded-full px-3.5 sm:gap-8 sm:px-6 transition-all duration-200 ${
+          scrolled
+            ? 'liquid-glass-dock shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
+            : 'border border-white/15 bg-[#0A0A0C]/88 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
+        }`}
+      >
         {/* Zone 1: Clean DILLU app icon + brand mark */}
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 hover:text-[#34D399] transition-colors sm:text-lg"
+          className="inline-flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight text-[#F5F5F5] whitespace-nowrap shrink-0 hover:text-[#7DFF8B] transition-colors sm:text-base"
         >
           <img
             src="/pwa-192x192.png"
             alt="Dilshad Ansari logo"
-            className="h-8 w-8 rounded-xl bg-[#0A0B0A] object-cover ring-1 ring-emerald-500/50 shadow-[0_0_16px_rgba(16,185,129,0.22)] shrink-0"
+            className="h-7 w-7 rounded-full bg-[#0A0B0A] object-cover ring-1 ring-white/35 shrink-0"
           />
           <span>{personalInfo.brandMark}</span>
         </Link>
@@ -222,9 +225,16 @@ export function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-900/55 bg-[#07130C]/80 text-[#F8FAFC] active:scale-95 transition-transform lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#F5F5F5] active:scale-95 transition-all hover:border-[#7DFF8B] lg:hidden cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5 text-[#34D399]" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5 text-[#7DFF8B]" />
+            ) : (
+              <span aria-hidden="true" className="flex w-5 flex-col gap-1.5">
+                <span className="block h-[1.5px] w-full bg-[#F5F5F5]" />
+                <span className="block h-[1.5px] w-full bg-[#F5F5F5]" />
+              </span>
+            )}
           </button>
         </div>
       </div>

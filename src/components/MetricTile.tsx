@@ -64,7 +64,7 @@ export function MetricTile({
       onMouseEnter={triggerReplay}
       onMouseMove={handleMouseMove}
       onClick={triggerReplay}
-      className={`group relative overflow-hidden bg-[#051009] p-4 sm:p-6 lg:p-7 transition-colors duration-200 hover:bg-[#091c11] cursor-pointer select-none min-w-0 ${
+      className={`group relative overflow-hidden bg-[#0B0B0B] p-4 sm:p-6 lg:p-7 transition-colors duration-200 hover:bg-[#121212] cursor-pointer select-none min-w-0 ${
         centered ? 'text-center' : ''
       }`}
     >
@@ -74,14 +74,14 @@ export function MetricTile({
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
         style={{
           background:
-            'radial-gradient(240px circle at var(--tile-x, 50%) var(--tile-y, 50%), rgba(52, 211, 153, 0.16), transparent 70%)',
+            'radial-gradient(240px circle at var(--tile-x, 50%) var(--tile-y, 50%), rgba(125, 255, 139, 0.14), transparent 70%)',
         }}
       />
 
       {/* Crisp top sheen bar on hover */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#34D399] to-transparent transition-transform duration-300 group-hover:scale-x-100"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-transparent via-[#7DFF8B] to-transparent transition-transform duration-300 group-hover:scale-x-100"
       />
 
       <div className="relative z-10">
@@ -98,14 +98,14 @@ export function MetricTile({
             duration={duration}
             mode="countup"
             replayKey={combinedReplayKey}
-            glyphClassName="text-electric-gradient"
+            glyphClassName="text-[#F5F5F5]"
           />
         </p>
 
         {/* Synced emerald progress bar filling as the counter reaches target */}
         <div
           aria-hidden="true"
-          className={`my-3 h-[2px] w-12 overflow-hidden rounded-full bg-emerald-950/90 transition-all duration-300 group-hover:w-20 ${
+          className={`my-3 h-[2px] w-12 overflow-hidden bg-white/15 transition-all duration-300 group-hover:w-20 ${
             centered ? 'mx-auto' : ''
           }`}
         >
@@ -118,7 +118,7 @@ export function MetricTile({
               ease: [0.22, 1, 0.36, 1],
             }}
             style={{ transformOrigin: 'left center' }}
-            className="block h-full w-full bg-gradient-to-r from-[#10B981] to-[#6EE7B7] shadow-[0_0_8px_rgba(52,211,153,0.65)]"
+            className="block h-full w-full bg-[#7DFF8B]"
           />
         </div>
 

@@ -6,13 +6,9 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
-  Briefcase,
   Code2,
-  Compass,
   Cpu,
-  Download,
   GraduationCap,
-  MapPin,
   RotateCcw,
   Scale,
 } from 'lucide-react';
@@ -22,7 +18,10 @@ import { projects, type ProjectItem } from '../data/projects';
 import { awards } from '../data/achievements';
 import { leadershipRoles } from '../data/experience';
 import { galleryItems } from '../data/gallery';
-import { ProfileFrame } from '../components/ProfileFrame';
+import { LiquidGlassStudioHero } from '../components/LiquidGlassStudioHero';
+import { EditorialDragShowcase } from '../components/EditorialDragShowcase';
+import { EditorialPosterSpread } from '../components/EditorialPosterSpread';
+import { SplitFourPhotoStage } from '../components/SplitFourPhotoStage';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { SectionHeader } from '../components/SectionHeader';
@@ -71,217 +70,159 @@ export function Home() {
   };
 
   return (
-    <div>
+    <div className="bg-[#050505]">
       <PageMeta title="Home" description={personalInfo.shortIntro} />
 
-      {/* 1. High-Impact Emerald Obsidian Hero */}
-      <section className="relative overflow-hidden border-b border-emerald-900/50">
-        <img
-          src={EDITORIAL_ASSETS.heroGeometry}
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-36 emerald-backdrop"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hero-spotlight"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hero-spotlight-left"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 danger-slash"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#030705]/55 via-[#030705]/70 to-[#030705]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 architectural-grid opacity-65"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-px emerald-divider"
-        />
+      {/* 1. Liquid-Glass Creative Studio Hero with Centered 4-Page Continuous Split Photo */}
+      <LiquidGlassStudioHero onDownloadCv={handleCvClick} />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-8 sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-20">
-          <div className="grid grid-cols-1 items-stretch gap-8 sm:gap-12 lg:grid-cols-12">
-            {/* Left typographic anchor */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col justify-center lg:col-span-7 min-w-0"
+      {/* 2. Interactive Drag Showcase (all photos shown crisp, properly sized & full color) */}
+      <EditorialDragShowcase onDownloadCv={handleCvClick} />
+
+      {/* 2b. 4-Page Split Body / Continuous Photo Showcase (All Featured Photos!) */}
+      <section className="border-t border-white/10 bg-[#050505]">
+        <div className="mx-auto max-w-[1380px] px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-widest text-[#7DFF8B]">
+                4-Part Split Gallery
+              </p>
+              <h2 className="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#F5F5F5]">
+                Every Photo in 4 Connected Pages
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-neutral-400">
+                Har photo ko 4 alag-alag glass slices (01 Head → 02 Chest → 03 Torso → 04 Full Body)
+                mein baanta gaya hai taaki sab milkar ek complete, properly sized picture dikhe.
+              </p>
+            </div>
+            <Link
+              to="/gallery"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#7DFF8B] hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
-              <p className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#34D399]">
-                <MapPin className="h-4 w-4 shrink-0" />
-                <span>{personalInfo.location}</span>
-              </p>
-
-              <h1 className="mt-3 sm:mt-4 font-display text-[2.5rem] font-bold tracking-tight sm:text-6xl lg:text-[4.25rem] leading-[1.04] text-electric-gradient">
-                {personalInfo.name}
-              </h1>
-
-              <p className="mt-3 sm:mt-4 text-base font-medium text-slate-200 sm:text-xl">
-                {personalInfo.headline}
-              </p>
-
-              <p className="mt-3 sm:mt-4 font-editorial-serif text-lg italic text-[#34D399] sm:text-2xl">
-                “{personalInfo.tagline}”
-              </p>
-
-              <p className="mt-4 sm:mt-6 max-w-xl text-sm sm:text-base leading-relaxed text-[#94A3B8]">
-                {personalInfo.shortIntro}
-              </p>
-
-              <div className="mt-7 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-3.5">
-                <Link
-                  to="/projects"
-                  className="btn-sheen inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[#10B981] px-6 py-3.5 text-sm font-semibold text-[#021208] shadow-[0_0_32px_rgba(16,185,129,0.34)] hover:bg-[#34D399] hover:shadow-[0_0_46px_rgba(52,211,153,0.5)] active:scale-[0.98] transition-all whitespace-nowrap"
-                >
-                  <span>Explore My Work</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <div className="flex items-center gap-3">
-                  <Link
-                    to="/contact"
-                    className="inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center rounded-xl border border-emerald-800/60 surface-glass px-5 sm:px-6 py-3.5 text-sm font-medium text-[#F8FAFC] hover:border-[#34D399] active:scale-[0.98] transition-all whitespace-nowrap"
-                  >
-                    Contact Me
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={handleCvClick}
-                    className="inline-flex min-h-[48px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl border border-emerald-900/50 bg-[#07130C]/55 sm:bg-transparent sm:border-transparent px-3 py-3 text-sm font-medium text-[#CBD5E1] sm:text-[#94A3B8] hover:text-[#F8FAFC] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
-                  >
-                    <Download className="h-4 w-4 text-[#34D399]" />
-                    <span>Download CV</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Mobile app quick-shortcut ribbon */}
-              <div className="mt-6 flex lg:hidden items-center gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
-                {[
-                  { to: '/education', label: 'Education', icon: GraduationCap },
-                  { to: '/skills', label: 'Skills', icon: Cpu },
-                  { to: '/experience', label: 'Experience', icon: Briefcase },
-                  { to: '/achievements', label: 'Awards', icon: Award },
-                  { to: '/vision', label: 'Vision', icon: Compass },
-                ].map(({ to, label, icon: Icon }) => (
-                  <Link
-                    key={to}
-                    to={to}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-emerald-900/55 bg-[#07130C]/80 px-3.5 py-2.5 text-xs font-medium text-[#E2E8F0] active:scale-95 transition-transform"
-                  >
-                    <Icon className="h-3.5 w-3.5 text-[#34D399]" />
-                    <span>{label}</span>
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Right studio portrait centerpiece */}
-            <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:col-span-5"
-            >
-              <ProfileFrame className="h-full aspect-[4/5] max-h-[390px] sm:max-h-[460px] w-full mx-auto lg:max-h-none lg:min-h-[460px]" />
-            </motion.div>
+              <span>Open Full Gallery</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
-          {/* CodeSpot-style smooth count-up metrics bar with Refresh button */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-10 sm:mt-14"
-          >
-            <div className="mb-2.5 flex items-center justify-end">
-              <button
-                type="button"
-                onClick={() => setMetricsReplayKey((k) => k + 1)}
-                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-emerald-800/55 bg-[#051009]/90 px-3 py-1.5 text-xs font-medium text-[#6EE7B7] transition-colors hover:border-[#34D399] hover:bg-[#091c11] hover:text-[#F8FAFC] cursor-pointer"
-                aria-label="Replay number count animation"
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                url: '/assets/aistudio/11766509_c44a3af3.jpg',
+                title: 'Dilshad Ansari — Portrait',
+                subtitle: '01→04 · Complete White-Turban Portrait',
+              },
+              {
+                url: '/assets/aistudio/1000070371_bc907021.jpg',
+                title: 'El-Recorrido · Boating',
+                subtitle: '01→04 · Afnan Friends Kayaking',
+              },
+              {
+                url: '/assets/aistudio/1000070263_cdf97b7b.jpg',
+                title: 'El-Recorrido · Hill Climb',
+                subtitle: '01→04 · Rocky Cliff Crew',
+              },
+              {
+                url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
+                title: 'Coastal Portrait',
+                subtitle: '01→04 · Class Excursion',
+              },
+              {
+                url: '/assets/aistudio/image_0f534ac9.png',
+                title: 'Stage Recognition',
+                subtitle: '01→04 · Arts Runners Up · DHIU',
+              },
+              {
+                url: '/assets/aistudio/image_5ea398dc.png',
+                title: 'Outdoor Campus Portrait',
+                subtitle: '01→04 · Darul Huda Campus',
+              },
+            ].map((item) => (
+              <div
+                key={item.url}
+                className="rounded-3xl border border-white/12 bg-[#0B0B0D] p-4 sm:p-5"
               >
-                <RotateCcw
-                  key={metricsReplayKey}
-                  className={`h-3.5 w-3.5 transition-transform duration-500 ${
-                    metricsReplayKey > 0 ? 'rotate-[360deg]' : ''
-                  }`}
-                />
-                <span>Refresh Numbers</span>
-              </button>
-            </div>
-            <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-emerald-900/45 shadow-[0_0_64px_-20px_rgba(16,185,129,0.38)]">
-              <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
-                <MetricTile
-                  value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
-                  suffix="+"
-                  duration={1550}
-                  label="Digital Projects"
-                  sublabel="Websites & portals built"
-                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-                  externalReplayKey={metricsReplayKey}
-                />
-                <MetricTile
-                  value={projects.length}
-                  padZero={2}
-                  suffix="+"
-                  duration={1350}
-                  label="Showcased Builds"
-                  sublabel="Featured in portfolio"
-                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-                  externalReplayKey={metricsReplayKey}
-                />
-                <MetricTile
-                  value={15}
-                  suffix="+"
-                  duration={1450}
-                  label="Live Web Links"
-                  sublabel="Deployed & accessible"
-                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-                  externalReplayKey={metricsReplayKey}
-                />
-                <MetricTile
-                  value={awards.length}
-                  padZero={2}
-                  suffix="+"
-                  duration={1100}
-                  label="Recognitions"
-                  sublabel="Reader & leadership awards"
-                  sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
-                  externalReplayKey={metricsReplayKey}
+                <SplitFourPhotoStage
+                  url={item.url}
+                  title={item.title}
+                  subtitle={item.subtitle}
+                  isPlaying={false}
                 />
               </div>
-            </div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 2. Subtle Editorial Marquee */}
-      <div
-        aria-hidden="true"
-        className="overflow-hidden border-b border-emerald-900/45 bg-[#07130C]/55 py-3.5"
-      >
-        <div className="flex w-max animate-editorial-marquee items-center gap-10 text-xs font-medium tracking-wide text-emerald-200/70">
-          {Array.from({ length: 8 }).map((_, idx) => (
-            <span key={idx} className="whitespace-nowrap">
-              Islamic Studies <span className="mx-3 text-[#10B981]/70">·</span> Web Development{' '}
-              <span className="mx-3 text-[#10B981]/70">·</span> Digital Creation{' '}
-              <span className="mx-3 text-[#10B981]/70">·</span> Fiqh{' '}
-              <span className="mx-3 text-[#10B981]/70">·</span> Leadership{' '}
-              <span className="mx-3 text-[#10B981]/70">·</span> Artificial Intelligence
-            </span>
-          ))}
+      {/* 3. Animated Editorial Poster Magazine Spread */}
+      <EditorialPosterSpread />
+
+      {/* 2b. CodeSpot-style smooth count-up metrics bar with Refresh button */}
+      <section className="border-y border-white/10 bg-[#050505]">
+        <div className="mx-auto max-w-[1380px] px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mb-3 flex items-center justify-between gap-4">
+            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">
+              Portfolio Numbers
+            </p>
+            <button
+              type="button"
+              onClick={() => setMetricsReplayKey((k) => k + 1)}
+              className="inline-flex min-h-[34px] items-center gap-1.5 border border-white/20 bg-[#0C0C0C] px-3 py-1.5 text-xs font-medium text-[#7DFF8B] transition-colors hover:border-[#7DFF8B] hover:text-white cursor-pointer"
+              aria-label="Replay number count animation"
+            >
+              <RotateCcw
+                key={metricsReplayKey}
+                className={`h-3.5 w-3.5 transition-transform duration-500 ${
+                  metricsReplayKey > 0 ? 'rotate-[360deg]' : ''
+                }`}
+              />
+              <span>Refresh Numbers</span>
+            </button>
+          </div>
+          <div className="overflow-hidden border border-white/15 bg-white/10">
+            <div className="grid grid-cols-2 gap-px sm:grid-cols-4">
+              <MetricTile
+                value={parseInt(personalInfo.projectsCountLabel, 10) || 20}
+                suffix="+"
+                duration={1550}
+                label="Digital Projects"
+                sublabel="Websites & portals built"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                externalReplayKey={metricsReplayKey}
+              />
+              <MetricTile
+                value={projects.length}
+                padZero={2}
+                suffix="+"
+                duration={1350}
+                label="Showcased Builds"
+                sublabel="Featured in portfolio"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                externalReplayKey={metricsReplayKey}
+              />
+              <MetricTile
+                value={15}
+                suffix="+"
+                duration={1450}
+                label="Live Web Links"
+                sublabel="Deployed & accessible"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                externalReplayKey={metricsReplayKey}
+              />
+              <MetricTile
+                value={awards.length}
+                padZero={2}
+                suffix="+"
+                duration={1100}
+                label="Recognitions"
+                sublabel="Reader & leadership awards"
+                sizeClass="text-3xl sm:text-4xl lg:text-[3.25rem]"
+                externalReplayKey={metricsReplayKey}
+              />
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
 
       {/* 3. Signature Asymmetric Bento Grid — Inside My World */}
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-8 sm:py-20">

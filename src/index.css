@@ -183,10 +183,195 @@
   will-change: transform;
 }
 
+.animate-editorial-marquee-fast {
+  animation: editorial-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-editorial-marquee-reverse {
+  animation: editorial-marquee 34s linear infinite reverse;
+  will-change: transform;
+}
+
+.animate-editorial-marquee-slow {
+  animation: editorial-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause-hover:hover .animate-editorial-marquee-fast,
+.marquee-pause-hover:hover .animate-editorial-marquee-reverse,
+.marquee-pause-hover:hover .animate-editorial-marquee-slow {
+  animation-play-state: paused;
+}
+
+/* Soft horizontal blur/fade mask for the kinetic TYPE wall */
+.kinetic-edge-mask {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.45) 14%,
+    #000 32%,
+    #000 68%,
+    rgba(0, 0, 0, 0.45) 86%,
+    transparent 100%
+  );
+}
+
+/* Subtle metallic liquid ribbon vertical drift */
+@keyframes liquid-drift {
+  0%,
+  100% {
+    transform: scale(1.12) translateY(-3%);
+  }
+  50% {
+    transform: scale(1.18) translateY(3%);
+  }
+}
+
+.animate-liquid-drift {
+  animation: liquid-drift 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Gentle levitation for the chrome sculptural hero card */
+@keyframes sculpture-float {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1.03);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.06);
+  }
+}
+
+.animate-sculpture-float {
+  animation: sculpture-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Subtle oscillating drag arrow cues */
+@keyframes cue-nudge-left {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3px);
+  }
+}
+
+@keyframes cue-nudge-right {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-cue-left {
+  animation: cue-nudge-left 1.8s ease-in-out infinite;
+}
+
+.animate-cue-right {
+  animation: cue-nudge-right 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-sheen::after {
     display: none;
   }
+  .animate-editorial-marquee,
+  .animate-editorial-marquee-fast,
+  .animate-editorial-marquee-reverse,
+  .animate-editorial-marquee-slow,
+  .animate-liquid-drift,
+  .animate-sculpture-float,
+  .animate-cue-left,
+  .animate-cue-right,
+  .animate-reel-kenburns {
+    animation: none;
+  }
+}
+
+.font-condensed-display {
+  font-family: "Barlow Condensed", "Bricolage Grotesque", ui-sans-serif, sans-serif;
+}
+
+/* Liquid-glass metallic monochrome surfaces (matching studio reference) */
+.liquid-glass-shell {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 24, 26, 0.86) 0%,
+    rgba(10, 10, 12, 0.92) 52%,
+    rgba(18, 18, 20, 0.86) 100%
+  );
+  backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+.liquid-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(32, 32, 34, 0.72) 0%,
+    rgba(14, 14, 16, 0.82) 100%
+  );
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 36, 38, 0.62) 0%,
+    rgba(12, 12, 14, 0.78) 100%
+  );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.text-chrome-metallic {
+  background: linear-gradient(180deg, #ffffff 10%, #d4d4d8 62%, #8e8e93 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Smooth cinematic Ken Burns zoom & pan for video-like reel playback */
+@keyframes reel-kenburns {
+  0% {
+    transform: scale(1.03) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.5%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(1%, -0.5%, 0);
+  }
+}
+
+.animate-reel-kenburns {
+  animation: reel-kenburns 8s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 /* Hide scrollbars on sleek mobile horizontal filter ribbons */
