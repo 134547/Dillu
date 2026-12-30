@@ -347,7 +347,7 @@ export const DilshadCvCard = forwardRef<HTMLDivElement>(function DilshadCvCard(_
               </span>
             </li>
             <li className="flex items-center justify-end gap-2 text-[12.5px] font-medium text-[#F1F5F9]">
-              <span className="whitespace-nowrap">dillubhai.vercel.app</span>
+              <span className="whitespace-nowrap">dillu1345.vercel.app</span>
               <span
                 className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
                 style={{ backgroundColor: '#F2C94C', color: '#091A20' }}

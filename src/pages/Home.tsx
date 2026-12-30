@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -6,9 +6,13 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Cpu,
   GraduationCap,
+  Pause,
+  Play,
   RotateCcw,
   Scale,
 } from 'lucide-react';
@@ -39,11 +43,80 @@ const HOME_TABS: { id: HomeProjectTab; label: string }[] = [
   { id: 'webapps', label: 'Web & AI' },
 ];
 
+const SPLIT_SHOWCASE_ITEMS: {
+  url: string;
+  title: string;
+  subtitle: string;
+  objectPosition: 'top' | 'center';
+}[] = [
+  {
+    url: '/assets/aistudio/11766509_c44a3af3.jpg',
+    title: 'Dilshad Ansari — Portrait',
+    subtitle: '01→04 · Complete White-Turban Portrait',
+    objectPosition: 'top',
+  },
+  {
+    url: '/assets/aistudio/1000070371_bc907021.jpg',
+    title: 'El-Recorrido · Boating',
+    subtitle: '01→04 · Afnan Friends Kayaking',
+    objectPosition: 'center',
+  },
+  {
+    url: '/assets/aistudio/1000070263_cdf97b7b.jpg',
+    title: 'El-Recorrido · Hill Climb',
+    subtitle: '01→04 · Rocky Cliff Crew',
+    objectPosition: 'center',
+  },
+  {
+    url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
+    title: 'Coastal Portrait',
+    subtitle: '01→04 · Class Excursion',
+    objectPosition: 'top',
+  },
+  {
+    url: '/assets/aistudio/image_0f534ac9.png',
+    title: 'Stage Recognition',
+    subtitle: '01→04 · Arts Runners Up · DHIU',
+    objectPosition: 'top',
+  },
+  {
+    url: '/assets/aistudio/image_5ea398dc.png',
+    title: 'Outdoor Campus Portrait',
+    subtitle: '01→04 · Darul Huda Campus',
+    objectPosition: 'top',
+  },
+];
+
 export function Home() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvNoticeOpen, setCvNoticeOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<HomeProjectTab>('featured');
   const [metricsReplayKey, setMetricsReplayKey] = useState(0);
+  const [splitIndex, setSplitIndex] = useState(0);
+  const [splitDirection, setSplitDirection] = useState<1 | -1>(1);
+  const [splitAutoPlay, setSplitAutoPlay] = useState(true);
+
+  useEffect(() => {
+    if (!splitAutoPlay) return;
+    const timer = window.setInterval(() => {
+      setSplitDirection(1);
+      setSplitIndex((prev) => (prev + 1) % SPLIT_SHOWCASE_ITEMS.length);
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [splitAutoPlay]);
+
+  const stepSplitSlide = (delta: 1 | -1) => {
+    setSplitDirection(delta);
+    setSplitIndex((prev) => (prev + delta + SPLIT_SHOWCASE_ITEMS.length) % SPLIT_SHOWCASE_ITEMS.length);
+  };
+
+  const selectSplitSlide = (idx: number) => {
+    if (idx === splitIndex) return;
+    setSplitDirection(idx > splitIndex ? 1 : -1);
+    setSplitIndex(idx);
+  };
+
+  const activeSplitItem = SPLIT_SHOWCASE_ITEMS[splitIndex];
 
   const liveProjects = useMemo(() => projects.filter((p) => p.liveUrl), []);
 
@@ -91,8 +164,8 @@ export function Home() {
                 Every Photo in 4 Connected Pages
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-neutral-400">
-                Har photo ko 4 alag-alag glass slices (01 Head → 02 Chest → 03 Torso → 04 Full Body)
-                mein baanta gaya hai taaki sab milkar ek complete, properly sized picture dikhe.
+                Har photo ko 4 chaude, side-by-side tedhe-medhe glass panels (01 → 02 → 03 → 04)
+                mein baanta gaya hai taaki sab milkar ek stylish, complete wide view dikhe.
               </p>
             </div>
             <Link
@@ -104,51 +177,98 @@ export function Home() {
             </Link>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {[
-              {
-                url: '/assets/aistudio/11766509_c44a3af3.jpg',
-                title: 'Dilshad Ansari — Portrait',
-                subtitle: '01→04 · Complete White-Turban Portrait',
-              },
-              {
-                url: '/assets/aistudio/1000070371_bc907021.jpg',
-                title: 'El-Recorrido · Boating',
-                subtitle: '01→04 · Afnan Friends Kayaking',
-              },
-              {
-                url: '/assets/aistudio/1000070263_cdf97b7b.jpg',
-                title: 'El-Recorrido · Hill Climb',
-                subtitle: '01→04 · Rocky Cliff Crew',
-              },
-              {
-                url: '/assets/aistudio/1773730995202_ae2b707d.jpg',
-                title: 'Coastal Portrait',
-                subtitle: '01→04 · Class Excursion',
-              },
-              {
-                url: '/assets/aistudio/image_0f534ac9.png',
-                title: 'Stage Recognition',
-                subtitle: '01→04 · Arts Runners Up · DHIU',
-              },
-              {
-                url: '/assets/aistudio/image_5ea398dc.png',
-                title: 'Outdoor Campus Portrait',
-                subtitle: '01→04 · Darul Huda Campus',
-              },
-            ].map((item) => (
-              <div
-                key={item.url}
-                className="rounded-3xl border border-white/12 bg-[#0B0B0D] p-4 sm:p-5"
-              >
-                <SplitFourPhotoStage
-                  url={item.url}
-                  title={item.title}
-                  subtitle={item.subtitle}
-                  isPlaying={false}
-                />
+          <div className="mt-8 rounded-3xl border border-white/14 bg-[#0B0B0D] p-4 sm:p-8 overflow-hidden">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-neutral-400">
+                <span className="tabular-nums font-semibold text-[#7DFF8B]">
+                  {String(splitIndex + 1).padStart(2, '0')}
+                </span>
+                <span>/</span>
+                <span className="tabular-nums">
+                  {String(SPLIT_SHOWCASE_ITEMS.length).padStart(2, '0')}
+                </span>
+                <span className="hidden sm:inline text-neutral-500">
+                  · Charo panels ek saath side mein slide hote hain
+                </span>
               </div>
-            ))}
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSplitAutoPlay((p) => !p)}
+                  aria-label={splitAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3 text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-white hover:text-black transition-colors cursor-pointer"
+                >
+                  {splitAutoPlay ? (
+                    <Pause className="h-3.5 w-3.5" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5 ml-0.5" />
+                  )}
+                  <span>{splitAutoPlay ? 'Pause' : 'Play'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepSplitSlide(-1)}
+                  aria-label="Previous 4-panel photo"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepSplitSlide(1)}
+                  aria-label="Next 4-panel photo"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/8 text-white hover:bg-[#7DFF8B] hover:border-[#7DFF8B] hover:text-black transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Active 4-panel wide tilted group — ALL 4 panels slide sideways together */}
+            <SplitFourPhotoStage
+              url={activeSplitItem.url}
+              title={activeSplitItem.title}
+              subtitle={activeSplitItem.subtitle}
+              objectPosition={activeSplitItem.objectPosition}
+              direction={splitDirection}
+              maxWidthClass="max-w-[780px]"
+              isPlaying={splitAutoPlay}
+            />
+
+            {/* Clickable thumbnail strip of all 6 photos */}
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3">
+              {SPLIT_SHOWCASE_ITEMS.map((item, idx) => {
+                const isActive = idx === splitIndex;
+                return (
+                  <button
+                    key={item.url}
+                    type="button"
+                    onClick={() => selectSplitSlide(idx)}
+                    aria-label={`Show ${item.title}`}
+                    className={`group relative overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                      isActive
+                        ? 'border-[#7DFF8B] ring-2 ring-[#7DFF8B]/40 scale-[1.02]'
+                        : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/40'
+                    }`}
+                  >
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-black">
+                      <img
+                        src={item.url}
+                        alt={item.title}
+                        referrerPolicy="no-referrer"
+                        className={`h-full w-full object-cover ${
+                          item.objectPosition === 'top' ? 'object-top' : 'object-center'
+                        } transition-transform duration-300 group-hover:scale-105`}
+                      />
+                    </div>
+                    <span className="absolute left-1.5 top-1 text-[9px] font-bold tabular-nums text-[#7DFF8B] drop-shadow-[0_1px_3px_rgba(0,0,0,0.95)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

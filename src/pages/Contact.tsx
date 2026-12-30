@@ -201,7 +201,7 @@ export function Contact() {
                 Personal Portfolio
               </h2>
               <p className="mt-1 text-sm text-[#34D399] break-all">
-                dillubhai.vercel.app
+                dillu1345.vercel.app
               </p>
               <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
                 Visit my personal portfolio website showcasing projects, skills, and education.

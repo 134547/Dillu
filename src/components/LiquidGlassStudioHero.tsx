@@ -57,6 +57,7 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
   const [mode, setMode] = useState<ReelMode>('video');
   const [isPlaying, setIsPlaying] = useState(true);
   const [slideIdx, setSlideIdx] = useState(0);
+  const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
   const [progressPct, setProgressPct] = useState(0);
   const [tone, setTone] = useState<TonePreset>('silver');
   const [copiedNotice, setCopiedNotice] = useState(false);
@@ -115,6 +116,7 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
 
   // Reset index & scrub progress when switching modes
   useEffect(() => {
+    setSlideDirection(1);
     setSlideIdx(0);
     setProgressPct(0);
   }, [mode]);
@@ -127,6 +129,7 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
     const timer = window.setInterval(() => {
       setProgressPct((prev) => {
         if (prev + increment >= 100) {
+          setSlideDirection(1);
           setSlideIdx((curr) => (curr + 1) % slides.length);
           return 0;
         }
@@ -141,6 +144,7 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
   };
 
   const stepSlide = (delta: number) => {
+    setSlideDirection(delta >= 0 ? 1 : -1);
     setSlideIdx((curr) => (curr + delta + slides.length) % slides.length);
     setProgressPct(0);
   };
@@ -397,12 +401,15 @@ export function LiquidGlassStudioHero({ onDownloadCv }: LiquidGlassStudioHeroPro
               </div>
             </div>
 
-            {/* CENTER COLUMN (lg:col-span-6): Properly sized 4-PAGE SPLIT CONTINUOUS PHOTO */}
+            {/* CENTER COLUMN (lg:col-span-6): Wide 4-panel staggered ("tedha-medha") split photo */}
             <div className="lg:col-span-6 flex flex-col items-center justify-center min-w-0">
               <SplitFourPhotoStage
                 url={activeSlide?.url || personalInfo.profilePhotoUrl || ''}
                 title={activeSlide?.title || personalInfo.name}
                 subtitle={activeSlide?.subtitle}
+                direction={slideDirection}
+                objectPosition={activeSlide?.objectClass === 'object-top' ? 'top' : 'center'}
+                maxWidthClass="max-w-[590px]"
                 filterClass={filterToneClass}
                 isPlaying={isPlaying}
               />

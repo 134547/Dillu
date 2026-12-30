@@ -163,7 +163,7 @@ export const personalInfo = {
   contact: {
     email: 'arzaildc@gmail.com',
     secondaryEmail: 'dil.dil.a1345@gmail.com',
-    portfolioUrl: 'https://dillubhai.vercel.app/',
+    portfolioUrl: 'https://dillu1345.vercel.app/',
     phone: '+91 72096 29509',
     phoneHref: 'tel:+917209629509',
     githubUrl: 'https://github.com/134547',
